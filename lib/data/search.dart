@@ -1,38 +1,44 @@
+import 'dart:typed_data';
+
 import 'curriculum.dart';
 import 'study_file.dart';
 
 /// Makes different spellings comparable: "الأُولى" and "الاولي", "É" and "e", "٢٠٢٤" and "2024".
 String normalise(String s) {
-  final out = StringBuffer();
-  var space = true;
-  for (final r in s.toLowerCase().runes) {
-    if ((r >= 0x64B && r <= 0x65F) || r == 0x640 || r == 0x670) continue; // vowel marks, stretching
-    String c;
-    if (r >= 0x660 && r <= 0x669) {
-      c = String.fromCharCode(r - 0x660 + 48);
-    } else if (r >= 0x6F0 && r <= 0x6F9) {
-      c = String.fromCharCode(r - 0x6F0 + 48);
-    } else {
-      c = _same[r] ?? String.fromCharCode(r);
+  final t = s.toLowerCase(), out = Uint16List(t.length * 2);
+  var n = 0, space = true;
+  for (var i = 0; i < t.length; i++) {
+    var c = t.codeUnitAt(i);
+    if ((c >= 0x64B && c <= 0x65F) || c == 0x640 || c == 0x670) continue; // vowel marks, stretching
+    if (c >= 0x660 && c <= 0x669) {
+      c -= 0x660 - 48;
+    } else if (c >= 0x6F0 && c <= 0x6F9) {
+      c -= 0x6F0 - 48;
+    } else if (c == 0x153) {
+      out[n++] = 111; // "œ" is written "oe"
+      c = 101;
+    } else if (c > 122) {
+      c = _same[c] ?? c;
     }
-    final code = c.codeUnitAt(0);
-    final letter = (code >= 48 && code <= 57) || (code >= 97 && code <= 122) || (code >= 0x620 && code <= 0x6D3) || code >= 0x2D30 && code <= 0x2D7F;
-    if (letter) {
-      out.write(c);
+    if ((c >= 48 && c <= 57) || (c >= 97 && c <= 122) || (c >= 0x620 && c <= 0x6D3) || (c >= 0x2D30 && c <= 0x2D7F)) {
+      out[n++] = c;
       space = false;
     } else if (!space) {
-      out.write(' ');
+      out[n++] = 32;
       space = true;
     }
   }
-  return out.toString().trimRight();
+  return String.fromCharCodes(out, 0, space && n > 0 ? n - 1 : n);
 }
 
-const _same = <int, String>{
-  0x622: 'ا', 0x623: 'ا', 0x625: 'ا', 0x671: 'ا', 0x649: 'ي', 0x6CC: 'ي', 0x626: 'ي', 0x624: 'و', 0x629: 'ه', //
-  0x6BE: 'ه', 0x6D5: 'ه', 0x6A9: 'ك', 0x6A4: 'ف', 0x6AF: 'ق',
-  0xE0: 'a', 0xE2: 'a', 0xE4: 'a', 0xE7: 'c', 0xE8: 'e', 0xE9: 'e', 0xEA: 'e', 0xEB: 'e', 0xEE: 'i', 0xEF: 'i',
-  0xF4: 'o', 0xF6: 'o', 0xF9: 'u', 0xFB: 'u', 0xFC: 'u', 0x153: 'oe',
+const _same = <int, int>{
+  0x622: 0x627, 0x623: 0x627, 0x625: 0x627, 0x671: 0x627, // آ أ إ ٱ -> ا
+  0x649: 0x64A, 0x6CC: 0x64A, 0x626: 0x64A, // ى ی ئ -> ي
+  0x624: 0x648, // ؤ -> و
+  0x629: 0x647, 0x6BE: 0x647, 0x6D5: 0x647, // ة ھ ە -> ه
+  0x6A9: 0x643, 0x6A4: 0x641, 0x6AF: 0x642, // ک -> ك, ڤ -> ف, گ -> ق
+  0xE0: 97, 0xE2: 97, 0xE4: 97, 0xE7: 99, 0xE8: 101, 0xE9: 101, 0xEA: 101, 0xEB: 101, // à â ä ç è é ê ë
+  0xEE: 105, 0xEF: 105, 0xF4: 111, 0xF6: 111, 0xF9: 117, 0xFB: 117, 0xFC: 117, // î ï ô ö ù û ü
 };
 
 /// What one word (or known expression) of a query can mean.

@@ -98,17 +98,14 @@ class StudyFile {
     }
     final stem = realName.isNotEmpty ? realName : lower.substring(lower.lastIndexOf('/') + 1, lower.lastIndexOf('.'));
     if (stem == 'icon' || stem.endsWith('_sol') || stem.endsWith('_cor') || stem.endsWith('_corrige')) return null;
-    final parts = stem.split(_split);
+    final parts = stem.contains('-') || stem.contains('.') || stem.contains('__') ? stem.split(_split) : stem.split('_');
 
     final exam = parts.contains('bac') ? '3AS' : parts.contains('bem') ? '4AM' : parts.contains('5eme') ? '5AP' : null;
     var level = exam;
     if (level == null) {
-      for (final l in _levels) {
-        if (parts.contains(l) || (realName.isEmpty && lower.contains('/$l/'))) {
-          level = l.toUpperCase();
-          break;
-        }
-      }
+      bool isLevel(String p) => p.length == 3 && _levels.contains(p);
+      final l = parts.where(isLevel).firstOrNull ?? (realName.isEmpty ? lower.split('/').where(isLevel).firstOrNull : null);
+      level = l?.toUpperCase();
     }
     String? subject = stem.contains('third_lang') ? 'third_lang' : null;
     if (subject == null) {
@@ -141,7 +138,7 @@ class StudyFile {
     final hasTerm = parts.contains('t1') || parts.contains('t2') || parts.contains('t3');
     int? nameYear;
     for (final p in parts) {
-      if (_year.hasMatch(p)) nameYear = int.parse(p);
+      if (p.length == 4 && _year.hasMatch(p)) nameYear = int.parse(p);
     }
     bool has(String word) => parts.contains(word) || parts.contains('${word}s');
     final type = has('book')
