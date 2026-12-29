@@ -9,10 +9,13 @@ import '../ui/widgets.dart';
 /// Chips for the solution, the year, the type and the files kept on the phone. A chip that would not
 /// change anything is not shown.
 class FilterBar extends StatelessWidget {
-  const FilterBar({super.key, required this.files, required this.filter, required this.onChanged, required this.color});
+  const FilterBar({super.key, required this.files, required this.filter, required this.onChanged, required this.color, this.stream = ''});
 
   /// The documents before these filters.
   final List<StudyFile> files;
+
+  /// The student's stream, to offer only its papers when others are in the list too.
+  final String stream;
   final FileFilter filter;
   final ValueChanged<FileFilter> onChanged;
   final Color color;
@@ -22,6 +25,8 @@ class FilterBar extends StatelessWidget {
     final app = App.of(context), lang = app.lang;
     final types = {for (final f in files) f.type}, years = FileFilter.years(files), solved = files.where((f) => f.hasSolution).length;
     final mocks = files.where((f) => f.isMock).length;
+    final named = stream.isEmpty ? 0 : files.where((f) => f.forStreams.isNotEmpty).length;
+    final mine = named == 0 ? 0 : files.where((f) => f.forStreams.contains(stream)).length;
     final saved = files.where(app.downloads.has).length, y = filter.year;
     return ChipRow([
       if (!filter.isEmpty)
@@ -33,6 +38,14 @@ class FilterBar extends StatelessWidget {
           selected: filter.solved,
           color: Brand.green,
           onTap: () => onChanged(filter.copyWith(solved: !filter.solved)),
+        ),
+      if ((mine > 0 && mine < named) || filter.stream.isNotEmpty)
+        PopChip(
+          app.tr('شعبتي ($mine)', 'Ma filière ($mine)', 'My stream ($mine)'),
+          icon: Icons.school_rounded,
+          selected: filter.stream.isNotEmpty,
+          color: color,
+          onTap: () => onChanged(filter.copyWith(stream: filter.stream.isEmpty ? stream : '')),
         ),
       if (mocks > 0 || filter.mock)
         PopChip(

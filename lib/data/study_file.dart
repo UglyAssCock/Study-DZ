@@ -23,6 +23,7 @@ class StudyFile {
     this.topic = '',
     this.hasSolution = false,
     this.isMock = false,
+    this.forStreams = const [],
     this.docId = '',
     this.search = '',
   });
@@ -47,6 +48,10 @@ class StudyFile {
 
   /// Written by a school to prepare for the BAC, the BEM or the primary certificate.
   final bool isMock;
+
+  /// Streams named in the heading of the document, or empty. The file name is less exact: science
+  /// streams share their papers, and all first-year papers are filed under both common cores.
+  final List<String> forStreams;
 
   /// The same document is stored once per stream. All its copies share this id.
   final String docId;
@@ -82,6 +87,7 @@ class StudyFile {
     String topic = '',
     bool hasSolution = false,
     bool isMock = false,
+    List<String> forStreams = const [],
     String docId = '',
     String search = '',
   }) {
@@ -173,6 +179,7 @@ class StudyFile {
       topic: topic,
       hasSolution: hasSolution,
       isMock: isMock,
+      forStreams: forStreams,
       docId: docId.isEmpty ? path : docId,
       search: search,
     );

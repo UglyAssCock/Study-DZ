@@ -102,6 +102,26 @@ void main() {
       expect((l.first.hasSolution, l.first.term), (true, 3));
     });
 
+    test('the stream named in a paper is used, whatever the file name says', () {
+      const index = 'files/1as/1as_math_tc_l_t1_exam_1.pdf\nfiles/1as/1as_math_tc_st_t1_exam_1.pdf\nfiles/1as/1as_math_tc_l_t1_exam_2.pdf\n'
+          'files/1as/1as_math_tc_st_t1_exam_2.pdf\nfiles/1as/1as_math_tc_l_t1_exam_3.pdf\nfiles/1as/1as_math_tc_st_t1_exam_3.pdf\n'
+          'files/3as/3as_math_se_t1_exam_4.pdf\nfiles/3as/3as_math_se_t1_exam_5.pdf\nfiles/3as/3as_math_se_t1_exam_6.pdf\n';
+      const catalogue = '1as_math_tc_l_t1_exam_1\t1\t9\t\tA\t\t\n1as_math_tc_st_t1_exam_1\t=1as_math_tc_l_t1_exam_1\n'
+          '1as_math_tc_l_t1_exam_2\t1\t9\t\tB\t\t\n1as_math_tc_st_t1_exam_2\t=1as_math_tc_l_t1_exam_2\n'
+          '1as_math_tc_l_t1_exam_3\t1\t9\t\t\t\t\n1as_math_tc_st_t1_exam_3\t=1as_math_tc_l_t1_exam_3\n'
+          '3as_math_se_t1_exam_4\t1\t9\t\tsMT\t\t\n3as_math_se_t1_exam_5\t1\t9\t\tS\t\t\n';
+      final lib = Library(Store(tempDir()))..setFiles(parseLibrary(index, catalogue));
+      Set<String> numbers(List<StudyFile> l) => {for (final f in l) f.number};
+      expect(numbers(lib.of('1AS', 'TC_ST')), {'1', '3'});
+      expect(numbers(lib.of('1AS', 'TC_L')), {'2', '3'});
+      expect(numbers(lib.of('1AS')), {'1', '2', '3'});
+      // Later on the science streams share their papers; a filter keeps the own ones.
+      final shared = lib.of('3AS', 'TM');
+      expect(numbers(shared), {'4', '5', '6'});
+      expect(numbers(const FileFilter(stream: 'TM').apply(shared, isSaved: (_) => false)), {'4'});
+      expect(numbers(lib.search(SearchQuery('تقني رياضي'))), {'4'});
+    });
+
     test('each document appears once in a list', () {
       final lib = Library(Store(tempDir()))..setFiles(parseLibrary(index, catalogue));
       expect(lib.of('3AS', 'SE').map((f) => f.path), ['files/3as/3as_math_se_t1_exam_1.pdf', 'files/3as/3as_math_se_t1_exam_2.pdf']);
@@ -121,7 +141,7 @@ void main() {
         } else {
           expect(c.length, inInclusiveRange(7, 8), reason: l);
           if (c[3].isNotEmpty) expect(int.parse(c[3]), inInclusiveRange(2003, 2026), reason: l);
-          expect(c[4], matches(RegExp(r'^[smx]*$')), reason: l);
+          expect(c[4], matches(RegExp(r'^[smx]*[SMTGPL]*[AB]*$')), reason: l);
         }
         final real = c.length == (copy ? 3 : 8) ? c.last : '';
         for (final n in real.split(' ')) {

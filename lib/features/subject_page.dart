@@ -149,7 +149,7 @@ class _SubjectPageState extends State<SubjectPage> {
             builder: (context, _) {
               final shown = _filter.apply(files, isSaved: app.downloads.has);
               return CustomScrollView(controller: _scroll, slivers: [
-                if (files.length > 1) SliverPadding(padding: const EdgeInsets.only(top: 8), sliver: SliverToBoxAdapter(child: FilterBar(files: inTerm, filter: _filter, onChanged: _set, color: s.color))),
+                if (files.length > 1) SliverPadding(padding: const EdgeInsets.only(top: 8), sliver: SliverToBoxAdapter(child: FilterBar(files: inTerm, filter: _filter, onChanged: _set, color: s.color, stream: widget.stream))),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 8, 0),

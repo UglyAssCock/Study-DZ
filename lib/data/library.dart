@@ -11,10 +11,14 @@ import '../core/store.dart';
 import 'search.dart';
 import 'study_file.dart';
 
+const _streamFlags = {'S': 'SE', 'M': 'MATH', 'T': 'TM', 'G': 'GE', 'P': 'LP', 'L': 'LE', 'A': 'TC_ST', 'B': 'TC_L'};
+
 /// Joins the list of documents (files/index.txt) with what is known about them (files/catalog.txt).
 ///
 /// A catalogue line is `name, pages, size in KB, first year, flags, school, topic`, separated by tabs.
-/// Flag "s" means a solution is included. A copy of another document is `name, =name of the original`.
+/// Flags: "s" a solution is included, "m" mock exam, "x" not to be shown, and one capital letter for each
+/// stream named in the document. An eighth column holds the real name of a document that is not what its
+/// file name says. A copy of another document is `name, =name of the original`, then its own real name.
 List<StudyFile> parseLibrary(String index, String catalogue) {
   final lines = <String, String>{};
   for (final line in const LineSplitter().convert(catalogue)) {
@@ -37,6 +41,7 @@ List<StudyFile> parseLibrary(String index, String catalogue) {
     String col(int i) => i < c.length ? c[i] : '';
     final flags = col(4), school = col(5), topic = col(6);
     if (flags.contains('x')) continue;
+    final streams = flags.isEmpty ? const <String>[] : [for (final e in _streamFlags.entries) if (flags.contains(e.key)) e.value];
     // Several names: one paper for several streams.
     for (final name in names.split(' ')) {
       final f = StudyFile.fromPath(
@@ -47,6 +52,7 @@ List<StudyFile> parseLibrary(String index, String catalogue) {
         year: int.tryParse(col(3)),
         hasSolution: flags.contains('s'),
         isMock: flags.contains('m'),
+        forStreams: streams,
         school: school,
         topic: topic,
         docId: id,
@@ -227,8 +233,10 @@ class Library extends ChangeNotifier {
       ..sort((a, b) => (b.year ?? 0).compareTo(a.year ?? 0));
   }
 
-  /// Papers of close streams are shared, as in the earlier versions of the app.
+  /// Papers of close streams are shared, as in the earlier versions of the app. In the first year the file
+  /// names do not tell the common cores apart, so the heading of the paper decides when it names one.
   static bool suits(StudyFile f, String stream) {
+    if (f.level == '1AS' && stream.isNotEmpty && f.forStreams.isNotEmpty) return f.forStreams.contains(stream);
     if (stream.isEmpty || f.stream == 'ALL' || f.stream == stream) return true;
     const sciences = {'SE', 'MATH', 'TM'}, letters = {'LP', 'LE'};
     if (sciences.contains(stream) && sciences.contains(f.stream)) return f.subject != 'science' && f.subject != 'engineering';

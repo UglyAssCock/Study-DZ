@@ -310,8 +310,13 @@ class Planner extends ChangeNotifier {
   List<StudyFile> _candidates(PlanChoice c, PlanTask t) {
     final all = _library.ofSubject(c.level, c.stream, t.subject).where((f) => !f.isImage).toList();
     final term = _calendar.termOf(c.level, _now());
-    List<StudyFile> of(Set<DocType> types, {bool sameTerm = true}) =>
-        all.where((f) => types.contains(f.type) && (!sameTerm || f.term == term || f.term == 0)).toList();
+    List<StudyFile> of(Set<DocType> types, {bool sameTerm = true}) {
+      final list = all.where((f) => types.contains(f.type) && (!sameTerm || f.term == term || f.term == 0)).toList();
+      // Papers written for another stream only when there is nothing else.
+      final mine = list.where((f) => f.forStreams.isEmpty || f.forStreams.contains(c.stream)).toList();
+      return mine.isEmpty ? list : mine;
+    }
+
     List<StudyFile> solvedFirst(List<StudyFile> l) {
       final s = l.where((f) => f.hasSolution).toList();
       return s.length >= 3 ? s : l;

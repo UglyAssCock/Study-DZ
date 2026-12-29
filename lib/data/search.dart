@@ -47,7 +47,7 @@ class _Meaning {
   bool matches(StudyFile f) =>
       (levels == null || levels!.contains(f.level)) &&
       (subjects == null || subjects!.contains(f.subject)) &&
-      (streams == null || streams!.contains(f.stream)) &&
+      (streams == null || (f.forStreams.isEmpty ? streams!.contains(f.stream) : f.forStreams.any(streams!.contains))) &&
       (types == null || types!.contains(f.type)) &&
       (term == null || term == f.term) &&
       (cycle == null || cycle == f.cycle) &&

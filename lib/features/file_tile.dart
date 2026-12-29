@@ -40,6 +40,9 @@ class FileTile extends StatelessWidget {
       if (showSubject) subjectName(f.subject, lang, f.level),
       if (showLevel) levelOf(f.level).short.of(lang),
       if (f.isOfficial && f.stream != 'ALL') streamName(f.stream, lang),
+      // First-year lists only hold the papers of the student's own common core.
+      if (f.forStreams.isNotEmpty && f.forStreams.length < 3 && (f.level != '1AS' || showLevel))
+        for (final s in f.forStreams) streamName(s, lang),
     ].join(' · ');
     final title = [f.title(lang), if (!f.isOfficial && !f.hasOwnTitle && f.yearLabel.isNotEmpty) f.yearLabel].join(' ');
 

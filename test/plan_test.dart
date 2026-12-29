@@ -134,6 +134,16 @@ void main() {
     }
   });
 
+  test('papers written for another stream are only proposed when there is nothing else', () {
+    final a = planned('3AS', 'TM'), term = a.calendar.termOf('3AS', a.now());
+    StudyFile paper(int n, List<String> streams) => StudyFile.fromPath('files/3as/3as_math_se_t${term}_test_$n.pdf', forStreams: streams)!;
+    String? proposed(String id) => a.planner.fileFor(PlanTask(id, 'math', TaskKind.practise, 45))?.number;
+    a.library.setFiles([paper(1, ['SE']), paper(2, ['TM']), paper(3, ['SE']), paper(4, const [])]);
+    expect({for (var i = 0; i < 12; i++) proposed('a$i')}, {'2', '4'});
+    a.library.setFiles([paper(1, ['SE'])]);
+    expect(proposed('b'), '1');
+  });
+
   test('another document can be asked for', () {
     final a = planned('3AS', 'SE'), t = const PlanTask('x', 'math', TaskKind.practise, 45);
     final first = a.planner.fileFor(t)!.path;
