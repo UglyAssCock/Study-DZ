@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own backup keeps the marks, plan and streak when a student changes phone. The downloaded
+     documents are left out: they are large and can be downloaded again. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="study_dz_v7_state.json"/>
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="study_dz_v7_state.json"/>
+    </device-transfer>
+</data-extraction-rules>
