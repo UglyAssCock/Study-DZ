@@ -13,7 +13,7 @@ jobs:
 
     steps:
       # The PDFs in files/ (31 GB) are downloaded by the app when a student opens
-      # them, so the build only needs the text index, not the documents.
+      # them, so the build only needs the two text lists, not the documents.
       - name: Checkout Repository (without the PDFs)
         uses: actions/checkout@v4
         with:
@@ -23,6 +23,7 @@ jobs:
             /*
             !/files/*
             /files/index.txt
+            /files/catalog.txt
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -40,8 +41,23 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release --no-tree-shake-icons
+      - name: Check the code
+        run: flutter analyze
+
+      - name: Run the tests
+        run: flutter test
+
+      # For trying the app on a phone: it shows Google's test ads. Never upload it to the Play Store.
+      - name: Build test APK (test ads)
+        run: |
+          flutter build apk --release --no-tree-shake-icons --dart-define=TEST_ADS=true
+          cp build/app/outputs/flutter-apk/app-release.apk StudyDZ-test-ads.apk
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyDZ-test-APK
+          path: StudyDZ-test-ads.apk
 
       - name: Decode Signing Key
         env:
