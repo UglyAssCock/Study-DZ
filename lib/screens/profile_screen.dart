@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../main.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -7,309 +6,268 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const AccountManagementPage();
+  }
+}
+
+class AppDrawerMenu extends StatelessWidget {
+  const AppDrawerMenu({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     final ctrl = AppScope.of(context);
     final p = ctrl.currentProfile;
+    final avatar = p.gender == 'female' ? '👧🏻' : '👦🏻';
 
-    final badges = [
-      {'emoji': '🌟', 'title': 'بداية موفقة', 'unlocked': p.xp >= 100},
-      {'emoji': '🔥', 'title': 'مواظب 7 أيام', 'unlocked': p.streakDays >= 7},
-      {'emoji': '🧮', 'title': 'بطل الرياضيات', 'unlocked': (p.subjectMinutes['math'] ?? 0) >= 30},
-      {'emoji': '🎓', 'title': 'نجم الامتحانات', 'unlocked': p.xp >= 500},
-    ];
-
-    final sortedProfiles = [...ctrl.profiles]
-      ..sort((a, b) => b.xp.compareTo(a.xp));
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(ctrl.tr('حسابي والإعدادات', 'Mon Profil & Paramètres')),
-        actions: [
-          IconButton(
-            tooltip: ctrl.tr('فضاء الأولياء (محمي بـ PIN)', 'Mode Parent'),
-            icon: const Icon(Icons.family_restroom),
-            onPressed: () => _openParentModePinDialog(context, ctrl),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    return Drawer(
+      child: Column(
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundColor: const Color(0xFF0B7A3E),
-                        child: Text(
-                          p.name.characters.first,
-                          style: const TextStyle(
-                            fontSize: 26,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              p.name,
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            Text(ctrl.levelLabel(p.levelCode)),
-                            Text(
-                              'المستوى ${p.levelNumber} • ${p.xp} XP • ${ctrl.isGuest ? "وضع الضيف" : "حساب محلي مرتبط"}',
-                              style: const TextStyle(
-                                color: Color(0xFF0B7A3E),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: ctrl.tr('إضافة ملف تلميذ آخر', 'Ajouter un profil'),
-                        icon: const Icon(Icons.person_add_alt_1),
-                        onPressed: () => _showAddProfileDialog(context, ctrl),
-                      ),
-                    ],
-                  ),
-                  if (ctrl.profiles.length > 1) ...[
-                    const Divider(height: 24),
-                    Wrap(
-                      spacing: 8,
-                      children: List.generate(ctrl.profiles.length, (i) {
-                        final prof = ctrl.profiles[i];
-                        return ChoiceChip(
-                          label: Text('${prof.name} (${prof.levelCode})'),
-                          selected: ctrl.activeProfileIndex == i,
-                          onSelected: (_) {
-                            ctrl.activeProfileIndex = i;
-                            ctrl.saveState();
-                          },
-                        );
-                      }),
-                    ),
-                  ],
-                ],
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(20, 48, 20, 24),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFF0F6334), Color(0xFF147A42)],
               ),
             ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            ctrl.tr('الأوسمة والشارات المكتسبة:', 'Badges débloqués :'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: badges.map((b) {
-              final unlocked = b['unlocked'] == true;
-              return Expanded(
-                child: Card(
-                  color: unlocked ? null : Colors.grey.withValues(alpha: 0.15),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Column(
-                      children: [
-                        Text(
-                          b['emoji'].toString(),
-                          style: TextStyle(
-                            fontSize: 28,
-                            color: unlocked ? null : Colors.grey,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          b['title'].toString(),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 11.5),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            ctrl.tr('مخطط وقت الدراسة حسب المادة (بالدقائق):', 'Temps d\'étude par matière :'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: SizedBox(
-                height: 150,
-                child: CustomPaint(
-                  painter: _StudyBarChartPainter(
-                    data: p.subjectMinutes,
-                    isDark: ctrl.isDarkMode,
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            ctrl.tr('ترتيب الإخوة والتلاميذ على هذا الهاتف:', 'Classement local :'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          const SizedBox(height: 8),
-          for (int i = 0; i < sortedProfiles.length; i++)
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: i == 0
-                      ? const Color(0xFFF5B800)
-                      : const Color(0xFF0B7A3E),
-                  foregroundColor: Colors.white,
-                  child: Text('#${i + 1}'),
-                ),
-                title: Text(sortedProfiles[i].name),
-                subtitle: Text(sortedProfiles[i].levelCode),
-                trailing: Text(
-                  '${sortedProfiles[i].xp} XP',
-                  style: const TextStyle(fontWeight: FontWeight.w900),
-                ),
-              ),
-            ),
-          const SizedBox(height: 18),
-          Text(
-            ctrl.tr('الإعدادات والتخصيص:', 'Paramètres :'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          const SizedBox(height: 8),
-          Card(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (ctrl.isGuest)
-                  ListTile(
-                    leading: const Icon(Icons.link, color: Color(0xFF0B7A3E)),
-                    title: Text(
-                      ctrl.tr(
-                        'ربط الحساب لاحقاً (دون فقدان تقدمك)',
-                        'Lier un compte maintenant',
-                      ),
-                    ),
-                    subtitle: Text(
-                      ctrl.tr(
-                        'تحويل وضع الضيف إلى حساب محلي محفوظ',
-                        'Convertir le profil invité en compte local',
-                      ),
-                    ),
-                    onTap: () => _showLinkAccountDialog(context, ctrl),
+                CircleAvatar(
+                  radius: 34,
+                  backgroundColor: Colors.white.withOpacity(0.2),
+                  child: Text(avatar, style: const TextStyle(fontSize: 38)),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  p.name,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
                   ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.dark_mode_outlined),
-                  title: Text(ctrl.tr('الوضع الليلي المظلم', 'Mode Sombre')),
-                  value: ctrl.isDarkMode,
-                  onChanged: (v) {
-                    ctrl.isDarkMode = v;
-                    ctrl.saveState();
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  ctrl.isGoogleSignedIn
+                      ? 'Google: ${ctrl.accountEmail}'
+                      : ctrl.levelLabel(p.levelCode),
+                  style: const TextStyle(color: Colors.white70, fontSize: 13.5),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.person_outline, color: Color(0xFF147A42)),
+                  title: Text(
+                    ctrl.tr('حسابي الشخصي', 'Mon Compte', 'My Account'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    ctrl.tr(
+                      'الاسم، الجنس (ذكر/أنثى)، وحساب Google',
+                      'Nom, sexe et connexion Google',
+                      'Name, gender & Google Sign-In',
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AccountManagementPage()),
+                    );
                   },
                 ),
-                ListTile(
-                  leading: const Icon(Icons.language),
-                  title: Text(ctrl.tr('لغة التطبيق', 'Langue de l\'application')),
-                  trailing: SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'ar', label: Text('العربية')),
-                      ButtonSegment(value: 'fr', label: Text('Français')),
-                    ],
-                    selected: {ctrl.languageCode},
-                    onSelectionChanged: (s) {
-                      ctrl.languageCode = s.first;
-                      ctrl.saveState();
-                    },
-                  ),
-                ),
+                const Divider(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.format_size),
-                      const SizedBox(width: 14),
-                      Text(ctrl.tr('حجم الخط', 'Taille de police')),
-                      Expanded(
-                        child: Slider(
-                          value: ctrl.fontScale,
-                          min: 0.85,
-                          max: 1.30,
-                          divisions: 9,
-                          label: '${(ctrl.fontScale * 100).round()}%',
-                          onChanged: (v) {
-                            ctrl.fontScale = v;
-                            ctrl.saveState();
-                          },
-                        ),
+                      Row(
+                        children: [
+                          const Icon(Icons.language, color: Color(0xFF147A42)),
+                          const SizedBox(width: 12),
+                          Text(
+                            ctrl.tr('اللغة / Language', 'Langue', 'Language'),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      SegmentedButton<String>(
+                        segments: const [
+                          ButtonSegment(value: 'ar', label: Text('العربية')),
+                          ButtonSegment(value: 'fr', label: Text('Français')),
+                          ButtonSegment(value: 'en', label: Text('English')),
+                        ],
+                        selected: {ctrl.languageCode},
+                        onSelectionChanged: (s) {
+                          ctrl.languageCode = s.first;
+                          ctrl.saveState();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.brightness_6_outlined, color: Color(0xFF147A42)),
+                          const SizedBox(width: 12),
+                          Text(
+                            ctrl.tr('المظهر / Theme', 'Apparence / Thème', 'App Theme'),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      SegmentedButton<String>(
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: 'system',
+                            label: Text(
+                              ctrl.tr('تلقائي', 'Système', 'System'),
+                              style: const TextStyle(fontSize: 12.5),
+                            ),
+                          ),
+                          ButtonSegment(
+                            value: 'light',
+                            label: Text(
+                              ctrl.tr('فاتح', 'Clair', 'Light'),
+                              style: const TextStyle(fontSize: 12.5),
+                            ),
+                          ),
+                          ButtonSegment(
+                            value: 'dark',
+                            label: Text(
+                              ctrl.tr('داكن', 'Sombre', 'Dark'),
+                              style: const TextStyle(fontSize: 12.5),
+                            ),
+                          ),
+                        ],
+                        selected: {ctrl.themeModeCode},
+                        onSelectionChanged: (s) {
+                          final chosen = s.first;
+                          ctrl.themeModeCode = chosen;
+                          ctrl.saveState();
+                          final label = chosen == 'system'
+                              ? ctrl.tr('تلقائي (حسب النظام)', 'Système', 'System Default')
+                              : chosen == 'dark'
+                                  ? ctrl.tr('الوضع الداكن', 'Mode Sombre', 'Dark Mode')
+                                  : ctrl.tr('الوضع الفاتح', 'Mode Clair', 'Light Mode');
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              duration: const Duration(seconds: 2),
+                              content: Text(
+                                ctrl.tr(
+                                  'تم تغيير المظهر إلى: $label',
+                                  'Thème changé : $label',
+                                  'Theme changed to: $label',
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
                 ),
                 SwitchListTile(
-                  secondary: const Icon(Icons.notifications_active_outlined),
-                  title: Text(ctrl.tr('تذكيرات المراجعة اليومية', 'Rappels quotidiens')),
-                  value: ctrl.notificationsEnabled,
+                  secondary: const Icon(Icons.exit_to_app_rounded, color: Color(0xFF147A42)),
+                  title: Text(
+                    ctrl.tr('تأكيد عند الخروج', 'Confirmer la sortie', 'Confirm on Exit'),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
+                  ),
+                  subtitle: Text(
+                    ctrl.tr(
+                      'التنبيه عند الضغط على زر الرجوع',
+                      'Demander avant de quitter',
+                      'Ask before closing the app',
+                    ),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  value: ctrl.confirmOnExit,
                   onChanged: (v) {
-                    ctrl.notificationsEnabled = v;
+                    ctrl.confirmOnExit = v;
                     ctrl.saveState();
                   },
                 ),
+                const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.key),
-                  title: Text(ctrl.tr('مفتاح Gemini API للمساعد الذكي', 'Clé API Gemini')),
-                  subtitle: Text(
-                    ctrl.geminiApiKey.isEmpty
-                        ? ctrl.tr('غير مضاف (يعمل بالوضع المحلي)', 'Non configurée')
-                        : '••••••••••••',
-                  ),
-                  onTap: () => _showApiKeyDialog(context, ctrl),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.backup_outlined),
+                  leading: const Icon(Icons.explore_outlined, color: Color(0xFF147A42)),
                   title: Text(
-                    ctrl.tr('نسخ احتياطي واستعادة البيانات (JSON)', 'Sauvegarde & Restauration'),
+                    ctrl.tr('دليل الاستخدام والمساعدة', 'Guide et Aide', 'App Walkthrough & Help'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  onTap: () => _showBackupDialog(context, ctrl),
+                  subtitle: Text(
+                    ctrl.tr(
+                      'شرح سريع لجميع ميزات التطبيق',
+                      'Découvrir les fonctionnalités',
+                      'Quick tour of app features',
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    showStudyWalkthrough(context);
+                  },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.share_outlined),
-                  title: Text(ctrl.tr('مشاركة التطبيق وإرسال ملاحظة', 'Partager l\'application')),
+                  leading: const Icon(Icons.star_rate_rounded, color: Color(0xFFF5B800)),
+                  title: Text(
+                    ctrl.tr('تقييم التطبيق', 'Noter l\'application', 'Rate Your App'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    ctrl.tr(
+                      'شاركنا رأيك على متجر Google Play',
+                      'Donnez votre avis sur Google Play',
+                      'Leave a review on Google Play',
+                    ),
+                  ),
                   onTap: () {
-                    Clipboard.setData(
-                      const ClipboardData(
-                        text: 'تطبيق ستدي دي زد (Study DZ) للدراسة في الجزائر بدون إنترنت 🇩🇿🎓',
-                      ),
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('تم نسخ رسالة المشاركة للحافظة!')),
+                    Navigator.pop(context);
+                    AppController.openPlayStoreRating();
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.info_outline, color: Color(0xFF147A42)),
+                  title: Text(
+                    ctrl.tr('من نحن والمصادر', 'À propos & Sources', 'About Us & Sources'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AboutUsPage()),
                     );
                   },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(ctrl.tr('حول التطبيق وإخلاء المسؤولية', 'À propos & Mentions')),
-                  onTap: () => _showAboutDialog(context, ctrl),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.delete_forever, color: Colors.red),
+                  leading: const Icon(Icons.privacy_tip_outlined, color: Color(0xFF147A42)),
                   title: Text(
-                    ctrl.tr('إعادة ضبط ومسح جميع البيانات', 'Réinitialiser les données'),
-                    style: const TextStyle(color: Colors.red),
+                    ctrl.tr('سياسة الخصوصية', 'Politique de confidentialité', 'Privacy Policy'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  onTap: () => ctrl.resetAllData(),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PrivacyPolicyPage()),
+                    );
+                  },
                 ),
               ],
             ),
@@ -318,261 +276,220 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  void _openParentModePinDialog(BuildContext context, AppController ctrl) {
-    final pinCtrl = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(ctrl.tr('فضاء الأولياء (الرمز السري 1234)', 'Mode Parent (PIN)')),
-        content: TextField(
-          controller: pinCtrl,
-          keyboardType: TextInputType.number,
-          obscureText: true,
-          maxLength: 4,
-          decoration: const InputDecoration(
-            labelText: 'أدخل رمز PIN المكون من 4 أرقام',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء'),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (pinCtrl.text.trim() == ctrl.parentPin) {
-                Navigator.pop(ctx);
-                _showParentDashboard(context, ctrl);
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('رمز PIN غير صحيح (الافتراضي: 1234)')),
-                );
-              }
-            },
-            child: const Text('دخول'),
-          ),
-        ],
-      ),
-    );
+class AccountManagementPage extends StatefulWidget {
+  const AccountManagementPage({super.key});
+
+  @override
+  State<AccountManagementPage> createState() => _AccountManagementPageState();
+}
+
+class _AccountManagementPageState extends State<AccountManagementPage> {
+  late TextEditingController _nameCtrl;
+  late TextEditingController _emailCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController();
+    _emailCtrl = TextEditingController();
   }
 
-  void _showParentDashboard(BuildContext context, AppController ctrl) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final ctrl = AppScope.of(context);
+    _nameCtrl.text = ctrl.currentProfile.name;
+    _emailCtrl.text = ctrl.accountEmail.isEmpty
+        ? 'walid.studydz@gmail.com'
+        : ctrl.accountEmail;
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _emailCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ctrl = AppScope.of(context);
+    final p = ctrl.currentProfile;
+
+    return Scaffold(
+      bottomNavigationBar: const StudyBannerAdWidget(),
+      appBar: AppBar(
+        title: Text(ctrl.tr('حسابي الشخصي', 'Mon Compte', 'My Account')),
       ),
-      builder: (ctx) {
-        return Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                '👨‍👩‍👧‍👦 لوحة متابعة الأولياء',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 12),
-              for (final prof in ctrl.profiles)
-                Card(
-                  child: ListTile(
-                    title: Text(
-                      '${prof.name} (${prof.levelCode})',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(
-                      'وقت الدراسة اليوم: ${prof.todayStudyMinutes} / ${prof.dailyGoalMinutes} د\n'
-                      'المواد الضعيفة: ${prof.weakSubjects.map((s) => ctrl.subjectName(s)).join("، ")}',
-                    ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.flag, color: Color(0xFF0B7A3E)),
-                      onPressed: () {
-                        prof.dailyGoalMinutes =
-                            prof.dailyGoalMinutes == 45 ? 60 : 45;
-                        ctrl.saveState();
-                        Navigator.pop(ctx);
-                      },
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: CircleAvatar(
+                      radius: 42,
+                      backgroundColor: const Color(0xFF147A42).withOpacity(0.14),
+                      child: Text(
+                        p.gender == 'female' ? '👧🏻' : '👦🏻',
+                        style: const TextStyle(fontSize: 48),
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  void _showAddProfileDialog(BuildContext context, AppController ctrl) {
-    final nameCtrl = TextEditingController();
-    String lvl = '5AP';
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('إضافة ملف تلميذ جديد'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: nameCtrl,
-              decoration: const InputDecoration(labelText: 'اسم التلميذ(ة)'),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              value: lvl,
-              items: AppController.allLevels
-                  .map(
-                    (e) => DropdownMenuItem(
-                      value: e['code'],
-                      child: Text(e['ar']!),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _nameCtrl,
+                    decoration: InputDecoration(
+                      labelText: ctrl.tr('الاسم', 'Prénom', 'Name'),
+                      prefixIcon: const Icon(Icons.person_outline),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                     ),
-                  )
-                  .toList(),
-              onChanged: (v) {
-                if (v != null) lvl = v;
-              },
-            ),
-          ],
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              ctrl.profiles.add(
-                StudentProfile(
-                  id: 'p_${DateTime.now().millisecondsSinceEpoch}',
-                  name: nameCtrl.text.trim().isEmpty
-                      ? 'تلميذ جديد'
-                      : nameCtrl.text.trim(),
-                  levelCode: lvl,
-                ),
-              );
-              ctrl.activeProfileIndex = ctrl.profiles.length - 1;
-              ctrl.saveState();
-              Navigator.pop(ctx);
-            },
-            child: const Text('إضافة'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showLinkAccountDialog(BuildContext context, AppController ctrl) {
-    final emailCtrl = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('ربط الحساب المحلي'),
-        content: TextField(
-          controller: emailCtrl,
-          decoration: const InputDecoration(
-            labelText: 'البريد الإلكتروني (اختياري)',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              ctrl.isGuest = false;
-              ctrl.accountName = ctrl.currentProfile.name;
-              ctrl.accountEmail = emailCtrl.text.trim();
-              ctrl.saveState();
-              Navigator.pop(ctx);
-            },
-            child: const Text('ربط وحفظ التقدم'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showApiKeyDialog(BuildContext context, AppController ctrl) {
-    final keyCtrl = TextEditingController(text: ctrl.geminiApiKey);
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('إعداد مفتاح Google Gemini API'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'للحصول على مفتاح مجاني: افتح aistudio.google.com ثم اضغط Get API Key والصقه هنا (يُحفظ في هاتفك فقط).',
-              style: TextStyle(fontSize: 13),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: keyCtrl,
-              decoration: const InputDecoration(
-                hintText: 'AIzaSy...',
-                border: OutlineInputBorder(),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    ctrl.tr('الجنس:', 'Sexe :', 'Gender:'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ChoiceChip(
+                          label: Text('👦🏻 ${ctrl.tr("ذكر", "Garçon", "Male")}'),
+                          selected: p.gender == 'male',
+                          onSelected: (_) {
+                            setState(() => p.gender = 'male');
+                            ctrl.saveState();
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ChoiceChip(
+                          label: Text('👧🏻 ${ctrl.tr("أنثى", "Fille", "Female")}'),
+                          selected: p.gender == 'female',
+                          onSelected: (_) {
+                            setState(() => p.gender = 'female');
+                            ctrl.saveState();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF147A42),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    onPressed: () {
+                      if (_nameCtrl.text.trim().isNotEmpty) {
+                        p.name = _nameCtrl.text.trim();
+                        ctrl.saveState();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              ctrl.tr('تم حفظ معلومات الحساب بنجاح', 'Profil enregistré', 'Profile saved'),
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.save_outlined),
+                    label: Text(ctrl.tr('حفظ التعديلات', 'Enregistrer', 'Save Changes')),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              ctrl.geminiApiKey = keyCtrl.text.trim();
-              ctrl.saveState();
-              Navigator.pop(ctx);
-            },
-            child: const Text('حفظ'),
           ),
-        ],
-      ),
-    );
-  }
-
-  void _showBackupDialog(BuildContext context, AppController ctrl) {
-    final jsonCtrl = TextEditingController(text: ctrl.exportBackupJson());
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('النسخ الاحتياطي والاستعادة (JSON)'),
-        content: TextField(
-          controller: jsonCtrl,
-          maxLines: 8,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: jsonCtrl.text));
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('تم نسخ النسخة الاحتياطية!')),
-              );
-            },
-            child: const Text('نسخ'),
-          ),
-          FilledButton(
-            onPressed: () {
-              ctrl.restoreFromBackupJson(jsonCtrl.text);
-              Navigator.pop(ctx);
-            },
-            child: const Text('استعادة'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showAboutDialog(BuildContext context, AppController ctrl) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('حول ستدي دي زد (Study DZ)'),
-        content: const Text(
-          'تطبيق تعليمي مجاني ومستقل لمرافقة التلاميذ الجزائريين في الأطوار الثلاثة (الابتدائي، المتوسط، الثانوي).\n\n'
-          'إخلاء مسؤولية هام:\n'
-          'هذا التطبيق غير رسمي وغير تابع لوزارة التربية الوطنية الجزائرية ولا للديوان الوطني للامتحانات والمسابقات (ONEC).',
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('حسناً'),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const CircleAvatar(
+                        backgroundColor: Colors.red,
+                        foregroundColor: Colors.white,
+                        child: Text('G', style: TextStyle(fontWeight: FontWeight.w900)),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          ctrl.isGoogleSignedIn
+                              ? ctrl.tr(
+                                  'مرتبط بحساب Google: ${ctrl.accountEmail}',
+                                  'Connecté avec Google : ${ctrl.accountEmail}',
+                                  'Signed in with Google: ${ctrl.accountEmail}',
+                                )
+                              : ctrl.tr(
+                                  'ربط أو تسجيل الدخول بحساب Google',
+                                  'Se connecter avec Google',
+                                  'Sign in with Google',
+                                ),
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _emailCtrl,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      labelText: ctrl.tr('بريد حساب Google', 'Adresse Gmail', 'Google Email'),
+                      prefixIcon: const Icon(Icons.email_outlined),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                    ),
+                    onPressed: () {
+                      ctrl.isGoogleSignedIn = true;
+                      ctrl.isGuest = false;
+                      ctrl.accountEmail = _emailCtrl.text.trim();
+                      if (_nameCtrl.text.trim().isNotEmpty) {
+                        p.name = _nameCtrl.text.trim();
+                        ctrl.accountName = p.name;
+                      }
+                      ctrl.saveState();
+                      setState(() {});
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            ctrl.tr(
+                              'تم تسجيل الدخول بحساب Google بنجاح!',
+                              'Connecté avec Google !',
+                              'Signed in with Google successfully!',
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.login),
+                    label: Text(
+                      ctrl.tr(
+                        'تسجيل الدخول باستخدام Google',
+                        'Connexion Google',
+                        'Sign in with Google',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -580,52 +497,362 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-class _StudyBarChartPainter extends CustomPainter {
-  final Map<String, int> data;
-  final bool isDark;
-
-  _StudyBarChartPainter({required this.data, required this.isDark});
+class AboutUsPage extends StatelessWidget {
+  const AboutUsPage({super.key});
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final entries = data.entries.toList();
-    if (entries.isEmpty) return;
-
-    int maxVal = 10;
-    for (final e in entries) {
-      if (e.value > maxVal) maxVal = e.value;
-    }
-
-    final barWidth = (size.width / (entries.length * 2)).clamp(16.0, 44.0);
-    final paint = Paint()
-      ..color = const Color(0xFF0B7A3E)
-      ..style = PaintingStyle.fill;
-
-    for (int i = 0; i < entries.length; i++) {
-      final ratio = entries[i].value / maxVal;
-      final barHeight = (size.height - 36) * ratio;
-      final x = (i * 2 + 0.5) * barWidth;
-      final rect = RRect.fromRectAndRadius(
-        Rect.fromLTWH(x, size.height - 24 - barHeight, barWidth, barHeight),
-        const Radius.circular(6),
-      );
-      canvas.drawRRect(rect, paint);
-
-      final tp = TextPainter(
-        text: TextSpan(
-          text: '${entries[i].value}د',
-          style: TextStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: isDark ? Colors.white : Colors.black87,
+  Widget build(BuildContext context) {
+    final ctrl = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ctrl.tr('من نحن', 'À propos de nous', 'About Us')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Study DZ • ستدي دي زد 🇩🇿',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF147A42),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    ctrl.tr(
+                      'منصة تعليمية جزائرية شاملة صُممت لمرافقة التلاميذ في جميع الأطوار التعليمية الثلاثة (الابتدائي، المتوسط، الثانوي) مع الدروس والملخصات، الفروض والاختبارات، الكتب المدرسية، ومواضيع الشهادات الرسمية من 2008 إلى 2026، بالإضافة إلى حاسبة المعدل المعتمدة.\n\n'
+                      'إخلاء مسؤولية: هذا التطبيق مبادرة تعليمية مستقلة وغير تابع لوزارة التربية الوطنية أو الديوان الوطني للامتحانات والمسابقات (ONEC).',
+                      'Study DZ est une application éducative algérienne couvrant le Primaire, le Moyen (BEM) et le Secondaire (BAC).',
+                      'Study DZ is an Algerian educational platform covering Primary, Middle (BEM), and High School (BAC) levels.\n\n'
+                      'Disclaimer: Study DZ is an independent educational application and does NOT represent or affiliate with the Algerian Ministry of National Education or any government entity.',
+                    ),
+                    style: const TextStyle(fontSize: 15.5, height: 1.7),
+                  ),
+                  const SizedBox(height: 14),
+                  const Divider(),
+                  const SizedBox(height: 8),
+                  Text(
+                    ctrl.tr(
+                      'مصدر المعلومات والامتحانات الرسمية:',
+                      'Source officielle des examens nationaux :',
+                      'Official Source of Government Exam Info:',
+                    ),
+                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14.5),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF147A42),
+                      side: const BorderSide(color: Color(0xFF147A42)),
+                    ),
+                    onPressed: () => AppController.openExternalUrl('https://www.education.gov.dz'),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                    label: const Text('https://www.education.gov.dz'),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF147A42),
+                    ),
+                    onPressed: () => AppController.openPlayStoreRating(),
+                    icon: const Icon(Icons.star_rate_rounded, color: Color(0xFFF5B800)),
+                    label: Text(
+                      ctrl.tr('تقييم التطبيق على Google Play', 'Noter sur Google Play', 'Rate on Google Play'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-        textDirection: TextDirection.rtl,
-      )..layout();
-      tp.paint(canvas, Offset(x, size.height - 20));
-    }
+        ],
+      ),
+    );
+  }
+}
+
+class PrivacyPolicyPage extends StatelessWidget {
+  const PrivacyPolicyPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ctrl = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ctrl.tr('سياسة الخصوصية', 'Politique de confidentialité', 'Privacy Policy')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ctrl.tr('سياسة الخصوصية وحماية البيانات', 'Protection des données', 'Data Privacy Policy'),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF147A42),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    ctrl.tr(
+                      '1. التخزين المحلي الكامل: يتم حفظ جميع بياناتك وعلاماتك محلياً داخل ذاكرة هاتفك فقط.\n\n'
+                      '2. الإعلانات: يستخدم التطبيق إعلانات Google AdMob لدعم استمرارية الخدمة مجاناً للتلاميذ.\n\n'
+                      '3. عدم مشاركة البيانات الشخصية: لا نقوم ببيع أو مشاركة أي بيانات شخصية مع أي طرف ثالث.',
+                      'Toutes vos préférences et notes sont enregistrées localement sur votre téléphone.',
+                      'All profile settings and calculated marks are stored locally on your device.',
+                    ),
+                    style: const TextStyle(fontSize: 15.5, height: 1.7),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Future<void> showStudyWalkthrough(BuildContext context) async {
+  final ctrl = AppScope.of(context);
+  await showDialog<void>(
+    context: context,
+    barrierDismissible: true,
+    builder: (ctx) => const _StudyWalkthroughDialog(),
+  );
+  if (!ctrl.hasSeenWalkthrough) {
+    ctrl.hasSeenWalkthrough = true;
+    ctrl.saveState();
+  }
+}
+
+class _StudyWalkthroughDialog extends StatefulWidget {
+  const _StudyWalkthroughDialog();
+
+  @override
+  State<_StudyWalkthroughDialog> createState() => _StudyWalkthroughDialogState();
+}
+
+class _StudyWalkthroughDialogState extends State<_StudyWalkthroughDialog> {
+  final PageController _pageCtrl = PageController();
+  int _currentPage = 0;
+
+  @override
+  void dispose() {
+    _pageCtrl.dispose();
+    super.dispose();
   }
 
   @override
-  bool shouldRepaint(covariant _StudyBarChartPainter oldDelegate) => true;
+  Widget build(BuildContext context) {
+    final ctrl = AppScope.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final slides = [
+      {
+        'emoji': '🎓',
+        'title': ctrl.tr(
+          'أرشيف شامل لجميع الأطوار',
+          'Archives complètes pour tous les niveaux',
+          'Complete Exam & Study Archives',
+        ),
+        'body': ctrl.tr(
+          'تصفح الدروس، الملخصات، الفروض، والاختبارات للابتدائي والمتوسط والثانوي، بالإضافة إلى مواضيع البكالوريا والبيام الرسمية من 2008 إلى 2026.',
+          'Accédez aux cours, résumés, devoirs, examens et sujets officiels du BAC et BEM de 2008 à 2026.',
+          'Browse lessons, summaries, tests, and official BAC & BEM exam papers with corrections from 2008 to 2026.',
+        ),
+      },
+      {
+        'emoji': '📄',
+        'title': ctrl.tr(
+          'قارئ PDF ذكي يعمل بدون إنترنت',
+          'Lecteur PDF hors-ligne intégré',
+          'Offline Built-In PDF Reader',
+        ),
+        'body': ctrl.tr(
+          'أي ملف تفتحه يُحفظ تلقائياً في هاتفك للمراجعة لاحقاً بدون إنترنت، مع التمرير العمودي السلس، الانتقال السريع لأي صفحة، وحفظ نسخة للطباعة.',
+          'Chaque fichier ouvert est mis en cache automatiquement pour une lecture hors-ligne fluide avec saut de page rapide.',
+          'Every opened PDF is cached locally for offline review with vertical scrolling, quick page jump, and print export.',
+        ),
+      },
+      {
+        'emoji': '🧮',
+        'title': ctrl.tr(
+          'حاسبة المعدل وخطة النجاح',
+          'Calculateur de moyenne et objectif',
+          'Grade Calculator & Study Plan',
+        ),
+        'body': ctrl.tr(
+          'احسب معدلك الفصلي أو معدل شهادة BAC و BEM وفق المعاملات الجزائرية الرسمية، وتعرّف على النقاط اللازمة للنجاح في الفصول القادمة.',
+          'Calculez vos moyennes trimestrielles ou officielles (BAC / BEM) selon les coefficients algériens.',
+          'Calculate trimester or official BAC/BEM averages with Algerian coefficients and plan target scores.',
+        ),
+      },
+      {
+        'emoji': '⚙️',
+        'title': ctrl.tr(
+          'تخصيص المظهر والتحكم السهل',
+          'Thème système et contrôle facile',
+          'System Theme & Easy Settings',
+        ),
+        'body': ctrl.tr(
+          'افتح القائمة الجانبية (☰) لاختيار المظهر التلقائي حسب النظام أو الفاتح أو الداكن، تغيير اللغة، تقييم التطبيق، أو إعادة فتح هذا الدليل في أي وقت.',
+          'Ouvrez le menu (☰) pour choisir le thème (Système, Clair, Sombre), changer la langue ou noter l\'application.',
+          'Open the side menu (☰) anytime to switch between System, Light, and Dark themes, change language, or rate Study DZ.',
+        ),
+      },
+    ];
+
+    final isLast = _currentPage == slides.length - 1;
+
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  ctrl.tr('دليل Study DZ', 'Guide Study DZ', 'Study DZ Guide'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    color: Color(0xFF147A42),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(ctrl.tr('تخطي', 'Passer', 'Skip')),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 245,
+              child: PageView.builder(
+                controller: _pageCtrl,
+                itemCount: slides.length,
+                onPageChanged: (idx) => setState(() => _currentPage = idx),
+                itemBuilder: (ctx, idx) {
+                  final s = slides[idx];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 74,
+                          height: 74,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF147A42).withOpacity(isDark ? 0.25 : 0.12),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: Text(s['emoji']!, style: const TextStyle(fontSize: 38)),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          s['title']!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          s['body']!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14,
+                            height: 1.5,
+                            color: isDark ? Colors.white70 : Colors.black87,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(slides.length, (i) {
+                final active = i == _currentPage;
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: active ? 22 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: active ? const Color(0xFF147A42) : Colors.grey.shade400,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                if (_currentPage > 0)
+                  TextButton(
+                    onPressed: () {
+                      _pageCtrl.previousPage(
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut,
+                      );
+                    },
+                    child: Text(ctrl.tr('السابق', 'Précédent', 'Back')),
+                  )
+                else
+                  const SizedBox(width: 64),
+                const Spacer(),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF147A42),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () {
+                    if (isLast) {
+                      Navigator.of(context).pop();
+                    } else {
+                      _pageCtrl.nextPage(
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut,
+                      );
+                    }
+                  },
+                  icon: Icon(isLast ? Icons.check_rounded : Icons.arrow_forward_rounded, size: 18),
+                  label: Text(
+                    isLast
+                        ? ctrl.tr('ابدأ الآن', 'Commencer', 'Get Started')
+                        : ctrl.tr('التالي', 'Suivant', 'Next'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
