@@ -81,7 +81,7 @@ class _HomeShellState extends State<HomeShell> {
               items: [
                 (Icons.home_rounded, app.tr('سنتي', 'Mon année', 'My year'), Brand.green),
                 (Icons.local_library_rounded, app.tr('المكتبة', 'Biblio', 'Library'), const Color(0xFF2C5FE0)),
-                (Icons.event_available_rounded, app.tr('خطتي', 'Mon plan', 'My plan'), const Color(0xFFC6430B)),
+                (Icons.event_available_rounded, app.tr('خطتي', 'Mon plan', 'My plan'), Brand.ember),
                 (Icons.calculate_rounded, app.tr('المعدل', 'Moyenne', 'Average'), const Color(0xFF7440D6)),
                 (Icons.person_rounded, app.tr('حسابي', 'Profil', 'Profile'), const Color(0xFFC92A6B)),
               ],

@@ -53,7 +53,7 @@ class _GuideState extends State<_Guide> {
         ),
       ),
       (
-        const _GuideIcon(Icons.local_fire_department_rounded, Color(0xFFC6430B)),
+        const _GuideIcon(Icons.local_fire_department_rounded, Brand.ember),
         app.tr('خطة تناسبك وسلسلة أيام', 'Un plan pour toi et une série de jours', 'A plan for you and a daily streak'),
         app.tr(
           'اختر شعبتك وأيامك، وتصلك خطة اليوم والأسبوع والشهر. حقق هدفك كل يوم لتكبر سلسلتك 🔥',

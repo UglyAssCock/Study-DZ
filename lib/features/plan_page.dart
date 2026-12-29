@@ -14,7 +14,7 @@ import 'levels.dart';
 import 'plan_setup.dart';
 import 'plan_widgets.dart';
 
-const _orange = Color(0xFFC6430B);
+const _orange = Brand.ember;
 
 /// "My plan": day, week and month.
 class PlanPage extends StatefulWidget {

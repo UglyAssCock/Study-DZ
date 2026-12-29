@@ -7,6 +7,9 @@ class Brand {
   static const greenBright = Color(0xFF22A861);
   static const gold = Color(0xFFF5B800);
   static const flame = Color(0xFFFF7A1A);
+
+  /// The same colour for buttons and text: white can be read on it.
+  static const ember = Color(0xFFC6430B);
   static const red = Color(0xFFD23B3B);
   static const ink = Color(0xFF14241A);
 }

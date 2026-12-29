@@ -327,9 +327,9 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
       context,
       title: a.tr('حفظ نسخة للطباعة', 'Enregistrer une copie à imprimer', 'Save a copy to print'),
       body: a.tr(
-        'نضع الملف في مجلد Download بهاتفك لتطبعه أو ترسله إلى المكتبة. شاهد إعلاناً قصيراً لدعم التطبيق.',
-        'Le fichier est copié dans le dossier Download pour l\'imprimer ou l\'envoyer. Une courte publicité soutient l\'application.',
-        'The file is copied to your Download folder so you can print or send it. A short ad supports the app.',
+        'نضع الملف في مجلد Download بهاتفك لتطبعه أو ترسله إلى المكتبة. شاهد إعلاناً قصيراً لحفظ النسخة.',
+        'Le fichier est copié dans le dossier Download pour l\'imprimer ou l\'envoyer. Regarde une courte publicité pour l\'enregistrer.',
+        'The file is copied to your Download folder so you can print or send it. Watch a short ad to save it.',
       ),
       button: a.tr('شاهد الإعلان واحفظ', 'Voir la pub et enregistrer', 'Watch the ad and save'),
     );

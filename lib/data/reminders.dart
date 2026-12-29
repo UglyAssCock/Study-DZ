@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../core/app.dart';
 import '../core/dates.dart';
 import 'curriculum.dart';
+import 'streak.dart';
 
 /// One notification to be shown at a given time.
 class PlannedReminder {
@@ -120,18 +121,20 @@ class Reminders extends ChangeNotifier {
     final now = _app.now(), today = dayOf(now), streak = _app.streak;
     final out = <PlannedReminder>[];
     DateTime at(DateTime d, int h, int m) => DateTime(d.year, d.month, d.day, h, m);
+    // The day after the one that would break the streak: it can still be won back.
+    final broken = streak.doneToday ? addDays(today, 1) : today;
+    final rescue = streak.current >= Streak.worthSaving && streak.freezes == 0 && streak.canRepairOn(addDays(broken, 1)) ? addDays(broken, 1) : null;
 
     for (var i = 0; i < days; i++) {
       final day = addDays(today, i), when = at(day, hour, minute);
       if (!when.isAfter(now) || (i == 0 && streak.doneToday)) continue;
-      final (title, body) = _daily(day, i);
+      final (title, body) = day == rescue ? _lost() : _daily(day, i);
       out.add(PlannedReminder(100 + i, when, title, body));
     }
     // The evening message only makes sense on the next day that can break the streak.
     if (streak.current > 0) {
-      final day = streak.doneToday ? addDays(today, 1) : today;
       final late = hour * 60 + minute >= 19 * 60 + 30;
-      final when = late ? at(day, 22, 0) : at(day, 20, 45);
+      final when = late ? at(broken, 22, 0) : at(broken, 20, 45);
       if (when.isAfter(now)) out.add(PlannedReminder(200, when, _danger().$1, _danger().$2));
     }
     return out..sort((a, b) => a.at.compareTo(b.at));
@@ -146,6 +149,15 @@ class Reminders extends ChangeNotifier {
         '${hi.isEmpty ? '' : '$hi, '}quelques minutes suffisent pour garder tes ${countDays(n, 'fr')}. Le fennec t\'attend !',
         '${hi.isEmpty ? '' : '$hi, '}a few minutes will save your ${countDays(n, 'en')}. The fennec is waiting!',
       ),
+    );
+  }
+
+  (String, String) _lost() {
+    final n = _app.streak.current;
+    return (
+      _app.tr('🦊 يمكنك استرجاع سلسلتك', '🦊 Ta série peut revenir', '🦊 You can get your streak back'),
+      _app.tr('انقطعت أمس سلسلة ${countDays(n, 'ar')}. افتح التطبيق اليوم وأكملها من حيث توقفت.', 'Ta série de ${countDays(n, 'fr')} s\'est arrêtée hier. Ouvre l\'application aujourd\'hui pour la reprendre.',
+          'Your streak of ${countDays(n, 'en')} ended yesterday. Open the app today to carry on.'),
     );
   }
 

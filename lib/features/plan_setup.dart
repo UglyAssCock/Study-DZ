@@ -43,7 +43,7 @@ class _PlanSetupPageState extends State<PlanSetupPage> {
     final app = App.of(context), look = Look.of(context), lang = app.lang, minutes = PlanChoice.minutesFor(_level);
     final subjects = planWeights(_level, _stream, const {});
     final ids = subjects.keys.toList()..sort((a, b) => subjects[b]!.compareTo(subjects[a]!));
-    const orange = Color(0xFFC6430B);
+    const orange = Brand.ember;
     Widget heading(String t, [String? more]) => Padding(
           padding: const EdgeInsets.only(top: 24, bottom: 10),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

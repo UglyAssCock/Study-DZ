@@ -177,7 +177,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Pop(
           onTap: () => setState(() => _remind = !_remind),
           child: Row(children: [
-            Icon(Icons.notifications_active_rounded, size: 30, color: look.onWash(const Color(0xFFC6430B))),
+            Icon(Icons.notifications_active_rounded, size: 30, color: look.onWash(Brand.ember)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

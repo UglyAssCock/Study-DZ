@@ -18,7 +18,7 @@ class ReminderRow extends StatelessWidget {
       onTap: () => _toggle(context, !r.on),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(children: [
-        Icon(r.on ? Icons.notifications_active_rounded : Icons.notifications_off_rounded, size: 28, color: r.on ? look.onWash(const Color(0xFFC6430B)) : look.soft),
+        Icon(r.on ? Icons.notifications_active_rounded : Icons.notifications_off_rounded, size: 28, color: r.on ? look.onWash(Brand.ember) : look.soft),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -42,8 +42,13 @@ class AdPolicy {
 
   bool get adFree => adFreeLeft > Duration.zero;
 
+  /// One more ad would not go over the longest session.
+  bool get canAddFreeTime => adFreeLeft <= const Duration(minutes: AdsConfig.adFreeMaxMinutes - AdsConfig.adFreeMinutes);
+
+  /// Starts an ad-free session, or makes the current one longer.
   void startAdFree() {
-    _freeUntil = _now().add(const Duration(minutes: AdsConfig.adFreeMinutes));
+    if (!canAddFreeTime) return;
+    _freeUntil = _now().add(adFreeLeft + const Duration(minutes: AdsConfig.adFreeMinutes));
     _store.save();
   }
 
@@ -67,6 +72,13 @@ class AdPolicy {
     if (_now().difference(_since).inHours < AdsConfig.quietFirstHours) return false;
     if (_last != null && _now().difference(_last!).inMinutes < AdsConfig.minutesBetweenFullScreen) return false;
     return _shownToday < (child! ? AdsConfig.fullScreenPerDayChildren : AdsConfig.fullScreenPerDay);
+  }
+
+  /// Somebody who has just chosen to watch an ad does not get a full-screen one right after it.
+  void rewardWatched() {
+    _last = _now();
+    _documents = 0;
+    _store.save();
   }
 
   int get _shownToday => _day == dayKey(_now()) ? _today : 0;

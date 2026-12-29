@@ -21,8 +21,10 @@ class AdsConfig {
   static const hoursBetweenAppOpen = 24;
   static const minutesAwayBeforeAppOpen = 30;
 
-  /// Length of the ad-free session a student can win by watching one ad.
+  /// Length of the ad-free session a student can win by watching one ad, and how long it can become
+  /// when they choose to watch another one before it ends.
   static const adFreeMinutes = 60;
+  static const adFreeMaxMinutes = 180;
 
   /// Google's test ads: always in debug builds, and in `flutter build apk --dart-define=TEST_ADS=true`.
   /// Use such a build on your own phone, because tapping your own real ads can get the account banned.

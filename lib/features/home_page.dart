@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../ads/ad_widgets.dart';
-import '../ads/ads_config.dart';
 import '../core/app.dart';
 import '../core/dates.dart';
 import '../data/curriculum.dart';
@@ -19,6 +17,7 @@ import 'file_tile.dart';
 import 'levels.dart';
 import 'official_page.dart';
 import 'plan_widgets.dart';
+import 'rewards.dart';
 import 'saved_page.dart';
 import 'streak_page.dart';
 import 'subject_page.dart';
@@ -41,6 +40,7 @@ class HomePage extends StatelessWidget {
     var order = 0;
 
     final sections = <Widget>[
+      if (app.streak.lost != null) const _Pad(LostStreakCard()),
       if (app.planner.exists) const TodayCard() else const _PlanInvite(),
       if (unfinished != null) _ContinueCard(unfinished.$2!),
       if (others.isNotEmpty)
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
         SubjectGrid(level: s.level, stream: s.stream),
       ])),
       if (const {'3AS', '4AM', '5AP'}.contains(s.level)) _Pad(OfficialCard(level: s.level, stream: s.stream)),
-      if (app.ads.ready) const _Pad(_AdFreeCard()),
+      if (app.ads.ready) const _Pad(AdFreeCard()),
     ];
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -179,7 +179,7 @@ class _StreakButton extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Flame(size: 24, on: on),
           const SizedBox(width: 5),
-          Text('$count', style: TextStyle(fontSize: 17, height: 1.35, fontWeight: FontWeight.w800, color: on ? const Color(0xFFC6430B) : Colors.white)),
+          Text('$count', style: TextStyle(fontSize: 17, height: 1.35, fontWeight: FontWeight.w800, color: on ? Brand.ember : Colors.white)),
         ]),
       );
 }
@@ -279,7 +279,7 @@ class _PlanInvite extends StatelessWidget {
     final app = App.of(context);
     return _Pad(Pop(
       onTap: () => app.tab.value = 2,
-      color: const Color(0xFFC6430B),
+      color: Brand.ember,
       child: Row(children: [
         const Icon(Icons.event_available_rounded, size: 40, color: Colors.white),
         const SizedBox(width: 12),
@@ -492,40 +492,4 @@ class OfficialCard extends StatelessWidget {
       ]),
     );
   }
-}
-
-/// One hour without ads in exchange for one that the student chooses to watch.
-class _AdFreeCard extends StatelessWidget {
-  const _AdFreeCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final app = App.of(context), look = Look.of(context), left = app.ads.policy.adFreeLeft;
-    return Pop(
-      onTap: left > Duration.zero ? null : () => offerAdFree(context),
-      child: Row(children: [
-        Icon(Icons.self_improvement_rounded, size: 32, color: look.onWash(const Color(0xFF2C5FE0))),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            left > Duration.zero
-                ? app.tr('بدون إعلانات لمدة ${left.inMinutes + 1} دقيقة أخرى. ركّز!', 'Sans publicité encore ${left.inMinutes + 1} min. Concentre-toi !', 'No ads for ${left.inMinutes + 1} more minutes. Focus!')
-                : app.tr('شاهد إعلاناً واحداً، وراجع ${AdsConfig.adFreeMinutes} دقيقة بدون إعلانات', 'Une pub, puis ${AdsConfig.adFreeMinutes} min sans publicité', 'Watch one ad, then study ${AdsConfig.adFreeMinutes} minutes without ads'),
-            style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700),
-          ),
-        ),
-      ]),
-    );
-  }
-}
-
-Future<void> offerAdFree(BuildContext context) async {
-  final app = App.read(context);
-  final ok = await offerForAd(
-    context,
-    title: app.tr('ساعة تركيز بدون إعلانات', 'Une heure sans publicité', 'One hour without ads'),
-    body: app.tr('إعلان واحد الآن، ثم لا إعلانات لمدة ${AdsConfig.adFreeMinutes} دقيقة.', 'Une pub maintenant, puis plus rien pendant ${AdsConfig.adFreeMinutes} minutes.', 'One ad now, then none for ${AdsConfig.adFreeMinutes} minutes.'),
-    button: app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad'),
-  );
-  if (ok) app.ads.startAdFree();
 }

@@ -12,6 +12,7 @@ import 'home_page.dart';
 import 'info_pages.dart';
 import 'levels.dart';
 import 'reminder_row.dart';
+import 'rewards.dart';
 import 'saved_page.dart';
 import 'streak_page.dart';
 
@@ -69,6 +70,11 @@ class MorePage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         const ReminderRow(),
+        if (app.ads.ready) ...[
+          title(app.tr('مكافآت', 'Récompenses', 'Rewards')),
+          const AdFreeCard(),
+          if (app.streak.canGetFreeze) const Padding(padding: EdgeInsets.only(top: 12), child: FreezeCard()),
+        ],
         title(app.tr('تابعنا', 'Suis-nous', 'Follow us')),
         Row(children: [
           Expanded(child: PopButton('Facebook', icon: Icons.facebook, color: const Color(0xFF1566D6), onTap: () => openLink(context, facebookUrl))),

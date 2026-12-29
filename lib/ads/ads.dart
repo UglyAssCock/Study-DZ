@@ -25,6 +25,7 @@ class Ads extends ChangeNotifier {
   RewardedAd? _rewarded;
   AppOpenAd? _appOpen;
   DateTime? _appOpenAt, _leftAt;
+  Timer? _freeTimer;
   bool _loadingInterstitial = false, _loadingRewarded = false, _loadingAppOpen = false;
 
   /// True when Google asks for a permanent "privacy options" button.
@@ -100,7 +101,8 @@ class Ads extends ChangeNotifier {
   void startAdFree() {
     policy.startAdFree();
     notifyListeners();
-    Timer(policy.adFreeLeft + const Duration(seconds: 1), notifyListeners);
+    _freeTimer?.cancel();
+    _freeTimer = Timer(policy.adFreeLeft + const Duration(seconds: 1), notifyListeners);
   }
 
   // ---- Full-screen ads ---------------------------------------------------------------------------
@@ -140,10 +142,11 @@ class Ads extends ChangeNotifier {
   }
 
   /// Plays a rewarded ad. True when the reward was earned, or when there is no ad to show: a student
-  /// without a connection is never blocked by a missing ad.
-  Future<bool> reward() async {
+  /// without a connection is never blocked by a missing ad. During an ad-free session everything is
+  /// free, except [always] what makes the session longer.
+  Future<bool> reward({bool always = false}) async {
     final ad = _rewarded;
-    if (policy.adFree) return true;
+    if (policy.adFree && !always) return true;
     if (ad == null) {
       _loadRewarded();
       return true;
@@ -155,6 +158,7 @@ class Ads extends ChangeNotifier {
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         _showing = false;
+        policy.rewardWatched();
         _loadRewarded();
         closed.complete(earned);
       },

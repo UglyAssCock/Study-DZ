@@ -88,6 +88,37 @@ void main() {
     expect((p.adFree, p.banners), (false, true));
   });
 
+  test('a second ad makes the session longer, up to ${AdsConfig.adFreeMaxMinutes} minutes', () {
+    final p = policy()..startAdFree();
+    now = now.add(const Duration(minutes: 20));
+    expect((p.adFreeLeft.inMinutes, p.canAddFreeTime), (40, true));
+    p.startAdFree();
+    expect(p.adFreeLeft.inMinutes, 100);
+    p.startAdFree();
+    expect((p.adFreeLeft.inMinutes, p.canAddFreeTime), (160, false));
+    p.startAdFree();
+    expect(p.adFreeLeft.inMinutes, 160);
+  });
+
+  test('no full-screen ad right after an ad the student chose to watch', () {
+    final p = policy();
+    p.documentClosed();
+    p.documentClosed();
+    p.rewardWatched();
+    expect(p.documentClosed(), isFalse);
+    now = now.add(const Duration(minutes: AdsConfig.minutesBetweenFullScreen));
+    expect([p.documentClosed(), p.documentClosed()], [false, true]);
+    expect(dayOfReading(p), AdsConfig.fullScreenPerDay, reason: 'it does not count as one of them');
+  });
+
+  test('no text asks for support next to an ad', () {
+    // Google only allows a description of the reward: https://support.google.com/admob/answer/7313578
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+      if (f.path.endsWith('ad_widgets.dart')) continue;
+      expect(f.readAsStringSync(), isNot(matches(RegExp('لدعم التطبيق|ادعمنا|ادعم التطبيق|soutien[st]? l|supports? (the app|us)'))), reason: f.path);
+    }
+  });
+
   test('the AdMob app id in the manifest belongs to the same publisher as the ad units', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
     final id = RegExp(r'ca-app-pub-(\d+)~\d+').firstMatch(manifest)!.group(1);

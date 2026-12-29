@@ -72,10 +72,13 @@ class _AdBannerState extends State<AdBanner> {
 }
 
 /// Offers something in exchange for a short ad. The student always chooses, and gets it for free during
-/// an ad-free session or when no ad is available.
-Future<bool> offerForAd(BuildContext context, {required String title, required String body, required String button}) async {
+/// an ad-free session (unless [always]) or when no ad is available.
+///
+/// Google's rules (https://support.google.com/admob/answer/7313578): [title] and [body] say what the
+/// student gets and that an ad has to be watched. Nothing else may push them, such as "support the app".
+Future<bool> offerForAd(BuildContext context, {required String title, required String body, String? button, bool always = false}) async {
   final app = App.read(context);
-  if (app.ads.policy.adFree) return true;
+  if (app.ads.policy.adFree && !always) return true;
   final yes = await showSheet<bool>(
     context,
     (c) => Padding(
@@ -85,13 +88,14 @@ Future<bool> offerForAd(BuildContext context, {required String title, required S
         const SizedBox(height: 6),
         Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.5, color: Look.of(c).soft)),
         const SizedBox(height: 18),
-        PopButton(button, icon: Icons.play_circle_fill_rounded, color: Brand.gold, onTap: () => Navigator.pop(c, true)),
+        PopButton(button ?? app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad'),
+            icon: Icons.play_circle_fill_rounded, color: Brand.gold, onTap: () => Navigator.pop(c, true)),
         TextButton(onPressed: () => Navigator.pop(c, false), child: Text(app.tr('ليس الآن', 'Pas maintenant', 'Not now'))),
       ]),
     ),
   );
   if (yes != true) return false;
-  final earned = await app.ads.reward();
+  final earned = await app.ads.reward(always: always);
   if (!earned && context.mounted) {
     toast(context, app.tr('أُغلق الإعلان قبل نهايته', 'La publicité a été fermée trop tôt', 'The ad was closed before the end'));
   }

@@ -10,6 +10,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'onboarding.dart';
 import 'reminder_row.dart';
+import 'rewards.dart';
 
 /// Streak, study days of the month, daily goal and reminder.
 class StreakPage extends StatefulWidget {
@@ -62,6 +63,7 @@ class _StreakPageState extends State<StreakPage> {
             ]),
           ]),
         ),
+        if (s.lost != null) const Padding(padding: EdgeInsets.only(top: 14), child: LostStreakCard()),
         const SizedBox(height: 14),
         Row(children: [
           for (final (i, (value, label, icon, color)) in [
@@ -91,6 +93,7 @@ class _StreakPageState extends State<StreakPage> {
           ),
           style: TextStyle(fontSize: 14, height: 1.55, fontWeight: FontWeight.w500, color: look.soft),
         ),
+        if (s.canGetFreeze) const Padding(padding: EdgeInsets.only(top: 12), child: FreezeCard()),
         const SizedBox(height: 20),
         SectionTitle(app.tr('هدفي اليومي', 'Mon objectif quotidien', 'My daily goal')),
         const SizedBox(height: 10),

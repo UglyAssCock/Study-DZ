@@ -17,6 +17,7 @@ void main() {
       for (final c in Cycle.values) c.code: c.color,
       'green': Brand.green,
       'red': Brand.red,
+      'ember': Brand.ember,
     };
     colours.forEach((name, c) => expect(contrast(Colors.white, c), greaterThanOrEqualTo(4.5), reason: '$name: ${contrast(Colors.white, c).toStringAsFixed(2)}'));
   });

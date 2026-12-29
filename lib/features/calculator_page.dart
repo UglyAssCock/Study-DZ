@@ -230,8 +230,7 @@ class _MarksSheet extends StatelessWidget {
     final ok = await offerForAd(
       context,
       title: app.tr('كشف النقاط وأفضل المواد للتحسين', 'Relevé détaillé et priorités', 'Detailed report and priorities'),
-      body: app.tr('جدول نقاطك، والمواد التي ترفع معدلك أكثر من غيرها. شاهد إعلاناً قصيراً لدعم التطبيق.', 'Tes points par matière et celles qui font le plus monter ta moyenne. Une courte publicité soutient l\'application.', 'Your points per subject and the ones that raise your average most. A short ad supports the app.'),
-      button: app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad'),
+      body: app.tr('جدول نقاطك، والمواد التي ترفع معدلك أكثر من غيرها. شاهد إعلاناً قصيراً لفتح الكشف.', 'Tes points par matière et celles qui font le plus monter ta moyenne. Regarde une courte publicité pour l\'ouvrir.', 'Your points per subject and the ones that raise your average most. Watch a short ad to open it.'),
     );
     if (!ok || !context.mounted) return;
     await showSheet<void>(context, (_) => _Report(level: level, stream: stream, sheet: sheet));

@@ -115,6 +115,16 @@ void main() {
       expect(danger.at, DateTime(2026, 12, 30, 22)); // not right after the daily one
     });
 
+    test('the day after a streak was lost, it says that it can be won back', () {
+      final now = DateTime(2026, 12, 29, 17, 20), dir = tempDir();
+      File('${dir.path}/study_dz_v7_state.json').writeAsStringSync('{"streak":{"freezes":0,"done":["2026-12-26","2026-12-27","2026-12-28"]}}');
+      final a = testApp(now: now, files: false, dir: dir);
+      String on(int day) => a.reminders.upcoming().where((r) => r.at.day == day && r.id != 200).single.title;
+      expect([for (final day in [29, 30, 31]) on(day).contains('استرجاع')], [false, true, false]);
+      a.streak.giveFreeze(); // now a missed day is covered
+      expect(on(30), isNot(contains('استرجاع')));
+    });
+
     test('says what is planned, and how many days are left on round numbers', () {
       final a = testApp(now: DateTime(2027, 3, 1, 8), files: false, setUp: (a) => a.settings.update((s) => s.level = '3AS'));
       a.planner.choose(PlanChoice(level: '3AS', stream: 'SE', pace: Pace.steady, days: const {1, 2, 3, 4, 5, 6, 7}, weak: const {}, start: DateTime(2027, 2, 1)));

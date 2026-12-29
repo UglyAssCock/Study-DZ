@@ -17,6 +17,7 @@ import 'package:study_dz/features/plan_setup.dart';
 import 'package:study_dz/features/plan_widgets.dart';
 import 'package:study_dz/features/saved_page.dart';
 import 'package:study_dz/features/search_page.dart';
+import 'package:study_dz/features/rewards.dart';
 import 'package:study_dz/features/streak_page.dart';
 import 'package:study_dz/features/subject_page.dart';
 import 'package:study_dz/features/viewer.dart';
@@ -218,6 +219,51 @@ void main() {
         await settle(t);
         await shot(t, '${l.name}/celebrate');
         expect(app.streak.current, 8);
+      });
+
+      testWidgets('rewards', (t) async {
+        // Studied until two days ago, then missed yesterday.
+        final dir = tempDir();
+        File('${dir.path}/study_dz_v7_state.json').writeAsStringSync('{"streak":{"best":12,"done":["2026-12-24","2026-12-25","2026-12-26","2026-12-27"]}}');
+        final app = testApp(dir: dir, setUp: (a) => busyStudent(a, l));
+        mockAndroid(t);
+        await pumpApp(t, app, phone: l.phone);
+        final back = find.text(app.tr('استرجع السلسلة', 'Récupérer ma série', 'Get my streak back'));
+        await t.dragFrom(const Offset(180, 440), const Offset(0, -260));
+        await settle(t);
+        await shot(t, '${l.name}/lost_home');
+        await page(t, 'lost_streak', const StreakPage());
+        await t.ensureVisible(back.first);
+        await settle(t);
+        await t.tap(back.first);
+        await settle(t);
+        await shot(t, '${l.name}/lost_offer');
+        await t.tap(find.text(app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad')));
+        await settle(t);
+        expect(app.streak.current, greaterThanOrEqualTo(4));
+        expect(back, findsNothing);
+
+        nav(t).push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: SafeArea(child: Padding(padding: EdgeInsets.all(16), child: Column(children: [AdFreeCard(), SizedBox(height: 12), FreezeCard()]))))));
+        await settle(t);
+        await shot(t, '${l.name}/rewards');
+        await t.tap(find.byType(FreezeCard));
+        await settle(t);
+        await shot(t, '${l.name}/freeze_offer');
+        await t.tap(find.text(app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad')));
+        await settle(t);
+        expect(app.streak.freezes, 1);
+        for (var i = 0; i < 3; i++) {
+          await t.tap(find.byType(AdFreeCard));
+          await settle(t);
+          await t.tap(find.text(app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad')));
+          await settle(t);
+          expect(app.ads.policy.adFreeLeft.inMinutes, 60 * (i + 1));
+          if (i == 0) await shot(t, '${l.name}/rewards_running');
+        }
+        await t.tap(find.byType(AdFreeCard));
+        await settle(t);
+        expect(find.text(app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad')), findsNothing);
+        await t.pump(const Duration(hours: 3, seconds: 2)); // the end of the session
       });
 
       testWidgets('viewer', (t) async {
