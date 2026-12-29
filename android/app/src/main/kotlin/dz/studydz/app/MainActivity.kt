@@ -1,7 +1,6 @@
 package dz.studydz.app
 
 import android.Manifest
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -99,7 +98,7 @@ class MainActivity : FlutterActivity() {
     private fun start(intent: Intent): Boolean = try {
         startActivity(intent)
         true
-    } catch (_: ActivityNotFoundException) {
+    } catch (_: RuntimeException) { // no app can open it, or Android refuses the address
         false
     }
 

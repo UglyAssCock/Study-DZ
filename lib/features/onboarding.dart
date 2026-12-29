@@ -54,7 +54,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final app = App.of(context), look = Look.of(context);
     final (mood, says) = switch (_step) {
       0 => (Mood.happy, app.tr('مرحباً! أنا الفنك، سأرافقك في دراستك.', 'Salut ! Je suis le fennec, je t\'accompagne cette année.', 'Hi! I\'m the fennec and I\'ll study with you.')),
-      1 => (Mood.happy, app.tr('ما سنتك الدراسية؟', 'Quelle est ton année ?', 'Which year are you in?')),
+      1 => (Mood.happy, app.tr('ما سنتك الدراسية؟', 'Tu es en quelle année ?', 'Which year are you in?')),
       _ => (Mood.cheer, app.tr('كم تريد أن تراجع كل يوم؟', 'Combien veux-tu réviser par jour ?', 'How much do you want to study each day?')),
     };
     return PopScope(

@@ -111,3 +111,10 @@ Future<void> shot(WidgetTester t, String name) async {
       ..writeAsBytesSync(data!.buffer.asUint8List());
   });
 }
+
+/// A 1 x 1 white PNG.
+final whitePage = Uint8List.fromList(const [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0, 144, 119, 83, 222, 0, //
+  0, 0, 12, 73, 68, 65, 84, 120, 156, 99, 248, 255, 255, 63, 0, 5, 254, 2, 254, 13, 239, 70, 184, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96,
+  130,
+]);

@@ -199,7 +199,6 @@ class Reminders extends ChangeNotifier {
   }
 }
 
-/// "3 أيام", "يومين", "1 jour"...
 /// "8 أيام متتالية", "12 يوماً متتالياً".
 String streakDays(int n, String lang) {
   final days = countDays(n, lang);
@@ -213,6 +212,7 @@ String streakDays(int n, String lang) {
 /// The word without the number, for large figures.
 String withoutNumber(String text) => text.replaceFirst(RegExp(r'^\d+ '), '');
 
+/// "3 أيام", "يومين", "1 jour"...
 String countDays(int n, String lang) {
   if (lang == 'fr') return n == 1 ? '1 jour' : '$n jours';
   if (lang == 'en') return n == 1 ? '1 day' : '$n days';

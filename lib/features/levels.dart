@@ -119,7 +119,7 @@ Future<void> changeMyLevel(BuildContext context) async {
     context,
     level: s.level,
     stream: s.stream,
-    title: app.tr('ما سنتك الدراسية؟', 'Quelle est ton année ?', 'Which year are you in?'),
+    title: app.tr('ما سنتك الدراسية؟', 'Tu es en quelle année ?', 'Which year are you in?'),
   );
   if (r == null) return;
   s.update((s) {

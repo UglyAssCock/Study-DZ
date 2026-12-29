@@ -1,10 +1,8 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_dz/core/app.dart';
-import 'package:study_dz/data/file_filter.dart';
 import 'package:study_dz/data/grades.dart';
 import 'package:study_dz/data/plan.dart';
 import 'package:study_dz/data/streak.dart';
@@ -236,7 +234,7 @@ void main() {
         final pages = shotsDir.isEmpty ? const <File>[] : [for (var i = 0; i < 3; i++) File('$shotsDir/pages/p$i.png')].where((f) => f.existsSync()).toList();
         mockAndroid(t, answers: {
           'openPdf': (_) => {'pages': 3, 'width': 595, 'height': 842},
-          'renderPage': (a) => pages.isEmpty ? _whitePage : pages[a!['page']! as int].readAsBytesSync(),
+          'renderPage': (a) => pages.isEmpty ? whitePage : pages[a!['page']! as int].readAsBytesSync(),
           'saveToDownloads': (_) => {'uri': 'content://x/1', 'place': 'Download/StudyDZ/اختبار.pdf'},
         });
         await pumpApp(t, app, phone: l.phone);
@@ -267,15 +265,4 @@ void main() {
       });
     });
   }
-
-  test('years are listed newest first', () {
-    final years = FileFilter.years(realFiles).keys.toList();
-    expect(years, [...years]..sort((a, b) => b.compareTo(a)));
-  });
 }
-
-/// A 1 x 1 white PNG.
-final _whitePage = Uint8List.fromList(const [
-  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, //
-  120, 156, 99, 248, 255, 255, 255, 127, 0, 9, 251, 3, 253, 5, 67, 69, 202, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
-]);

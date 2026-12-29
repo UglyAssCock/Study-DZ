@@ -8,7 +8,7 @@ class L10nText {
 }
 
 enum Cycle {
-  primary('primaire', L10nText('التعليم الابتدائي', 'Primaire', 'Primary school'), '🎒', Color(0xFFD9480F)),
+  primary('primaire', L10nText('التعليم الابتدائي', 'Primaire', 'Primary school'), '🎒', Color(0xFFCC430E)),
   middle('moyen', L10nText('التعليم المتوسط', 'Moyen (CEM)', 'Middle school'), '📐', Color(0xFF2F62D9)),
   high('secondaire', L10nText('التعليم الثانوي', 'Secondaire (Lycée)', 'High school'), '🎓', Color(0xFF7A3FD1));
 
