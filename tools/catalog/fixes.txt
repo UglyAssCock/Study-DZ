@@ -52,6 +52,7 @@
 1as_math_tc_l_t1_exam_45 = arabic
 1as_math_tc_l_t1_exam_46 = arabic
 1as_math_tc_l_t1_exam_47 = arabic
+1as_math_tc_l_t1_exam_50 = arabic
 1as_math_tc_l_t1_exam_51 = arabic
 1as_math_tc_l_t2_exam_30 = arabic
 1as_math_tc_l_t2_exam_72 = physics
@@ -75,6 +76,7 @@
 2am_math_t1_exam_b1135 = lesson
 2am_math_t1_exam_d4e2b = test
 2am_math_t1_exam_e0d6e = lesson
+2am_math_t2_exam_65 = 3am
 2am_physics_t1_exam_0b5a3 = lesson
 2am_physics_t1_exam_dce4e = lesson
 2am_physics_t2_test_25 = 1am
@@ -118,6 +120,7 @@
 3ap_math_t3_exam_09 = 2ap
 3ap_math_t3_exam_31 = 4am t1 test
 3ap_math_t3_exam_32 = 2am t1
+3as_accounting_ge_t2_exam_7 = 2as
 3as_arabic_ge_t1_exam_3aebb = resume
 3as_arabic_ge_t2_exam_16 = 2as
 3as_economy_ge_t1_exam_21 = accounting
@@ -203,6 +206,7 @@
 4ap_french_t1_resume_8d96e = hide
 4ap_hisgeo_t1_exam_09 = 3ap
 4ap_science_t2_exam_06 = 3ap
+4ap_science_t2_exam_32 = arabic
 5ap_arabic_book_1b8b6 = hisgeo
 5ap_arabic_book_c7d4b = hisgeo
 5ap_arabic_t2_exam_73 = 3ap
