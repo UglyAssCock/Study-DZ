@@ -207,4 +207,11 @@ class SearchQuery {
     }
     return true;
   }
+
+  /// False when a subject of the question is only found in the topic, the school or the stream: "رياضيات" is
+  /// also a stream, and a word in the topics of philosophy.
+  bool isAbout(StudyFile f) => _terms.every((t) {
+        final subjects = t.meanings.where((m) => m.subjects != null);
+        return subjects.isEmpty || subjects.any((m) => m.matches(f));
+      });
 }

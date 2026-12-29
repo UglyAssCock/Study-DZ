@@ -367,6 +367,8 @@ class _ContinueCard extends StatelessWidget {
               Text(subjectName(file.subject, app.lang, file.level), style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: look.onWash(c))),
               Text([file.title(app.lang), if (!file.isOfficial) file.yearLabel].join(' '),
                   maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, height: 1.35, fontWeight: FontWeight.w800)),
+              if (file.about.isNotEmpty)
+                Text(file.about, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
               const SizedBox(height: 7),
               Row(children: [
                 Expanded(child: Bar(m.part, height: 9, color: c, track: look.dark ? null : Colors.white)),

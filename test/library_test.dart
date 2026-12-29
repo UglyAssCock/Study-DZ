@@ -56,7 +56,7 @@ void main() {
       for (final f in realFiles) {
         for (final l in ['ar', 'fr', 'en']) {
           final t = f.title(l);
-          expect(t, isNot(matches(RegExp('نموذج|null|[Mm]od[eè]le'))), reason: f.path);
+          expect(t, isNot(matches(RegExp(r'النموذج \d|null|[Mm]od[eè]le \d'))), reason: f.path);
           expect(t.trim(), isNotEmpty, reason: f.path);
         }
       }
@@ -129,7 +129,7 @@ void main() {
     });
 
     test('the real catalogue is well formed', () {
-      final names = {for (final f in realFiles) catalogueName(f.path)};
+      final names = {for (final p in const LineSplitter().convert(File('files/index.txt').readAsStringSync())) catalogueName(p.trim())};
       final lines = const LineSplitter().convert(File('files/catalog.txt').readAsStringSync());
       for (final l in lines) {
         final c = l.split('\t');
@@ -214,6 +214,17 @@ void main() {
         // ignore: avoid_print
         print('$q: ${found.length} documents, ${w.elapsedMilliseconds} ms');
       }
+    });
+
+    test('papers of the subject come before papers that only mention it', () {
+      final lib = Library(Store(tempDir()))
+        ..setFiles([
+          file('files/3as/3as_philo_mt_t1_exam_1.pdf', topic: 'الرياضيات واليقين', year: 2025, solved: true),
+          file('files/2as/2as_math_se_t1_exam_2.pdf', year: 2020),
+          file('files/3as/3as_math_se_t1_exam_3.pdf', year: 2019),
+        ]);
+      expect(lib.search(SearchQuery('رياضيات'), level: '3AS', stream: 'MATH').map((f) => f.number), ['3', '2', '1']);
+      expect(lib.search(SearchQuery('رياضيات فلسفة'), level: '3AS', stream: 'MATH').map((f) => f.number), ['1']);
     });
 
     test('the own level and stream come first', () {

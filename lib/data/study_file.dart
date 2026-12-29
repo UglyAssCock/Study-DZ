@@ -195,6 +195,9 @@ class StudyFile {
   /// Lessons, summaries and most books have a title of their own.
   bool get hasOwnTitle => topic.isNotEmpty && (type == DocType.lesson || type == DocType.summary || type == DocType.book);
 
+  /// One line under the title: the topics, or the school when they are not known.
+  String get about => hasOwnTitle ? '' : topic.isNotEmpty ? topic : school;
+
   /// "درس", "ملخص" or "كتاب": what a document with its own title is.
   String kind(String lang) => switch (type) {
         DocType.lesson => const L10nText('درس', 'Cours', 'Lesson'),

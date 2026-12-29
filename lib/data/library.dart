@@ -255,8 +255,9 @@ class Library extends ChangeNotifier {
       if (q.matches(f)) best[f.docId] = f;
     }
     final list = best.values.toList();
+    final place = {for (final f in list) f: rank(f) + (q.isAbout(f) ? 0 : 3)};
     list.sort((a, b) {
-      final r = rank(a).compareTo(rank(b));
+      final r = place[a]!.compareTo(place[b]!);
       return r != 0 ? r : _newestFirst(a, b);
     });
     return list;

@@ -159,10 +159,16 @@ class RecentCard extends StatelessWidget {
           ]),
           const SizedBox(height: 4),
           Expanded(
-            child: Text([f.title(app.lang), if (!f.isOfficial) f.yearLabel].join(' '),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Flexible(
+                child: Text([f.title(app.lang), if (!f.isOfficial) f.yearLabel].join(' '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700)),
+              ),
+              if (f.about.isNotEmpty)
+                Text(f.about, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
+            ]),
           ),
           const SizedBox(height: 6),
           Bar(part, height: 7, color: c),
