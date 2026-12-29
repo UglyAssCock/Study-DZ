@@ -1,0 +1,225 @@
+import 'curriculum.dart';
+
+enum DocType { lesson, summary, test, exam, book, official }
+
+/// One document of the library.
+///
+/// The level, subject, term and so on come from the file name. The school, year, topic, number of
+/// pages and "has a solution" come from files/catalog.txt, which tools/catalog builds by reading the
+/// documents. They stay empty when they could not be read: the app never guesses them.
+class StudyFile {
+  StudyFile({
+    required this.path,
+    required this.level,
+    required this.subject,
+    required this.stream,
+    required this.type,
+    required this.term,
+    required this.number,
+    this.year,
+    this.pages = 0,
+    this.sizeKb = 0,
+    this.school = '',
+    this.topic = '',
+    this.hasSolution = false,
+    this.docId = '',
+    this.search = '',
+  });
+
+  final String path, level, subject, number;
+
+  /// Stream code, or 'ALL'.
+  final String stream;
+  final DocType type;
+
+  /// 1 to 3, or 0 for books and official exams.
+  final int term;
+
+  /// Year of an official exam, or the first year of the school year (2023 for 2023/2024).
+  final int? year;
+  final int pages, sizeKb;
+  final String school, topic;
+  final bool hasSolution;
+
+  /// The same document is stored once per stream. All its copies share this id.
+  final String docId;
+
+  /// Normalised school and topic, ready to be searched.
+  final String search;
+
+  bool get isOfficial => type == DocType.official;
+  bool get isImage => !path.toLowerCase().endsWith('.pdf');
+  Cycle get cycle => levelOf(level).cycle;
+
+  static const _levels = ['1ap', '2ap', '3ap', '4ap', '5ap', '1am', '2am', '3am', '4am', '1as', '2as', '3as'];
+  static const _ids = [
+    'math', 'arabic', 'physics', 'science', 'french', 'english', 'hisgeo', 'islamic', 'philo', 'civics', 'cs', //
+    'accounting', 'economy', 'law', 'engineering', 'amazigh', 'art',
+  ];
+  static const _alias = {'tech': 'engineering', 'francais': 'french', 'anglais': 'english', 'arabe': 'arabic'};
+  static const _streams = {'lp': 'LP', 'ge': 'GE', 'le': 'LE', 'tm': 'TM', 'mt': 'MATH', 'se': 'SE'};
+  static final _split = RegExp(r'[_\-/.]+');
+  static final _year = RegExp(r'^20(?:0[89]|[1-9]\d)$');
+  static final _digits = RegExp(r'^\d+$');
+
+  /// Understands names such as `files/2as/2as_math_mt_t1_exam_12.pdf` or
+  /// `files/bac/bac_2018_arabic_le_merged.pdf`. Returns null for anything that is not a document.
+  static StudyFile? fromPath(
+    String path, {
+    int? year,
+    int pages = 0,
+    int sizeKb = 0,
+    String school = '',
+    String topic = '',
+    bool hasSolution = false,
+    String docId = '',
+    String search = '',
+  }) {
+    final lower = path.toLowerCase();
+    if (!lower.endsWith('.pdf') && !lower.endsWith('.png') && !lower.endsWith('.jpg') &&
+        !lower.endsWith('.jpeg') && !lower.endsWith('.webp')) {
+      return null;
+    }
+    final slash = lower.lastIndexOf('/');
+    final stem = lower.substring(slash + 1, lower.lastIndexOf('.'));
+    if (stem == 'icon' || stem.endsWith('_sol') || stem.endsWith('_cor') || stem.endsWith('_corrige')) return null;
+    final parts = stem.split(_split);
+
+    final exam = parts.contains('bac') ? '3AS' : parts.contains('bem') ? '4AM' : parts.contains('5eme') ? '5AP' : null;
+    var level = exam;
+    if (level == null) {
+      for (final l in _levels) {
+        if (parts.contains(l) || lower.contains('/$l/')) {
+          level = l.toUpperCase();
+          break;
+        }
+      }
+    }
+    String? subject = stem.contains('third_lang') ? 'third_lang' : null;
+    if (subject == null) {
+      for (final p in parts) {
+        final id = _alias[p] ?? p;
+        if (_ids.contains(id)) {
+          subject = id;
+          break;
+        }
+      }
+    }
+    if (level == null || subject == null) return null;
+
+    var stream = 'ALL';
+    if (stem.contains('_tc_st')) {
+      stream = 'TC_ST';
+    } else if (stem.contains('_tc_l')) {
+      stream = 'TC_L';
+    } else {
+      for (final p in parts) {
+        if (_streams.containsKey(p)) stream = _streams[p]!;
+      }
+    }
+    if (subject == 'accounting' || subject == 'economy' || subject == 'law') stream = 'GE';
+    if (subject == 'third_lang') stream = 'LE';
+    if (subject == 'engineering') stream = level == '1AS' ? 'TC_ST' : 'TM';
+
+    final hasTerm = parts.contains('t1') || parts.contains('t2') || parts.contains('t3');
+    int? nameYear;
+    for (final p in parts) {
+      if (_year.hasMatch(p)) nameYear = int.parse(p);
+    }
+    bool has(String word) => parts.contains(word) || parts.contains('${word}s');
+    final type = has('book')
+        ? DocType.book
+        : has('lesson')
+            ? DocType.lesson
+            : has('resume')
+                ? DocType.summary
+                : has('test')
+                    ? DocType.test
+                    : exam != null && !hasTerm
+                        ? DocType.official
+                        : DocType.exam;
+    return StudyFile(
+      path: path,
+      level: level,
+      subject: subject,
+      stream: stream,
+      type: type,
+      term: type == DocType.book || type == DocType.official
+          ? 0
+          : parts.contains('t3')
+              ? 3
+              : parts.contains('t2')
+                  ? 2
+                  : 1,
+      number: type == DocType.official ? '' : _lastNumber(parts),
+      year: type == DocType.official ? (nameYear ?? year) : year,
+      pages: pages,
+      sizeKb: sizeKb,
+      school: school,
+      topic: topic,
+      hasSolution: hasSolution,
+      docId: docId.isEmpty ? path : docId,
+      search: search,
+    );
+  }
+
+  static String _lastNumber(List<String> parts) {
+    for (final p in parts.reversed) {
+      if (p.length <= 4 && _digits.hasMatch(p)) return '${int.parse(p)}';
+    }
+    return '';
+  }
+
+  /// "اختبار الفصل الأول", or the topic for lessons and summaries.
+  String title(String lang) {
+    if ((type == DocType.lesson || type == DocType.summary) && topic.isNotEmpty) return topic;
+    return switch (type) {
+      DocType.official => switch (level) {
+          '3AS' => L10nText('بكالوريا $year', 'Baccalauréat $year', 'Baccalaureate $year').of(lang),
+          '4AM' => L10nText('شهادة التعليم المتوسط $year', 'BEM $year', 'BEM $year').of(lang),
+          _ => L10nText('شهادة التعليم الابتدائي $year', 'Examen de 5ème $year', 'Primary certificate $year').of(lang),
+        },
+      DocType.exam => switch (term) {
+          3 => const L10nText('اختبار الفصل الثالث', 'Composition du 3e trimestre', 'Term 3 exam'),
+          2 => const L10nText('اختبار الفصل الثاني', 'Composition du 2e trimestre', 'Term 2 exam'),
+          _ => const L10nText('اختبار الفصل الأول', 'Composition du 1er trimestre', 'Term 1 exam'),
+        }
+            .of(lang),
+      DocType.test => switch (term) {
+          3 => const L10nText('فرض الفصل الثالث', 'Devoir du 3e trimestre', 'Term 3 test'),
+          2 => const L10nText('فرض الفصل الثاني', 'Devoir du 2e trimestre', 'Term 2 test'),
+          _ => const L10nText('فرض الفصل الأول', 'Devoir du 1er trimestre', 'Term 1 test'),
+        }
+            .of(lang),
+      DocType.lesson => const L10nText('درس', 'Cours', 'Lesson').of(lang),
+      DocType.summary => const L10nText('ملخص', 'Résumé', 'Summary').of(lang),
+      DocType.book => const L10nText('الكتاب المدرسي', 'Manuel scolaire', 'Textbook').of(lang),
+    };
+  }
+
+  /// "2023/2024" for school papers, "2024" for official exams, or ''.
+  String get yearLabel => year == null
+      ? ''
+      : isOfficial
+          ? '$year'
+          : '$year/${year! + 1}';
+
+  String url(String base) => '$base/${path.split('/').map(Uri.encodeComponent).join('/')}';
+}
+
+String docTypeName(DocType t, String lang) => switch (t) {
+      DocType.lesson => const L10nText('دروس', 'Cours', 'Lessons'),
+      DocType.summary => const L10nText('ملخصات', 'Résumés', 'Summaries'),
+      DocType.test => const L10nText('فروض', 'Devoirs', 'Tests'),
+      DocType.exam => const L10nText('اختبارات', 'Compositions', 'Exams'),
+      DocType.book => const L10nText('كتب', 'Manuels', 'Textbooks'),
+      DocType.official => const L10nText('مواضيع رسمية', 'Sujets officiels', 'Official exams'),
+    }
+        .of(lang);
+
+String sizeLabel(int kb, String lang) {
+  if (kb <= 0) return '';
+  final mb = kb >= 1000;
+  final n = mb ? (kb / 1024).toStringAsFixed(kb >= 10240 ? 0 : 1) : '$kb';
+  return lang == 'ar' ? '$n ${mb ? 'م.ب' : 'ك.ب'}' : '$n ${mb ? 'MB' : 'KB'}';
+}

@@ -1,0 +1,52 @@
+import 'search.dart';
+import 'study_file.dart';
+
+/// The filters of a list of documents.
+class FileFilter {
+  const FileFilter({this.types = const {}, this.term = 0, this.year, this.solved = false, this.saved = false, this.text = ''});
+
+  /// Empty means every type.
+  final Set<DocType> types;
+
+  /// 0 means every term.
+  final int term;
+  final int? year;
+  final bool solved, saved;
+
+  /// Looked for in the school and the topic.
+  final String text;
+
+  bool get isEmpty => types.isEmpty && term == 0 && year == null && !solved && !saved && text.trim().isEmpty;
+
+  FileFilter copyWith({Set<DocType>? types, int? term, int? Function()? year, bool? solved, bool? saved, String? text}) => FileFilter(
+        types: types ?? this.types,
+        term: term ?? this.term,
+        year: year == null ? this.year : year(),
+        solved: solved ?? this.solved,
+        saved: saved ?? this.saved,
+        text: text ?? this.text,
+      );
+
+  List<StudyFile> apply(List<StudyFile> files, {required bool Function(StudyFile) isSaved}) {
+    final q = text.trim().isEmpty ? null : SearchQuery(text);
+    return [
+      for (final f in files)
+        if ((types.isEmpty || types.contains(f.type)) &&
+            (term == 0 || f.term == term) &&
+            (year == null || f.year == year) &&
+            (!solved || f.hasSolution) &&
+            (!saved || isSaved(f)) &&
+            (q == null || q.isEmpty || q.matches(f)))
+          f,
+    ];
+  }
+
+  /// Years found in [files], newest first, with the number of documents of each.
+  static Map<int, int> years(List<StudyFile> files) {
+    final m = <int, int>{};
+    for (final f in files) {
+      if (f.year != null) m[f.year!] = (m[f.year!] ?? 0) + 1;
+    }
+    return {for (final y in m.keys.toList()..sort((a, b) => b.compareTo(a))) y: m[y]!};
+  }
+}
