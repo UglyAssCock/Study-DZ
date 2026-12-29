@@ -24,7 +24,10 @@ class OfficialPage extends StatefulWidget {
 
 class _OfficialPageState extends State<OfficialPage> {
   static const _exams = ['3AS', '4AM', '5AP'];
-  late String _level = widget.level, _stream = widget.stream;
+
+  /// The exam of the student's cycle: the BAC for the first and second year of high school too.
+  late String _level = _exams.contains(widget.level) ? widget.level : _exams[2 - levelOf(widget.level).cycle.index];
+  late String _stream = _level == widget.level ? widget.stream : '';
   String _subject = '';
   FileFilter _filter = const FileFilter();
 
@@ -75,7 +78,7 @@ class _OfficialPageState extends State<OfficialPage> {
                 itemCount: shown.isEmpty ? 2 : shown.length + 1,
                 itemBuilder: (_, i) {
                   if (i == 0) {
-                    return Column(children: [
+                    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       FilterBar(files: files, filter: _filter, onChanged: (f) => setState(() => _filter = f), color: color),
                       Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(18, 2, 8, 0),

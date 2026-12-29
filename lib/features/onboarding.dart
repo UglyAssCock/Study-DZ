@@ -88,7 +88,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                           decoration: BoxDecoration(color: look.card, borderRadius: BorderRadius.circular(20), border: Border.all(color: look.line, width: 2)),
-                          child: Text(says, style: const TextStyle(fontSize: 17.5, height: 1.45, fontWeight: FontWeight.w800)),
+                          child: WordText(says, style: const TextStyle(fontSize: 17.5, height: 1.45, fontWeight: FontWeight.w800)),
                         ),
                       ),
                     ]),
@@ -122,7 +122,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 color: app.lang == code ? Brand.green : look.card,
                 edge: app.lang == code ? null : look.line,
                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                child: Text(label,
+                child: WordText(label,
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 16, height: 1.35, fontWeight: FontWeight.w800, color: app.lang == code ? Colors.white : look.ink)),
               ),

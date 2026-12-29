@@ -80,7 +80,7 @@ class WeekRow extends StatelessWidget {
               label: '${weekdayName(day.weekday, app.lang)}${done ? ' ✓' : ''}',
               excludeSemantics: true,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(
+                FitText(
                   weekdayName(day.weekday, app.lang, short: true),
                   style: TextStyle(
                     fontSize: 12.5,

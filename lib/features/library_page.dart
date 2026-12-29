@@ -75,7 +75,7 @@ class _LibraryPageState extends State<LibraryPage> {
                 child: Column(children: [
                   Icon(icon, size: 26, color: look.onWash(color)),
                   const SizedBox(height: 3),
-                  Text(text, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: look.onWash(color))),
+                  FitText(text, style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: look.onWash(color))),
                 ]),
               ),
             ),

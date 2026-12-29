@@ -93,7 +93,7 @@ class _SubjectPageState extends State<SubjectPage> {
                 ),
               )
             : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${s.emoji} ${subjectName(s.id, lang, widget.level)}',
+                Text(subjectName(s.id, lang, widget.level),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 18, height: 1.3, fontWeight: FontWeight.w800, color: Colors.white)),
                 Text(levelLabel(widget.level, widget.stream, lang),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, height: 1.3, fontWeight: FontWeight.w500, color: Colors.white)),
@@ -116,11 +116,8 @@ class _SubjectPageState extends State<SubjectPage> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Segments(
-            labels: [
-              '${app.tr('الدروس والملخصات', 'Cours et résumés', 'Lessons')} (${byGroup[0].length})',
-              '${app.tr('الفروض والاختبارات', 'Devoirs et compos', 'Tests & exams')} (${byGroup[1].length})',
-              '${app.tr('الكتب', 'Manuels', 'Books')} (${byGroup[2].length})',
-            ],
+            labels: [app.tr('دروس وملخصات', 'Cours et résumés', 'Lessons'), app.tr('فروض واختبارات', 'Devoirs et compos', 'Tests & exams'), app.tr('كتب', 'Manuels', 'Books')],
+            counts: [for (final g in byGroup) g.length],
             index: group,
             color: s.color,
             onChanged: _openGroup,

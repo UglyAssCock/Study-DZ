@@ -85,7 +85,7 @@ class _PlanSetupPageState extends State<PlanSetupPage> {
                 edge: p == _pace ? null : look.line,
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
                 child: Column(children: [
-                  Text(
+                  WordText(
                     switch (p) {
                       Pace.light => app.tr('خفيفة', 'Léger', 'Light'),
                       Pace.steady => app.tr('متوازنة', 'Équilibré', 'Balanced'),
@@ -118,10 +118,8 @@ class _PlanSetupPageState extends State<PlanSetupPage> {
                   edge: on ? null : look.line,
                   radius: 13,
                   depth: 3,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Text(weekdayName(d, lang, short: true),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 3),
+                  child: FitText(weekdayName(d, lang, short: true),
                       textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1),
                       style: TextStyle(fontSize: 13.5, height: 1.3, fontWeight: FontWeight.w800, color: on ? Colors.white : look.soft)),
                 );

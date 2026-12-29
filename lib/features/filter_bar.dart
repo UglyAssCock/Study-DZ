@@ -96,8 +96,11 @@ class FilterBar extends StatelessWidget {
 
 /// Two or three large tabs.
 class Segments extends StatelessWidget {
-  const Segments({super.key, required this.labels, required this.index, required this.onChanged, this.color = Brand.green});
+  const Segments({super.key, required this.labels, required this.index, required this.onChanged, this.color = Brand.green, this.counts});
   final List<String> labels;
+
+  /// Small figures under the labels.
+  final List<int>? counts;
   final int index;
   final ValueChanged<int> onChanged;
   final Color color;
@@ -124,13 +127,17 @@ class Segments extends StatelessWidget {
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                   decoration: BoxDecoration(color: i == index ? color : color.withOpacity(0), borderRadius: BorderRadius.circular(12)),
-                  child: Text(
-                    l,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 14.5, height: 1.2, fontWeight: FontWeight.w700, color: i == index ? Colors.white : look.soft),
-                  ),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(
+                      l,
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 14.5, height: 1.2, fontWeight: FontWeight.w700, color: i == index ? Colors.white : look.soft),
+                    ),
+                    if (counts != null)
+                      Text('${counts![i]}', style: TextStyle(fontSize: 12.5, height: 1.25, fontWeight: FontWeight.w500, color: i == index ? Colors.white : look.soft)),
+                  ]),
                 ),
               ),
             ),

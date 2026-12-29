@@ -256,6 +256,9 @@ class Library extends ChangeNotifier {
     if (a.hasSolution != b.hasSolution) return a.hasSolution ? -1 : 1;
     if (a.school.isEmpty != b.school.isEmpty) return a.school.isEmpty ? 1 : -1;
     if (a.topic.isEmpty != b.topic.isEmpty) return a.topic.isEmpty ? 1 : -1;
-    return a.path.compareTo(b.path);
+    if (a.term != b.term) return a.term - b.term;
+    if (a.type != b.type) return a.type.index - b.type.index;
+    final n = (int.tryParse(a.number) ?? 1 << 30).compareTo(int.tryParse(b.number) ?? 1 << 30);
+    return n != 0 ? n : a.path.compareTo(b.path);
   }
 }

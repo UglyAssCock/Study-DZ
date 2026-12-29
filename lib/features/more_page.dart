@@ -73,7 +73,7 @@ class MorePage extends StatelessWidget {
         Row(children: [
           Expanded(child: PopButton('Facebook', icon: Icons.facebook, color: const Color(0xFF1566D6), onTap: () => openLink(context, facebookUrl))),
           const SizedBox(width: 12),
-          Expanded(child: PopButton('TikTok', icon: Icons.tiktok, color: const Color(0xFF1B1B1F), onTap: () => openLink(context, tiktokUrl))),
+          Expanded(child: PopButton('TikTok', icon: Icons.tiktok, color: Color(look.dark ? 0xFF3B3B44 : 0xFF1B1B1F), onTap: () => openLink(context, tiktokUrl))),
         ]),
         title(app.tr('الإعدادات', 'Réglages', 'Settings')),
         Pop(

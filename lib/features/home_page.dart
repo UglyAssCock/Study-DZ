@@ -12,6 +12,7 @@ import '../data/school_calendar.dart';
 import '../data/study_file.dart';
 import '../ui/fennec.dart';
 import '../ui/flame.dart';
+import '../ui/symbol.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'file_tile.dart';
@@ -202,7 +203,7 @@ class CountdownCard extends StatelessWidget {
           if (left > 0) ...[
             Column(children: [
               Text('$left', style: const TextStyle(fontSize: 52, height: 1.02, fontWeight: FontWeight.w800, color: ink)),
-              Text(countDays(left, lang).replaceFirst(RegExp(r'^\d+ '), ''), style: const TextStyle(fontSize: 15, height: 1.2, fontWeight: FontWeight.w700, color: ink)),
+              Text(withoutNumber(countDays(left, lang)), style: const TextStyle(fontSize: 15, height: 1.2, fontWeight: FontWeight.w700, color: ink)),
             ]),
             const SizedBox(width: 14),
           ],
@@ -210,7 +211,7 @@ class CountdownCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
                 left > 0
-                    ? app.tr('حتى ${_with(main.title.ar)}', 'avant : ${main.title.fr}', 'until ${main.title.en}')
+                    ? app.tr('حتى ${_with(main.title.ar)}', _avant(main.title.fr), 'until ${main.title.en}')
                     : app.tr('${main.title.ar} جارية الآن. بالتوفيق!', '${main.title.fr} en cours. Bonne chance !', '${main.title.en} is on now. Good luck!'),
                 style: const TextStyle(fontSize: 18.5, height: 1.3, fontWeight: FontWeight.w800, color: ink),
               ),
@@ -249,6 +250,13 @@ class CountdownCard extends StatelessWidget {
 
   /// "بكالوريا 2027" -> "البكالوريا 2027": the article after "حتى".
   static String _with(String t) => t.startsWith('بكالوريا') ? 'ال$t' : t;
+
+  /// "BAC 2027" -> "avant le BAC 2027".
+  static String _avant(String t) => t.startsWith('Compositions')
+      ? 'avant les c${t.substring(1)}'
+      : t.startsWith('BAC') || t.startsWith('BEM')
+          ? 'avant le $t'
+          : 'avant : $t';
 
   static String _dates(SchoolEvent e, String lang) {
     if (e.end == e.start) return longDate(e.start, lang);
@@ -297,7 +305,8 @@ class TodayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = App.of(context), look = Look.of(context), now = app.now();
     final tasks = app.planner.tasksOn(now), done = tasks.where((t) => app.planner.isDone(now, t)).length;
-    final open = tasks.where((t) => !app.planner.isDone(now, t)).take(3).toList();
+    final left = tasks.where((t) => !app.planner.isDone(now, t)).toList(), open = left.take(3).toList();
+    final minutes = left.fold<int>(0, (a, t) => a + t.minutes);
     final all = tasks.isNotEmpty && open.isEmpty;
     return _Pad(Pop(
       padding: const EdgeInsets.all(14),
@@ -318,7 +327,7 @@ class TodayCard extends StatelessWidget {
                     ? app.tr('لا مهام اليوم، استرح أو راجع ما تشاء.', 'Rien de prévu aujourd\'hui.', 'Nothing planned today.')
                     : all
                         ? app.tr('أحسنت، أنهيت كل المهام!', 'Bravo, tout est fait !', 'Well done, all finished!')
-                        : app.tr('${open.fold<int>(0, (a, t) => a + t.minutes)} دقيقة متبقية', 'Encore ${open.fold<int>(0, (a, t) => a + t.minutes)} min', '${open.fold<int>(0, (a, t) => a + t.minutes)} min left'),
+                        : app.tr('$minutes دقيقة متبقية', 'Encore $minutes min', '$minutes min left'),
                 style: TextStyle(fontSize: 14.5, height: 1.4, fontWeight: FontWeight.w500, color: look.soft),
               ),
             ]),
@@ -397,44 +406,51 @@ class SubjectGrid extends StatelessWidget {
     }
     return LayoutBuilder(builder: (context, box) {
       final columns = (box.maxWidth / 175).floor().clamp(2, 4), w = (box.maxWidth - 10 * (columns - 1)) / columns;
+      final narrow = w / MediaQuery.textScalerOf(context).scale(1) < 145;
       return Wrap(spacing: 10, runSpacing: 10, children: [
-        for (final id in ids) SizedBox(width: w, child: _SubjectTile(id: id, level: level, stream: stream, count: counts[id]!)),
+        for (final id in ids) SizedBox(width: w, child: _SubjectTile(id: id, level: level, stream: stream, count: counts[id]!, narrow: narrow)),
       ]);
     });
   }
 }
 
 class _SubjectTile extends StatelessWidget {
-  const _SubjectTile({required this.id, required this.level, required this.stream, required this.count});
+  const _SubjectTile({required this.id, required this.level, required this.stream, required this.count, required this.narrow});
   final String id, level, stream;
   final int count;
+
+  /// The name goes under the picture on small phones and with large letters.
+  final bool narrow;
 
   @override
   Widget build(BuildContext context) {
     final app = App.of(context), s = subjectOf(id), scale = MediaQuery.textScalerOf(context).scale(1);
+    final picture = Container(
+      width: 42,
+      height: 42,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: Colors.white.withOpacity(.2), borderRadius: BorderRadius.circular(13)),
+      child: Symbol(s.emoji, size: 23),
+    );
+    final name = WordText(subjectName(id, app.lang, level), maxLines: 2, style: const TextStyle(fontSize: 15, height: 1.2, fontWeight: FontWeight.w800, color: Colors.white));
+    Widget files({AlignmentGeometry alignment = AlignmentDirectional.centerStart}) =>
+        FitText(countFiles(count, app.lang), alignment: alignment, style: const TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w500, color: Colors.white));
     return Pop(
       onTap: () => openPage(context, SubjectPage(level: level, stream: stream, subject: id)),
       color: s.color,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: SizedBox(
-        height: 58 * scale,
-        child: Row(children: [
-          Container(
-            width: 42,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: Colors.white.withOpacity(.2), borderRadius: BorderRadius.circular(13)),
-            child: Text(s.emoji, style: const TextStyle(fontSize: 23, height: 1.2, color: Colors.white), textScaler: TextScaler.noScaling),
-          ),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(subjectName(id, app.lang, level),
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, height: 1.2, fontWeight: FontWeight.w800, color: Colors.white)),
-              Text(countFiles(count, app.lang), maxLines: 1, style: const TextStyle(fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w500, color: Colors.white)),
-            ]),
-          ),
-        ]),
+        height: narrow ? 48 + 38 * scale : 58 * scale,
+        child: narrow
+            ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [picture, const SizedBox(width: 6), Expanded(child: files(alignment: AlignmentDirectional.centerEnd))]),
+                Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: name)),
+              ])
+            : Row(children: [
+                picture,
+                const SizedBox(width: 9),
+                Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [name, files()])),
+              ]),
       ),
     );
   }

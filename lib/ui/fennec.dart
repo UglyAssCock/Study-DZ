@@ -39,8 +39,12 @@ class _FennecState extends State<Fennec> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: RepaintBoundary(
-          child: CustomPaint(size: Size.square(widget.size), painter: _FennecPainter(_c, widget.mood, widget.cap)),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: RepaintBoundary(
+            child: CustomPaint(size: Size.square(widget.size), painter: _FennecPainter(_c, widget.mood, widget.cap)),
+          ),
         ),
       );
 }
@@ -259,7 +263,7 @@ class FennecSays extends StatelessWidget {
   Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [
         Fennec(size: size, mood: mood),
         const SizedBox(height: 10),
-        Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, height: 1.5, fontWeight: FontWeight.w700)),
+        WordText(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, height: 1.5, fontWeight: FontWeight.w700)),
         if (action != null) ...[const SizedBox(height: 14), PopButton(action!, onTap: onAction, wide: false)],
       ]);
 }

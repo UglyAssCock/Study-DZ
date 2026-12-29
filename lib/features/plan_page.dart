@@ -5,6 +5,7 @@ import '../core/dates.dart';
 import '../data/curriculum.dart';
 import '../data/school_calendar.dart';
 import '../ui/fennec.dart';
+import '../ui/symbol.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'filter_bar.dart';
@@ -196,7 +197,7 @@ class _WeekState extends State<_Week> {
         title: _offset == 0
             ? app.tr('هذا الأسبوع', 'Cette semaine', 'This week')
             : '${shortDate(first, app.lang)} – ${shortDate(addDays(first, 6), app.lang)}',
-        subtitle: planned == 0 ? null : app.tr('أُنجز $done من $planned', '$done faites sur $planned', '$done of $planned done'),
+        subtitle: planned == 0 ? null : app.tr('أُنجز $done من $planned', 'Faites : $done sur $planned', '$done of $planned done'),
         onBack: _offset > -8 ? () => setState(() => _offset--) : null,
         onNext: _offset < 26 ? () => setState(() => _offset++) : null,
       ),
@@ -215,8 +216,9 @@ class _WeekState extends State<_Week> {
                 SizedBox(
                   width: 66,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(weekdayName(d.weekday, app.lang),
-                        maxLines: 1, style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: isToday ? look.onWash(_orange) : look.soft)),
+                    FitText(weekdayName(d.weekday, app.lang),
+                        alignment: AlignmentDirectional.centerStart,
+                        style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: isToday ? look.onWash(_orange) : look.soft)),
                     Text('${d.day}', style: TextStyle(fontSize: 24, height: 1.15, fontWeight: FontWeight.w800, color: isToday ? look.onWash(_orange) : look.ink)),
                   ]),
                 ),
@@ -274,9 +276,7 @@ class _MonthState extends State<_Month> {
           Row(children: [
             for (var i = 0; i < 7; i++)
               Expanded(
-                child: Text(weekdayName(i, app.lang, short: true),
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
+                child: FitText(weekdayName(i, app.lang, short: true),
                     textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.1),
                     style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: look.soft)),
               ),
@@ -343,7 +343,7 @@ class _MonthState extends State<_Month> {
             for (final (i, e) in subjects.indexed) ...[
               if (i > 0) const SizedBox(height: 12),
               Row(children: [
-                Text(subjectOf(e.key).emoji, style: const TextStyle(fontSize: 19)),
+                Symbol(subjectOf(e.key).emoji, size: 19, color: look.ink),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -39,7 +39,7 @@ class LevelChooser extends StatelessWidget {
               child: Column(children: [
                 Text(c.emoji, style: const TextStyle(fontSize: 28, height: 1.2)),
                 const SizedBox(height: 4),
-                Text(
+                WordText(
                   switch (c) {
                     Cycle.primary => app.tr('ابتدائي', 'Primaire', 'Primary'),
                     Cycle.middle => app.tr('متوسط', 'Moyen', 'Middle'),

@@ -6,6 +6,7 @@ import '../core/app.dart';
 import '../data/curriculum.dart';
 import '../data/grades.dart';
 import '../ui/fennec.dart';
+import '../ui/symbol.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'levels.dart';
@@ -68,7 +69,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
           appBar: AppBar(
-            title: Text(app.tr('حاسبة المعدل', 'Calcul de moyenne', 'Average calculator')),
+            title: Text(app.tr('حاسبة المعدل', 'Ma moyenne', 'My average')),
             actions: [
               if (!year && app.grades.hasMarks(level, stream, sheets[tab]))
                 IconButton(
@@ -161,7 +162,8 @@ class _CalculatorPageState extends State<CalculatorPage> {
                 SwitchListTile(
                   value: app.grades.options(level, stream).contains(id),
                   onChanged: (v) => app.grades.setOption(level, stream, id, v),
-                  title: Text('${subjectOf(id).emoji}  ${subjectName(id, app.lang)}', style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
+                  secondary: Symbol(subjectOf(id).emoji, size: 24, color: Look.of(c).ink),
+                  title: Text(subjectName(id, app.lang), style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
                 ),
             ]),
           ),
@@ -269,23 +271,28 @@ class _ResultCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              result.complete ? app.tr('معدلك', 'Ta moyenne', 'Your average') : app.tr('معدل مؤقت: ${result.filled} من ${result.total} مواد', 'Provisoire : ${result.filled} matières sur ${result.total}', 'So far: ${result.filled} of ${result.total} subjects'),
+              result.complete ? app.tr('معدلك', 'Ta moyenne', 'Your average') : app.tr('معدل مؤقت: ${result.filled} من ${result.total} ${result.total > 10 ? 'مادة' : 'مواد'}', 'Provisoire : ${result.filled} sur ${result.total} matières', 'So far: ${result.filled} of ${result.total} subjects'),
               style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700, color: Colors.white),
             ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              textDirection: TextDirection.ltr,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TweenAnimationBuilder<double>(
-                  tween: Tween(end: a),
-                  duration: calm(context) ? Duration.zero : const Duration(milliseconds: 260),
-                  curve: easeOutStrong,
-                  builder: (_, v, __) => Text(v.toStringAsFixed(2), style: const TextStyle(fontSize: 46, height: 1.12, fontWeight: FontWeight.w800, color: Colors.white)),
-                ),
-                Text(' / $max', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
-              ],
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                textDirection: TextDirection.ltr,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: a),
+                    duration: calm(context) ? Duration.zero : const Duration(milliseconds: 260),
+                    curve: easeOutStrong,
+                    builder: (_, v, __) => Text(v.toStringAsFixed(2), style: const TextStyle(fontSize: 46, height: 1.12, fontWeight: FontWeight.w800, color: Colors.white)),
+                  ),
+                  const SizedBox(width: 5),
+                  Text('/ $max', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                ],
+              ),
             ),
             Text(mention(app, a, max), style: const TextStyle(fontSize: 16.5, height: 1.35, fontWeight: FontWeight.w800, color: Colors.white)),
             const SizedBox(height: 3),
@@ -333,7 +340,7 @@ class _SubjectMarks extends StatelessWidget {
         height: 42,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: s.color, borderRadius: BorderRadius.circular(13)),
-        child: Text(s.emoji, textScaler: TextScaler.noScaling, style: const TextStyle(fontSize: 22, height: 1.2, color: Colors.white)),
+        child: Symbol(s.emoji),
       ),
       const SizedBox(width: 11),
       Expanded(
@@ -541,7 +548,9 @@ class _Goal extends StatelessWidget {
     if (need <= 0) {
       return _panel(Brand.green, Mood.cheer, app.tr('هدفك مضمون!', 'Objectif assuré !', 'Your goal is safe!'), app.tr('ارفع سقف طموحك واختر هدفاً أعلى.', 'Vise plus haut !', 'Aim higher!'));
     }
-    return _panel(gradeColor(need, max), need * 20 / max > 16 ? Mood.worried : Mood.happy, app.tr('تحتاج ${mark(_up(need))}', 'Il te faut ${mark(_up(need))}', 'You need ${mark(_up(need))}'),
+    final effort = need * 20 / max;
+    final color = effort <= 10 ? Brand.green : effort <= 13 ? const Color(0xFF2C5FE0) : effort <= 16 ? const Color(0xFFB4520F) : const Color(0xFFC6362F);
+    return _panel(color, effort > 16 ? Mood.worried : effort <= 10 ? Mood.cheer : Mood.happy, app.tr('تحتاج ${mark(_up(need))}', 'Il te faut ${mark(_up(need))}', 'You need ${mark(_up(need))}'),
         app.tr('$terms لتنهي السنة بمعدل ${mark(goal)}.', '$terms pour finir à ${mark(goal)}.', '$terms to finish with ${mark(goal)}.'));
   }
 
@@ -593,9 +602,9 @@ class _Report extends StatelessWidget {
             color: subjectOf(x.subject).color,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(children: [
-              Text(subjectOf(x.subject).emoji, style: const TextStyle(fontSize: 22, color: Colors.white)),
+              Symbol(subjectOf(x.subject).emoji),
               const SizedBox(width: 10),
-              Expanded(child: Text(subjectName(x.subject, app.lang, level), style: const TextStyle(fontSize: 16.5, height: 1.3, fontWeight: FontWeight.w800, color: Colors.white))),
+              Expanded(child: WordText(subjectName(x.subject, app.lang, level), style: const TextStyle(fontSize: 16.5, height: 1.3, fontWeight: FontWeight.w800, color: Colors.white))),
               Text('+${gain.toStringAsFixed(2)}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
             ]),
           ),
@@ -609,16 +618,19 @@ class _Report extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: look.line, width: 1.4))),
             child: Row(children: [
-              Expanded(child: Text(subjectName(x.subject, app.lang, level), style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w700))),
+              Expanded(child: WordText(subjectName(x.subject, app.lang, level), style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w700))),
               Text(
                 '${g.average(level, stream, sheet, x.subject)!.toStringAsFixed(2)} × ${x.coefficient}',
                 textDirection: TextDirection.ltr,
                 style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: look.soft),
               ),
               SizedBox(
-                width: 70,
-                child: Text((g.average(level, stream, sheet, x.subject)! * x.coefficient).toStringAsFixed(2),
-                    textAlign: TextAlign.end, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+                width: 78 * MediaQuery.textScalerOf(context).scale(1),
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text((g.average(level, stream, sheet, x.subject)! * x.coefficient).toStringAsFixed(2),
+                      textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+                ),
               ),
             ]),
           ),

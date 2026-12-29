@@ -29,10 +29,10 @@ class _Celebration extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = App.of(context), n = result.streak;
     final title = result.milestone
-        ? app.tr('إنجاز رائع: ${countDays(n, 'ar')} متتالية!', 'Bravo : ${countDays(n, 'fr')} d\'affilée !', 'Amazing: ${countDays(n, 'en')} in a row!')
+        ? app.tr('إنجاز رائع: ${streakDays(n, 'ar')}!', 'Bravo : ${streakDays(n, 'fr')} !', 'Amazing: ${streakDays(n, 'en')}!')
         : n == 1
             ? app.tr('بداية موفقة!', 'Beau départ !', 'Great start!')
-            : app.tr('${countDays(n, 'ar')} متتالية!', '${countDays(n, 'fr')} d\'affilée !', '${countDays(n, 'en')} in a row!');
+            : app.tr('${streakDays(n, 'ar')}!', '${streakDays(n, 'fr')} !', '${streakDays(n, 'en')}!');
     return Scaffold(
       backgroundColor: Brand.green,
       body: Stack(fit: StackFit.expand, children: [

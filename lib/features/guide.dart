@@ -75,23 +75,26 @@ class _GuideState extends State<_Guide> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        SizedBox(
-          height: 300 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4),
-          child: PageView(
-            controller: _pages,
-            onPageChanged: (i) => setState(() => _at = i),
-            children: [
-              for (final (art, title, body) in slides)
-                SingleChildScrollView(
-                  child: Column(children: [
-                    SizedBox(height: 128, child: Center(child: art)),
-                    const SizedBox(height: 14),
-                    Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, height: 1.35, fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 8),
-                    Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, height: 1.55, fontWeight: FontWeight.w500, color: look.soft)),
-                  ]),
-                ),
-            ],
+        // On a short phone the slides give way to the buttons.
+        Flexible(
+          child: SizedBox(
+            height: 300 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4),
+            child: PageView(
+              controller: _pages,
+              onPageChanged: (i) => setState(() => _at = i),
+              children: [
+                for (final (art, title, body) in slides)
+                  SingleChildScrollView(
+                    child: Column(children: [
+                      SizedBox(height: 128, child: Center(child: art)),
+                      const SizedBox(height: 14),
+                      Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, height: 1.35, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 8),
+                      Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, height: 1.55, fontWeight: FontWeight.w500, color: look.soft)),
+                    ]),
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 12),

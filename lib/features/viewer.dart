@@ -58,6 +58,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
   static const _tick = Duration(seconds: 15), _idleAfter = Duration(minutes: 4);
   late final Timer _clock;
   Duration _read = Duration.zero;
+  StudyResult _result = const StudyResult();
   DateTime _touched = DateTime.now();
   bool _visible = true, _finished = false, _taskDone = false;
 
@@ -67,7 +68,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
     app = App.read(context);
     WidgetsBinding.instance.addObserver(this);
     _clock = Timer.periodic(_tick, (_) {
-      if (_visible && _local != null && DateTime.now().difference(_touched) < _idleAfter) _read += _tick;
+      if (_visible && _local != null && DateTime.now().difference(_touched) < _idleAfter) _count(_tick);
     });
     _open();
   }
@@ -84,16 +85,22 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// Saved at once, so the time is not lost when Android closes the app in the background.
+  void _count(Duration time) {
+    _read += time;
+    final r = app.streak.add(time);
+    if (r.goalReached) _result = r;
+  }
+
   void _finish() {
     if (_finished) return;
     _finished = true;
     if (_taskDone) {
       final t = widget.task!;
       app.planner.toggle(app.now(), t);
-      widget.onStudied?.call(app.streak.add(Duration(minutes: t.minutes)));
-    } else {
-      widget.onStudied?.call(app.streak.add(_read));
+      _count(Duration(minutes: t.minutes) - _read); // the rest of the task's length, if any
     }
+    widget.onStudied?.call(_result);
   }
 
   Future<void> _open() async {
@@ -164,7 +171,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
                 : Listener(
                     onPointerDown: (_) => _touched = DateTime.now(),
                     child: f.isImage
-                        ? InteractiveViewer(maxScale: 5, child: Center(child: Image.file(_local!, cacheWidth: 2000)))
+                        ? InteractiveViewer(maxScale: 5, child: Center(child: Image.file(_local!, cacheWidth: 2000, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined, size: 60, color: Color(0xFF9AA79D)))))
                         : Stack(children: [
                             PdfPages(
                               key: _pages,
@@ -404,7 +411,7 @@ class _PdfPagesState extends State<PdfPages> with SingleTickerProviderStateMixin
   double _live = 1, _startSpan = 1;
   Offset _focus = Offset.zero, _shift = Offset.zero;
   bool _pinching = false;
-  late final _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
+  late final AnimationController _anim;
   Offset _doubleTap = Offset.zero;
 
   double get _extent => (_width / widget.info.aspect + _gap) * _zoom;
@@ -412,6 +419,7 @@ class _PdfPagesState extends State<PdfPages> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
+    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
     // Decoded pages are large. The usual 100 MB cache is too much for a phone with little memory.
     final cache = PaintingBinding.instance.imageCache;
     _cacheBefore = cache.maximumSizeBytes;
@@ -474,7 +482,8 @@ class _PdfPagesState extends State<PdfPages> with SingleTickerProviderStateMixin
           if (bytes == null) throw const FormatException();
           _drawn[next] = _Drawn(bytes, width);
         } catch (_) {
-          _failed.add(next);
+          final old = _drawn[next];
+          old == null ? _failed.add(next) : _drawn[next] = _Drawn(old.bytes, width); // keep the less sharp one
         }
         while (_drawn.length > _keep) {
           final centre = _page - 1;

@@ -41,8 +41,8 @@ class _StreakPageState extends State<StreakPage> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('$n', style: const TextStyle(fontSize: 52, height: 1.05, fontWeight: FontWeight.w800)),
-                  Text(
-                    n == 0 ? app.tr('ابدأ سلسلتك اليوم', 'Commence ta série aujourd\'hui', 'Start your streak today') : app.tr('${countDays(n, 'ar')} متتالية', '${countDays(n, 'fr')} d\'affilée', '${countDays(n, 'en')} in a row'),
+                  WordText(
+                    n == 0 ? app.tr('ابدأ سلسلتك اليوم', 'Commence ta série aujourd\'hui', 'Start your streak today') : withoutNumber(streakDays(n, app.lang)),
                     style: const TextStyle(fontSize: 17, height: 1.3, fontWeight: FontWeight.w700),
                   ),
                 ]),

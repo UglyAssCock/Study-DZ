@@ -142,7 +142,7 @@ class Reminders extends ChangeNotifier {
     return (
       _app.tr('🔥 سلسلتك في خطر!', '🔥 Ta série est en danger !', '🔥 Your streak is in danger!'),
       _app.tr(
-        '${hi.isEmpty ? '' : '$hi، '}بقيت دقائق قليلة لتحافظ على ${countDays(n, 'ar')} متتالية. الفنك ينتظرك!',
+        '${hi.isEmpty ? '' : '$hi، '}بقيت دقائق قليلة لتحافظ على سلسلتك: ${streakDays(n, 'ar')}. الفنك ينتظرك!',
         '${hi.isEmpty ? '' : '$hi, '}quelques minutes suffisent pour garder tes ${countDays(n, 'fr')}. Le fennec t\'attend !',
         '${hi.isEmpty ? '' : '$hi, '}a few minutes will save your ${countDays(n, 'en')}. The fennec is waiting!',
       ),
@@ -200,6 +200,19 @@ class Reminders extends ChangeNotifier {
 }
 
 /// "3 أيام", "يومين", "1 jour"...
+/// "8 أيام متتالية", "12 يوماً متتالياً".
+String streakDays(int n, String lang) {
+  final days = countDays(n, lang);
+  if (lang == 'fr') return n == 1 ? days : '$days d\'affilée';
+  if (lang == 'en') return n == 1 ? days : '$days in a row';
+  if (n == 1) return days;
+  if (n == 2) return 'يومان متتاليان';
+  return days.endsWith('أيام') ? '$days متتالية' : days.endsWith('يوماً') ? '$days متتالياً' : '$days متتالٍ';
+}
+
+/// The word without the number, for large figures.
+String withoutNumber(String text) => text.replaceFirst(RegExp(r'^\d+ '), '');
+
 String countDays(int n, String lang) {
   if (lang == 'fr') return n == 1 ? '1 jour' : '$n jours';
   if (lang == 'en') return n == 1 ? '1 day' : '$n days';

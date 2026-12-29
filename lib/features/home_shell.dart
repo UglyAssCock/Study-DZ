@@ -136,10 +136,8 @@ class _NavBar extends StatelessWidget {
                         child: Icon(icon, size: 25, color: i == index ? look.onWash(color) : look.soft),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                      FitText(
                         label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15),
                         style: TextStyle(
                           fontSize: 12.5,

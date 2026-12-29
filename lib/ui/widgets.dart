@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'symbol.dart';
 import 'theme.dart';
 
 /// Quick at the start, soft at the end.
@@ -130,6 +131,53 @@ class PopButton extends StatelessWidget {
   }
 }
 
+/// One line of text that gets smaller instead of being cut.
+class FitText extends StatelessWidget {
+  const FitText(this.text, {super.key, this.style, this.textScaler, this.alignment = Alignment.center});
+  final String text;
+  final TextStyle? style;
+  final TextScaler? textScaler;
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: Text(text, maxLines: 1, softWrap: false, textScaler: textScaler, style: style));
+}
+
+/// Text on several lines that gets a little smaller rather than being broken in the middle of a word.
+/// It needs a width, so it cannot be used where Flutter measures children first (IntrinsicWidth).
+class WordText extends StatelessWidget {
+  const WordText(this.text, {super.key, this.style, this.textAlign, this.maxLines});
+  final String text;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final base = DefaultTextStyle.of(context).style.merge(style), scaler = MediaQuery.textScalerOf(context);
+        var longest = 0.0;
+        if (box.hasBoundedWidth) {
+          final p = TextPainter(textDirection: Directionality.of(context), textScaler: scaler);
+          for (final word in text.split(' ')) {
+            p
+              ..text = TextSpan(text: word, style: base)
+              ..layout();
+            longest = math.max(longest, p.width);
+          }
+          p.dispose();
+        }
+        final part = longest > box.maxWidth ? math.max(.6, box.maxWidth / longest * .985) : 1.0;
+        return Text(
+          text,
+          textAlign: textAlign,
+          maxLines: maxLines,
+          overflow: maxLines == null ? null : TextOverflow.ellipsis,
+          style: part == 1 ? style : base.copyWith(fontSize: (base.fontSize ?? 14) * part),
+        );
+      });
+}
+
 /// A choice in a row of choices.
 class PopChip extends StatelessWidget {
   const PopChip(this.text, {super.key, required this.selected, required this.onTap, this.color = Brand.green, this.icon, this.emoji});
@@ -153,7 +201,7 @@ class PopChip extends StatelessWidget {
       depth: 3,
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (emoji != null) ...[Text(emoji!, style: const TextStyle(fontSize: 15)), const SizedBox(width: 6)],
+        if (emoji != null) ...[Symbol(emoji!, size: 15, color: fg), const SizedBox(width: 6)],
         if (icon != null) ...[Icon(icon, size: 17, color: selected ? Colors.white : look.soft), const SizedBox(width: 5)],
         Flexible(child: Text(text, style: TextStyle(color: fg, fontSize: 14, height: 1.35, fontWeight: FontWeight.w700))),
       ]),
@@ -168,12 +216,16 @@ class ChipRow extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: padding,
-        child: Row(children: [
-          for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(width: 8), c],
-        ]),
+  Widget build(BuildContext context) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        heightFactor: 1,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: padding,
+          child: Row(children: [
+            for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(width: 8), c],
+          ]),
+        ),
       );
 }
 
