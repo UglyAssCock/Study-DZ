@@ -311,7 +311,7 @@ class Planner extends ChangeNotifier {
     final all = _library.ofSubject(c.level, c.stream, t.subject).where((f) => !f.isImage).toList();
     final term = _calendar.termOf(c.level, _now());
     List<StudyFile> of(Set<DocType> types, {bool sameTerm = true}) =>
-        all.where((f) => types.contains(f.type) && (!sameTerm || f.term == term)).toList();
+        all.where((f) => types.contains(f.type) && (!sameTerm || f.term == term || f.term == 0)).toList();
     List<StudyFile> solvedFirst(List<StudyFile> l) {
       final s = l.where((f) => f.hasSolution).toList();
       return s.length >= 3 ? s : l;

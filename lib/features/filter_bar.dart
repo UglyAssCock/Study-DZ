@@ -21,6 +21,7 @@ class FilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = App.of(context), lang = app.lang;
     final types = {for (final f in files) f.type}, years = FileFilter.years(files), solved = files.where((f) => f.hasSolution).length;
+    final mocks = files.where((f) => f.isMock).length;
     final saved = files.where(app.downloads.has).length, y = filter.year;
     return ChipRow([
       if (!filter.isEmpty)
@@ -32,6 +33,14 @@ class FilterBar extends StatelessWidget {
           selected: filter.solved,
           color: Brand.green,
           onTap: () => onChanged(filter.copyWith(solved: !filter.solved)),
+        ),
+      if (mocks > 0 || filter.mock)
+        PopChip(
+          app.tr('تجريبي ($mocks)', 'Blancs ($mocks)', 'Mock ($mocks)'),
+          icon: Icons.flag_rounded,
+          selected: filter.mock,
+          color: color,
+          onTap: () => onChanged(filter.copyWith(mock: !filter.mock)),
         ),
       if (years.length > 1 || y != null)
         PopChip(

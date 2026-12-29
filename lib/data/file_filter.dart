@@ -3,7 +3,7 @@ import 'study_file.dart';
 
 /// The filters of a list of documents.
 class FileFilter {
-  const FileFilter({this.types = const {}, this.term = 0, this.year, this.solved = false, this.saved = false, this.text = ''});
+  const FileFilter({this.types = const {}, this.term = 0, this.year, this.solved = false, this.mock = false, this.saved = false, this.text = ''});
 
   /// Empty means every type.
   final Set<DocType> types;
@@ -11,18 +11,19 @@ class FileFilter {
   /// 0 means every term.
   final int term;
   final int? year;
-  final bool solved, saved;
+  final bool solved, mock, saved;
 
   /// Looked for in the school and the topic.
   final String text;
 
-  bool get isEmpty => types.isEmpty && term == 0 && year == null && !solved && !saved && text.trim().isEmpty;
+  bool get isEmpty => types.isEmpty && term == 0 && year == null && !solved && !mock && !saved && text.trim().isEmpty;
 
-  FileFilter copyWith({Set<DocType>? types, int? term, int? Function()? year, bool? solved, bool? saved, String? text}) => FileFilter(
+  FileFilter copyWith({Set<DocType>? types, int? term, int? Function()? year, bool? solved, bool? mock, bool? saved, String? text}) => FileFilter(
         types: types ?? this.types,
         term: term ?? this.term,
         year: year == null ? this.year : year(),
         solved: solved ?? this.solved,
+        mock: mock ?? this.mock,
         saved: saved ?? this.saved,
         text: text ?? this.text,
       );
@@ -35,6 +36,7 @@ class FileFilter {
             (term == 0 || f.term == term) &&
             (year == null || f.year == year) &&
             (!solved || f.hasSolution) &&
+            (!mock || f.isMock) &&
             (!saved || isSaved(f)) &&
             (q == null || q.isEmpty || q.matches(f)))
           f,

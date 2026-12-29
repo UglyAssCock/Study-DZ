@@ -36,13 +36,12 @@ class FileTile extends StatelessWidget {
     final app = App.of(context), look = Look.of(context), lang = app.lang, f = file;
     final subject = subjectOf(f.subject), fav = app.progress.isFavourite(f.path);
     final mark = app.progress.markOf(f.path);
-    final topicIsTitle = (f.type == DocType.lesson || f.type == DocType.summary) && f.topic.isNotEmpty;
     final where = [
       if (showSubject) subjectName(f.subject, lang, f.level),
       if (showLevel) levelOf(f.level).short.of(lang),
       if (f.isOfficial && f.stream != 'ALL') streamName(f.stream, lang),
     ].join(' · ');
-    final title = [f.title(lang), if (!f.isOfficial && !topicIsTitle && f.yearLabel.isNotEmpty) f.yearLabel].join(' ');
+    final title = [f.title(lang), if (!f.isOfficial && !f.hasOwnTitle && f.yearLabel.isNotEmpty) f.yearLabel].join(' ');
 
     return Pop(
       onTap: () => openFile(context, f),
@@ -66,7 +65,7 @@ class FileTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 14, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
-            if (f.topic.isNotEmpty && !topicIsTitle)
+            if (f.topic.isNotEmpty && !f.hasOwnTitle)
               Text(f.topic,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -77,8 +76,8 @@ class FileTile extends StatelessWidget {
             Wrap(spacing: 6, runSpacing: 5, crossAxisAlignment: WrapCrossAlignment.center, children: [
               if (f.hasSolution)
                 Tag(app.tr('مع الحل', 'Avec corrigé', 'With solution'), color: Brand.green, icon: Icons.check_circle_rounded, solid: true),
-              if (topicIsTitle) Tag(docTypeName(f.type, lang), color: subject.color),
-              if (topicIsTitle && f.yearLabel.isNotEmpty) Tag(f.yearLabel, color: look.soft),
+              if (f.hasOwnTitle) Tag(f.kind(lang), color: subject.color),
+              if (f.hasOwnTitle && f.yearLabel.isNotEmpty) Tag(f.yearLabel, color: look.soft),
               if (f.pages > 0) Tag(pagesLabel(f.pages, lang), color: look.soft),
               if (f.sizeKb > 0) Tag(sizeLabel(f.sizeKb, lang), color: look.soft),
               if (f.school.isEmpty && f.topic.isEmpty && f.number.isNotEmpty)

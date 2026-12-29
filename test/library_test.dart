@@ -27,6 +27,22 @@ void main() {
       expect(StudyFile.fromPath('files/3as/notes.txt'), isNull);
     });
 
+    test('civil engineering is not civics, and the term of a lesson called t1 is unknown', () {
+      final f = file('files/2as/2as_civics_tm_t1_exam_16.pdf');
+      expect((f.subject, f.stream), ('engineering', 'TM'));
+      expect(file('files/4am/4am_civics_t1_exam_16.pdf').subject, 'civics');
+      expect(file('files/3as/3as_math_se_t1_lesson_4.pdf').term, 0);
+      expect(file('files/3as/3as_math_se_t2_resume_4.pdf').term, 2);
+      expect(realFiles.where((f) => f.subject == 'civics' && f.cycle == Cycle.high), isEmpty);
+    });
+
+    test('lessons, summaries and books show their own title', () {
+      expect(file('files/3as/3as_math_se_t1_resume_4.pdf', topic: 'النهايات').title('ar'), 'النهايات');
+      expect(file('files/2as/2as_math_mt_book_1.pdf', topic: 'حلول تمارين الكتاب').title('ar'), 'حلول تمارين الكتاب');
+      expect(file('files/2as/2as_math_mt_book_1.pdf').title('ar'), 'الكتاب المدرسي');
+      expect(file('files/3as/3as_math_se_t1_exam_4.pdf', topic: 'النهايات').title('ar'), 'اختبار الفصل الأول');
+    });
+
     test('every file of the real list is understood', () {
       final paths = const LineSplitter().convert(File('files/index.txt').readAsStringSync()).where((l) => l.trim().isNotEmpty).toList();
       final unknown = paths.where((p) => StudyFile.fromPath(p) == null).toList();
@@ -63,6 +79,29 @@ void main() {
       expect((l[2].school, l[2].year, l[2].hasSolution), ('', null, false));
     });
 
+    test('a wrong file name is corrected, in every copy', () {
+      const wrong = 'files/3as/3as_math_mt_t1_exam_1.pdf\nfiles/3as/3as_math_se_t1_exam_1.pdf\nfiles/3as/3as_math_tm_t1_exam_9.pdf\n';
+      const right = '3as_math_mt_t1_exam_1\t4\t812\t2023\t\t\t\t3as_philo_mt_t2_test_1\n3as_math_se_t1_exam_1\t=3as_math_mt_t1_exam_1\t3as_philo_se_t2_test_1\n'
+          '3as_math_tm_t1_exam_9\t8\t900\t2026\t\t\t\tbac_2026_third_lang_le_merged bac_2026_third_lang_lp_merged\n';
+      final l = parseLibrary(wrong, right);
+      expect([for (final f in l) (f.path, f.subject, f.stream, f.term, f.type)], [
+        ('files/3as/3as_math_mt_t1_exam_1.pdf', 'philo', 'MATH', 2, DocType.test),
+        ('files/3as/3as_math_se_t1_exam_1.pdf', 'philo', 'SE', 2, DocType.test),
+        ('files/3as/3as_math_tm_t1_exam_9.pdf', 'third_lang', 'LE', 0, DocType.official),
+        ('files/3as/3as_math_tm_t1_exam_9.pdf', 'third_lang', 'LE', 0, DocType.official),
+      ]);
+      expect(l.last.title('ar'), 'بكالوريا 2026');
+    });
+
+    test('mock exams have their own name, damaged files are left out', () {
+      final l = parseLibrary(
+        'files/3as/3as_math_se_t3_exam_1.pdf\nfiles/4am/4am_math_t3_exam_2.pdf\nfiles/3as/3as_hisgeo_lesson_75.pdf\n',
+        '3as_math_se_t3_exam_1\t4\t812\t2023\tsm\t\t\n4am_math_t3_exam_2\t4\t812\t\tm\t\t\n3as_hisgeo_lesson_75\t0\t9\t\tx\t\t\n',
+      );
+      expect(l.map((f) => f.title('ar')), ['بكالوريا تجريبية', 'شهادة المتوسط التجريبية']);
+      expect((l.first.hasSolution, l.first.term), (true, 3));
+    });
+
     test('each document appears once in a list', () {
       final lib = Library(Store(tempDir()))..setFiles(parseLibrary(index, catalogue));
       expect(lib.of('3AS', 'SE').map((f) => f.path), ['files/3as/3as_math_se_t1_exam_1.pdf', 'files/3as/3as_math_se_t1_exam_2.pdf']);
@@ -75,13 +114,19 @@ void main() {
       for (final l in lines) {
         final c = l.split('\t');
         expect(names, contains(c.first), reason: l);
-        if (c.length == 2) {
-          expect(c[1], startsWith('='), reason: l);
+        final copy = c.length > 1 && c[1].startsWith('=');
+        if (copy) {
           expect(names, contains(c[1].substring(1)), reason: l);
-          continue;
+          expect(c.length, inInclusiveRange(2, 3), reason: l);
+        } else {
+          expect(c.length, inInclusiveRange(7, 8), reason: l);
+          if (c[3].isNotEmpty) expect(int.parse(c[3]), inInclusiveRange(2003, 2026), reason: l);
+          expect(c[4], matches(RegExp(r'^[smx]*$')), reason: l);
         }
-        expect(c.length, 7, reason: l);
-        if (c[3].isNotEmpty) expect(int.parse(c[3]), inInclusiveRange(2003, 2026), reason: l);
+        final real = c.length == (copy ? 3 : 8) ? c.last : '';
+        for (final n in real.split(' ')) {
+          if (n.isNotEmpty) expect(StudyFile.fromPath('files/x.pdf', realName: n), isNotNull, reason: l);
+        }
       }
     });
   });
@@ -93,6 +138,8 @@ void main() {
       file('files/4am/4am_math_t3_exam_7.pdf', school: 'متوسطة الأمير عبد القادر', topic: 'الدوال التآلفية'),
       file('files/bac/bac_2023_math_se_merged.pdf', solved: true),
       file('files/2as/2as_french_lp_t1_test_3.pdf', topic: 'Le reportage touristique'),
+      StudyFile.fromPath('files/3as/3as_physics_mt_t3_exam_2.pdf', isMock: true)!,
+      StudyFile.fromPath('files/4am/4am_physics_t3_exam_2.pdf', isMock: true)!,
     ];
     List<int> find(String q) {
       final s = SearchQuery(q);
@@ -106,7 +153,15 @@ void main() {
       expect(find('اختبار رياضيات الفصل الأول مع الحل'), [0]);
       expect(find('فرض فيزياء'), [1]);
       expect(find('بكالوريا رياضيات 2023'), [0, 3]);
-      expect(find('شهادة التعليم المتوسط'), [2]);
+      expect(find('شهادة التعليم المتوسط'), [2, 6]);
+    });
+
+    test('finds mock exams', () {
+      expect(find('بكالوريا تجريبية'), [5]);
+      expect(find('بكالوريا تجريبي فيزياء'), [5]);
+      expect(find('bac blanc'), [5]);
+      expect(find('امتحان تجريبي'), [5, 6]);
+      expect(find('علوم تجريبية'), [0, 1, 3]);
     });
 
     test('finds topics and schools whatever the spelling', () {

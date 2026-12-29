@@ -27,29 +27,33 @@ List<StudyFile> parseLibrary(String index, String catalogue) {
     final path = raw.trim();
     if (path.isEmpty) continue;
     var id = catalogueName(path);
-    var line = lines[id];
-    if (line != null) {
-      final copy = line.indexOf('\t=');
-      if (copy > 0) {
-        id = line.substring(copy + 2);
-        line = lines[id];
-      }
+    var c = lines[id]?.split('\t') ?? const <String>[];
+    var names = c.length > 7 ? c[7] : '';
+    if (c.length > 1 && c[1].startsWith('=')) {
+      names = c.length > 2 ? c[2] : '';
+      id = c[1].substring(1);
+      c = lines[id]?.split('\t') ?? const <String>[];
     }
-    final c = line?.split('\t') ?? const <String>[];
     String col(int i) => i < c.length ? c[i] : '';
-    final school = col(5), topic = col(6);
-    final f = StudyFile.fromPath(
-      path,
-      pages: int.tryParse(col(1)) ?? 0,
-      sizeKb: int.tryParse(col(2)) ?? 0,
-      year: int.tryParse(col(3)),
-      hasSolution: col(4).contains('s'),
-      school: school,
-      topic: topic,
-      docId: id,
-      search: school.isEmpty && topic.isEmpty ? '' : searchText.putIfAbsent(id, () => normalise('$school $topic')),
-    );
-    if (f != null) out.add(f);
+    final flags = col(4), school = col(5), topic = col(6);
+    if (flags.contains('x')) continue;
+    // Several names: one paper for several streams.
+    for (final name in names.split(' ')) {
+      final f = StudyFile.fromPath(
+        path,
+        realName: name,
+        pages: int.tryParse(col(1)) ?? 0,
+        sizeKb: int.tryParse(col(2)) ?? 0,
+        year: int.tryParse(col(3)),
+        hasSolution: flags.contains('s'),
+        isMock: flags.contains('m'),
+        school: school,
+        topic: topic,
+        docId: id,
+        search: school.isEmpty && topic.isEmpty ? '' : searchText.putIfAbsent(id, () => normalise('$school $topic')),
+      );
+      if (f != null) out.add(f);
+    }
   }
   return out;
 }

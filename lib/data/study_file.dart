@@ -5,8 +5,8 @@ enum DocType { lesson, summary, test, exam, book, official }
 /// One document of the library.
 ///
 /// The level, subject, term and so on come from the file name. The school, year, topic, number of
-/// pages and "has a solution" come from files/catalog.txt, which tools/catalog builds by reading the
-/// documents. They stay empty when they could not be read: the app never guesses them.
+/// pages, "has a solution" and "mock exam" come from files/catalog.txt, which tools/catalog builds by
+/// reading the documents. They stay empty when they could not be read: the app never guesses them.
 class StudyFile {
   StudyFile({
     required this.path,
@@ -22,6 +22,7 @@ class StudyFile {
     this.school = '',
     this.topic = '',
     this.hasSolution = false,
+    this.isMock = false,
     this.docId = '',
     this.search = '',
   });
@@ -32,14 +33,20 @@ class StudyFile {
   final String stream;
   final DocType type;
 
-  /// 1 to 3, or 0 for books and official exams.
+  /// 1 to 3, or 0 when it is unknown or has no meaning: books, official exams, most lessons.
   final int term;
 
   /// Year of an official exam, or the first year of the school year (2023 for 2023/2024).
   final int? year;
   final int pages, sizeKb;
-  final String school, topic;
+  final String school;
+
+  /// What an exam is about, or the title of a lesson, a summary or a book.
+  final String topic;
   final bool hasSolution;
+
+  /// Written by a school to prepare for the BAC, the BEM or the primary certificate.
+  final bool isMock;
 
   /// The same document is stored once per stream. All its copies share this id.
   final String docId;
@@ -64,14 +71,17 @@ class StudyFile {
 
   /// Understands names such as `files/2as/2as_math_mt_t1_exam_12.pdf` or
   /// `files/bac/bac_2018_arabic_le_merged.pdf`. Returns null for anything that is not a document.
+  /// [realName] is given when the document is not what its file name says, for example `2as_math_mt_t2_test_12`.
   static StudyFile? fromPath(
     String path, {
+    String realName = '',
     int? year,
     int pages = 0,
     int sizeKb = 0,
     String school = '',
     String topic = '',
     bool hasSolution = false,
+    bool isMock = false,
     String docId = '',
     String search = '',
   }) {
@@ -80,8 +90,7 @@ class StudyFile {
         !lower.endsWith('.jpeg') && !lower.endsWith('.webp')) {
       return null;
     }
-    final slash = lower.lastIndexOf('/');
-    final stem = lower.substring(slash + 1, lower.lastIndexOf('.'));
+    final stem = realName.isNotEmpty ? realName : lower.substring(lower.lastIndexOf('/') + 1, lower.lastIndexOf('.'));
     if (stem == 'icon' || stem.endsWith('_sol') || stem.endsWith('_cor') || stem.endsWith('_corrige')) return null;
     final parts = stem.split(_split);
 
@@ -89,7 +98,7 @@ class StudyFile {
     var level = exam;
     if (level == null) {
       for (final l in _levels) {
-        if (parts.contains(l) || lower.contains('/$l/')) {
+        if (parts.contains(l) || (realName.isEmpty && lower.contains('/$l/'))) {
           level = l.toUpperCase();
           break;
         }
@@ -106,6 +115,8 @@ class StudyFile {
       }
     }
     if (level == null || subject == null) return null;
+    // Civil engineering was filed under civics, which is not taught in high school.
+    if (subject == 'civics' && level.endsWith('AS')) subject = 'engineering';
 
     var stream = 'ALL';
     if (stem.contains('_tc_st')) {
@@ -150,7 +161,10 @@ class StudyFile {
               ? 3
               : parts.contains('t2')
                   ? 2
-                  : 1,
+                  // Lessons and summaries are all called "t1", whatever their term.
+                  : type == DocType.lesson || type == DocType.summary
+                      ? 0
+                      : 1,
       number: type == DocType.official ? '' : _lastNumber(parts),
       year: type == DocType.official ? (nameYear ?? year) : year,
       pages: pages,
@@ -158,6 +172,7 @@ class StudyFile {
       school: school,
       topic: topic,
       hasSolution: hasSolution,
+      isMock: isMock,
       docId: docId.isEmpty ? path : docId,
       search: search,
     );
@@ -170,9 +185,29 @@ class StudyFile {
     return '';
   }
 
-  /// "اختبار الفصل الأول", or the topic for lessons and summaries.
+  /// Lessons, summaries and most books have a title of their own.
+  bool get hasOwnTitle => topic.isNotEmpty && (type == DocType.lesson || type == DocType.summary || type == DocType.book);
+
+  /// "درس", "ملخص" or "كتاب": what a document with its own title is.
+  String kind(String lang) => switch (type) {
+        DocType.lesson => const L10nText('درس', 'Cours', 'Lesson'),
+        DocType.summary => const L10nText('ملخص', 'Résumé', 'Summary'),
+        DocType.book => const L10nText('كتاب', 'Livre', 'Book'),
+        _ => const L10nText('', '', ''),
+      }
+          .of(lang);
+
+  /// "اختبار الفصل الأول", or the title of the lesson, summary or book.
   String title(String lang) {
-    if ((type == DocType.lesson || type == DocType.summary) && topic.isNotEmpty) return topic;
+    if (hasOwnTitle) return topic;
+    if (isMock) {
+      return switch (level) {
+        '3AS' => const L10nText('بكالوريا تجريبية', 'Bac blanc', 'Mock BAC'),
+        '4AM' => const L10nText('شهادة المتوسط التجريبية', 'BEM blanc', 'Mock BEM'),
+        _ => const L10nText('امتحان تجريبي', 'Examen blanc', 'Mock exam'),
+      }
+          .of(lang);
+    }
     return switch (type) {
       DocType.official => switch (level) {
           '3AS' => L10nText('بكالوريا $year', 'Baccalauréat $year', 'Baccalaureate $year').of(lang),
@@ -191,8 +226,7 @@ class StudyFile {
           _ => const L10nText('فرض الفصل الأول', 'Devoir du 1er trimestre', 'Term 1 test'),
         }
             .of(lang),
-      DocType.lesson => const L10nText('درس', 'Cours', 'Lesson').of(lang),
-      DocType.summary => const L10nText('ملخص', 'Résumé', 'Summary').of(lang),
+      DocType.lesson || DocType.summary => kind(lang),
       DocType.book => const L10nText('الكتاب المدرسي', 'Manuel scolaire', 'Textbook').of(lang),
     };
   }

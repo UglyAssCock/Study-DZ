@@ -123,7 +123,8 @@ class _SubjectPageState extends State<SubjectPage> {
             onChanged: _openGroup,
           ),
         ),
-        if (group != 2 && files.isNotEmpty) ...[
+        // The term of lessons and books is not known.
+        if (group == 1 && files.isNotEmpty) ...[
           const SizedBox(height: 10),
           ChipRow([
             for (var t = 0; t <= 3; t++)

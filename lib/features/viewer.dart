@@ -312,7 +312,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
     final f = widget.file, a = app;
     final name = [
       f.title(a.lang),
-      if (f.type != DocType.lesson || f.topic.isEmpty) subjectName(f.subject, a.lang, f.level),
+      subjectName(f.subject, a.lang, f.level),
       f.level,
       if (f.school.isNotEmpty) f.school else if (!f.isOfficial && f.number.isNotEmpty) f.number,
       if (!f.isOfficial && f.year != null) '${f.year}-${f.year! + 1}',

@@ -37,12 +37,12 @@ const _same = <int, String>{
 
 /// What one word (or known expression) of a query can mean.
 class _Meaning {
-  const _Meaning({this.levels, this.subjects, this.streams, this.types, this.term, this.cycle, this.solution = false});
+  const _Meaning({this.levels, this.subjects, this.streams, this.types, this.term, this.cycle, this.solution = false, this.mock = false});
   final Set<String>? levels, subjects, streams;
   final Set<DocType>? types;
   final int? term;
   final Cycle? cycle;
-  final bool solution;
+  final bool solution, mock;
 
   bool matches(StudyFile f) =>
       (levels == null || levels!.contains(f.level)) &&
@@ -51,7 +51,8 @@ class _Meaning {
       (types == null || types!.contains(f.type)) &&
       (term == null || term == f.term) &&
       (cycle == null || cycle == f.cycle) &&
-      (!solution || f.hasSolution);
+      (!solution || f.hasSolution) &&
+      (!mock || f.isMock);
 }
 
 _Meaning _subj(String id) => _Meaning(subjects: {id});
@@ -122,6 +123,9 @@ final Map<String, List<_Meaning>> _dictionary = () {
   add(['موضوع بكالوريا', 'مواضيع بكالوريا', 'bac officiel'], const _Meaning(levels: {'3AS'}, types: {DocType.official}));
   add(['بيام', 'bem', 'شهادة التعليم المتوسط', 'شهاده المتوسط'], const _Meaning(levels: {'4AM'}));
   add(['سانكيام', '5eme', 'شهادة التعليم الابتدائي', 'شهاده الابتدائي'], const _Meaning(levels: {'5AP'}));
+  add(['تجريبي', 'تجريبية', 'امتحان تجريبي', 'اختبار تجريبي', 'blanc', 'examen blanc', 'mock', 'mock exam'], const _Meaning(mock: true));
+  add(['بكالوريا تجريبية', 'بكالوريا تجريبي', 'باكالوريا تجريبية', 'باك تجريبي', 'bac blanc', 'mock bac'], const _Meaning(levels: {'3AS'}, mock: true));
+  add(['بيام تجريبي', 'شهادة المتوسط التجريبية', 'شهادة التعليم المتوسط التجريبية', 'bem blanc', 'mock bem'], const _Meaning(levels: {'4AM'}, mock: true));
   add(['رسمي', 'رسمية', 'officiel', 'official'], const _Meaning(types: {DocType.official}));
 
   add(['اختبار', 'اختبارات', 'امتحان', 'امتحانات', 'composition', 'examen', 'exam'], const _Meaning(types: {DocType.exam, DocType.official}));
