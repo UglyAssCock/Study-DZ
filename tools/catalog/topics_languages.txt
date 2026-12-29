@@ -1,0 +1,157 @@
+# "@@" lists are themes of a text: the words are counted, and only a theme that keeps
+# coming back is given.
+
+@arabic 3as
+المدائح النبوية والزهد = المدائح النبوية; المديح النبوي; البوصيري; شعر الزهد; مدح الرسول; ابن نباتة; الزهد; التصوف
+النثر العلمي المتأدب = النثر العلمي; العلمي المتأدب; القزويني; ابن خلدون; المقدمة لابن
+الشعر التعليمي وشعر عصر الضعف = الشعر التعليمي; عصر الضعف; عصر الانحطاط; ابن الوردي; ابن مالك
+شعر المنفى والحنين إلى الوطن = المنفى; البارودي; أحمد شوقي; الحنين إلى; الأندلسية; ~الغربة; ~الحنين
+النزعة الإنسانية وشعر المهجر = المهجر; إيليا أبو ماضي; إيليا; ميخائيل نعيمة; النزعة الإنسانية; الرابطة القلمية; جبران; الشاعر القروي; المهجري; رشيد أيوب
+فلسطين في الشعر العربي = محمود درويش; نكبة فلسطين; القضية الفلسطينية; الشعب الفلسطيني; فلسطين; القدس; سميح القاسم; فدوى طوقان
+الثورة الجزائرية في الشعر العربي = الثورة الجزائرية; مفدي زكريا; الأوراس; محمد العيد; صالح باوية; أبو القاسم خمار; ثورة الجزائر; ~الثورة; ~الجزائر
+الحزن والألم في الشعر المعاصر = نازك الملائكة; ظاهرة الحزن; الحزن والألم; عبد الرحمن جيلي; أبو القاسم الشابي; ~الحزن; ~الألم
+الرمز والأسطورة في الشعر المعاصر = بدر شاكر السياب; السياب; أمل دنقل; الأسطورة; صلاح عبد الصبور; الرمز الأسطوري; نزار قباني; عبد الوهاب البياتي
+الالتزام في الأدب = الالتزام; الأديب الملتزم; الأدب الملتزم; الشاعر الملتزم
+فن المقال = فن المقال; المقال; البشير الإبراهيمي; الإبراهيمي; طه حسين; العقاد; زكي نجيب; ميخائيل
+القصة والمسرحية = المسرحية; فن المسرح; المسرح; القصة القصيرة; فن القصة; الطاهر وطار; توفيق الحكيم; الرواية
+
+@arabic 2as
+التجديد والمجون في الشعر العباسي = أبو نواس; نواس; الخمر; المجون; اللهو; بشار; التجديد; الوقوف على الأطلال; الشعوبية
+الحكمة والفلسفة في الشعر = المتنبي; أبو العلاء; المعري; الحكمة; الفلسفة في الشعر; أبو تمام
+شعر الزهد = الزهد; أبو العتاهية; العتاهية
+المدح والهجاء والرثاء = المدح; الهجاء; الرثاء; البحتري; ابن الرومي; سيف الدولة; ~الممدوح
+النثر العباسي = الجاحظ; ابن المقفع; بديع الزمان; المقامات; كليلة ودمنة; المقامة; النزعة العقلية; ابن العميد
+الأدب الأندلسي = الأندلس; الأندلسي; الموشح; الموشحات; ابن زيدون; ابن خفاجة; رثاء المدن; رثاء الممالك; أبو البقاء; ولادة
+الأدب المغربي القديم = بكر بن حماد; الدولة الرستمية; المغرب العربي; المغرب القديم; ابن رشيق; ~المغربي
+
+@arabic 1as
+شعر الفروسية والقيم الجاهلية = الفروسية; عنترة; حاتم; الكرم; عروة بن الورد; الصعاليك; الشنفرى; ~الشجاعة
+الصلح والسلم وتأبط الحكمة = زهير بن أبي سلمى; زهير; الصلح; السلم; عبيد بن الأبرص; ~الحرب
+الأمثال والحكم والخطابة = الأمثال; الحكم والأمثال; الخطابة; الخطبة; قس بن ساعدة; أكثم; الأمثال والحكم
+وصف الطبيعة = امرؤ القيس; وصف الطبيعة; ~الوصف
+الأدب في صدر الإسلام = صدر الإسلام; حسان بن ثابت; كعب بن مالك; كعب بن زهير; النابغة الجعدي; الفتوحات; القيم الروحية; شعر النضال; عبدة بن الطبيب
+الغزل والأدب الأموي = العصر الأموي; الغزل العفيف; الغزل العذري; جميل بن معمر; جميل بثينة; الفرزدق; جرير; الأخطل; الكميت; عبد الحميد الكاتب; المديح السياسي; ~الغزل
+
+@@arabic 4am 3am 2am 1am 5ap 4ap 3ap 2ap 1ap
+حب الوطن والثورة = وطن; وطني; وطنه; الثورة; الشهيد; الشهداء; المجاهد; المجاهدين; نوفمبر; الاستقلال; الاستعمار; الحرية; فرنسا; البطل; النشيد
+الأسرة والوالدان = الأم; الأب; أمي; أبي; الوالدين; الأسرة; العائلة; الجدة; جدي; الأبناء; الجد; والدي; أسرتي; الابن; أمه; أبوه
+الأخلاق والقيم الإنسانية = الأخلاق; الصدق; الأمانة; الرحمة; التسامح; الإحسان; الوفاء; الكرم; الإيثار; العدل; الحق; الخلق
+التعاون والتضامن = التعاون; التضامن; الهلال الأحمر; المساعدة; المتطوعين; التبرع; الفقراء; المحتاجين; يساعد; تعاون; اليتيم
+الصداقة = الصديق; الصداقة; الأصدقاء; صديقي; صديقه; صديقتي; صديقتها; الصحبة
+العلم والاختراعات = العلم; العلماء; الاختراع; اختراع; الاكتشاف; العالم; التكنولوجيا; المخترع; الاختراعات; مخترع; التقدم; العلوم; العلمية
+الحاسوب والأنترنت = الحاسوب; الأنترنت; الإنترنت; الهاتف; التواصل الاجتماعي; المواقع; الشبكة; الشاشة; الأجهزة; الرقمية; الفيسبوك; الإلكترونية
+التلوث والبيئة = التلوث; البيئة; النفايات; الدخان; المصانع; النظافة; ملوث; البيئي; القمامة; الأوساخ
+الطبيعة = الربيع; الشتاء; الخريف; الأشجار; الأزهار; البحر; الجبال; الطيور; الحديقة; الطبيعة; الشمس; الغابة; المطر; الثلج; الورود; الأشجار; الصيف
+الماء = الماء; المياه; قطرة; العطش; الجفاف; السدود; نبع
+الصحة والغذاء = الصحة; المرض; الطبيب; الغذاء; الأمراض; المريض; الدواء; المستشفى; الجسم; الطعام; الأغذية; الأكل; الغذائي; الأسنان
+الرياضة = الرياضة; كرة القدم; اللاعب; الرياضي; المباراة; الفريق; اللاعبين; الملعب; السباق; الرياضية
+الآفات الاجتماعية = المخدرات; التدخين; المدمن; الإدمان; الآفات; السيجارة; التسول; البطالة; العنف; الانحراف; الآفة
+الإعلام = الصحافة; التلفاز; التلفزيون; الجريدة; الإعلام; الإشهار; الصحيفة; الصحفي; الإذاعة; الإعلامية; التلفزة
+السفر والرحلات = الرحلة; السفر; السياحة; المسافر; القطار; الطائرة; رحلة; السفينة; المسافرين; سافر; السائح
+الأعياد والمناسبات = العيد; رمضان; المولد; الأضحى; الاحتفال; الحفل; الفطر; الهدايا
+الهجرة = الهجرة; المهاجر; الغربة; النزوح; المهاجرين; هجرة; الوطن الأم; المهاجرون
+الصناعات التقليدية والتراث = الصناعات التقليدية; الزربية; الفخار; التراث; الحرفي; الحلي; النسيج; الحرف; الزرابي; التقليدية; اللباس التقليدي; الحرفيين
+حكايات الحيوانات = الأسد; الثعلب; الذئب; الأرنب; القرد; الحمار; الطائر; العصفور; النملة; الفيل; الكلب; القط; الديك; السلحفاة; الغراب; الحمامة; العصافير
+المدرسة والمطالعة = المعلم; المعلمة; التلميذ; المكتبة; الكتاب; المطالعة; القراءة; الكتب; التلاميذ; النجاح; مدرستي; الدرس; الامتحان
+العمل والمهن = العمل; الفلاح; العامل; العمال; المهنة; الحقل; المزرعة; الخباز; النجار; الأرض; الحصاد; المهن
+الريف والمدينة = الريف; المدينة; القرية; الشارع; الحي; العمارات; الجيران; السوق; مدينة
+شعوب العالم = الشعوب; الشعب; الصين; اليابان; الهند; إفريقيا; القبيلة; الهنود; العادات
+عظماء وعلماء = ابن سينا; ابن باديس; الأمير عبد القادر; الرازي; الخوارزمي; ابن بطوطة; البيروني; صلاح الدين; باستور; ابن الهيثم; المعلم الأول
+حقوق الطفل والمرأة = الطفل; الطفولة; المرأة; حقوق; الأطفال; حق; المرأه
+
+@@french 3as 2as 1as 4am 3am 2am 1am 5ap 4ap 3ap
+La pollution et l'environnement = pollution; pollue*; polluant*; environnement*; ecologi*; dechet*; planete; climatique*; rechauffement; ordures; recycl*; plastique*; deforestation; effet de serre
+Les énergies = energie*; solaire*; eolien*; renouvelable*; petrole; nucleaire*; electricite; gaz
+L'eau = eau; robinet*; gaspill*; secheresse; potable; barrage*; arroser; pluie*
+La forêt et les arbres = foret*; arbre*; reboisement; planter; bucheron; chene; bois
+L'alimentation = aliment*; alimentation; alimentaire*; manger; repas; fruits; legumes; vitamine*; obesite; equilibre*; dejeuner; grignot*; sucre*; viande; lait; nourriture
+L'hygiène = hygiene; dents; dent; brosse*; brosser; brossage; laver; savon; microbes; proprete; mains; lavage; corporelle; douche; propre
+La santé et les maladies = maladie*; virus; medecin*; symptome*; epidemie; coronavirus; covid; vaccin*; malade*; grippe; sang; hopital; cancer; diabete; sante; docteur; traitement
+Le tabac et la drogue = tabac; cigarette*; fumer; fumeur*; drogue*; toxicoman*; tabagisme; alcool; dopage
+Le sport = sport*; football; joueur*; match; athlete*; entrainement; champion*; equipe*; olympique*; ballon; stade; nager; natation
+La guerre de libération = guerre; revolution*; liberation; fln; aln; armee*; moudjahid*; novembre; independance; colonial*; colonis*; torture*; martyr*; resistance; bataille; larbi; octobre; 1945; massacre*; occupant*; peuple; combat*; soldat*; ben m hidi
+La violence et le racisme = violence*; violent*; racisme; raciste*; agress*; harcelement; discrimination; intolerance
+Les droits de l'enfant et de l'homme = droits; droit; unicef; exploitation; liberte*; enfants; travail des enfants; declaration
+La femme dans la société = femme; femmes; egalite; feminin*; epouse; voile
+Internet et la technologie = internet; facebook; reseaux; reseau; numerique*; ecran*; portable*; telephone*; ordinateur*; jeux video; smartphone*; technologie*; cyber*; console*; internautes; telephonique
+L'école et la lecture = lecture; lire; livre*; ecole*; bibliotheque*; scolaire*; enseignant*; etudes; apprentissage; langues; enseignement; lecteur*; classe; eleve*; maitre*; ecolier*
+Les métiers = metier*; artisan*; potier; boulanger*; menuisier; forgeron; macon; pompier*; facteur; plombier; travaille; coiffeur; cordonnier; outils
+Les accidents de la route = accident*; route*; vitesse; conducteur*; voiture*; vehicule*; routiere; chauffeur*; camion*; blesse*; circulation; code de la route; passager*; collision; bus
+Les catastrophes naturelles = seisme*; tremblement; inondation*; catastrophe*; tempete*; degats; victimes; secours; volcan*; magnitude; sinistre*; protection civile; crue*; tsunami
+Les incendies = incendie*; feu; feux; flammes; pompiers; brule*; fumee
+Les faits divers: vols et enquêtes = voleur*; police; policier*; gendarm*; vol; cambriol*; banque; bijouterie; arrete*; malfaiteur*; enquete; suspect*
+Les voyages et le tourisme = voyage*; touris*; vacances; visiter; plage*; sahara; tassili; hotel*; sejour; agence; circuit; excursion; mer; desert; oasis
+Le patrimoine et les monuments = patrimoine; casbah; monument*; ruines; musee*; unesco; romain*; historique*; mosquee; timgad; tipaza; tradition*; bijoux; palais; architecture; tapis; poterie
+La famille = famille*; parents; mere; pere; frere; soeur; grand mere; grand pere; maman; papa; oncle; tante; cousin*; fils
+L'amitié et les fêtes = ami; amis; amitie; anniversaire; fete*; gateau*; cadeau*; camarade*; aid; invite*
+Les contes = conte*; il etait une fois; roi; reine; prince; princesse; sorciere; magique*; fee; ogre*; dragon; chateau; blanche neige; cendrillon; loup; geant*; royaume; merveilleux; baguette
+Les fables = fable*; renard; lievre; tortue; corbeau; fourmi; cigale; morale; la fontaine; ane; grenouille; souris; fabuliste; moralite
+Les animaux = animal; animaux; elephant*; girafe*; gazelle*; lion*; chien*; chat*; singe*; sauvage*; pattes; femelle; fennec; chameau; zoo; herbivore; carnivore; ours; poisson*; tigre; espece*; oiseau*; dauphin*; baleine*; vache*; mouton*; cheval; chevaux; poule*; lapin*; ferme; chevre*
+Les légendes = legende*; legendaire
+Les inventions et les savants = invent*; savant*; scientifique*; decouvert*; pasteur; marie curie; chercheur*; science*; einstein; experience*; laboratoire; physicien*
+Les biographies = biographie; ecrivain*; romancier*; poete; oeuvre*; nee; naquit; mort en; ne le; ne en; roman*; chanteur; peintre; artiste
+La solidarité = solidarite; aider; aide; benevol*; association*; croissant rouge; pauvre*; demunis; don; orphelin*; solidaire*; volontaire*; charite; necessiteux
+La publicité et la consommation = publicit*; consomm*; marque*; acheter; achat*; client*; produit*; slogan
+La cuisine et les recettes = recette*; farine; ingredient*; oeuf*; beurre; four; melange*; couscous; cuisine*; plat; huile; pate
+L'émigration et l'exil = immigr*; emigr*; exil*; harraga; clandestin*; etranger*; migrant*; exode; traversee
+La peine de mort et la justice = peine de mort; condamn*; justice; prison*; criminel*; juge; tribunal; crime*; innocent*
+La science-fiction et l'avenir = robot*; extraterrestre*; vaisseau*; mars; anticipation; galaxie; futur; an 2050; soucoupe; martien*; androide*; spatial*
+La télévision et les médias = television; tele; medias; journal; journaux; presse; journaliste*; emission*; telespectateur*; radio; journalisme
+Les langues et la communication = langue*; dialogue; communication; anglais; arabe; francais; communiquer; bilingu*; langage; parler
+Le clonage et la bioéthique = clonage; cloner; clone*; greffe*; organe*; donneur*; ogm; transplantation; euthanasie; genetique*
+
+@@english 3as 2as 1as
+Ancient civilizations = civilization*; civilisation*; ancient; empire*; egypt*; greek*; roman*; pharaoh*; pyramid*; babylon*; sumer*; mesopotamia*; islamic; muslim*; carthag*; phoenician*; numidia*; maya*; conquer*; ruins
+Business ethics and corruption = ethic*; corrupt*; bribe*; fraud*; unethical; business*; embezzle*; laundering; whistle*; auditing; honest*; companies; company
+Counterfeiting = counterfeit*; fake*; piracy; pirated; imitation*; copyright; genuine
+Advertising and consumers = advertis*; consumer*; brand*; commercial*; adverts; ads; buy; customers; product; products; shopping
+Food and health = food*; diet*; obes*; healthy; junk; organic; additives; gmo; nutrition*; vitamin*; eating; eat; fat; sugar; meals
+Education = education*; school*; learning; teacher*; student*; university; universities; literacy; illitera*; learn*; teaching; exams; classroom; pupils; homework
+Astronomy and space = space; astronom*; planet*; solar; moon; mars; nasa; telescope; asteroid*; comet*; galaxy; satellite*; star; stars; universe; exploration; astronaut*; orbit
+Feelings and emotions = feeling*; emotion*; anger; angry; happiness; happy; love; friendship; stress; humour; laughter; laugh; sadness; fear; friend*; siblings; smile; jealous*
+Pollution and the environment = pollution; environment*; pollut*; waste*; recycl*; climate; warming; greenhouse; deforestation; forest*; trees; plastic; ozone; carbon
+Natural disasters = earthquake*; disaster*; tsunami*; flood*; hurricane*; volcan*; damage*; quake; tornado*; rescue; survivors
+Peace and human rights = peace*; war; wars; rights; nobel; gandhi; mandela; martin luther king; violence; racism; united nations; freedom; discrimination; conflict*; apartheid
+Child labour = child labour; labour; labor; exploitation; employers; working children; child labor
+Poverty and world resources = poverty; poor; hunger; resource*; energy; shortage; starvation; oil; renewable; water; famine; poorest; drought
+Technology and the internet = internet; computer*; facebook; social media; phone*; mobile; online; technolog*; video games; robot*; social networks; websites; digital; cyber*; users; networking
+Inventions and scientists = invent*; scientist*; discover*; experiment*; edison; newton; einstein; pasteur; research*; laborator*; theory
+Health and diseases = disease*; virus*; cancer; smoking; tobacco; drug*; doctor*; patient*; medicine*; coronavirus; hospital*; smokers; aids; malaria; medical; sleep
+Sports = football*; sport*; olympic*; player*; team*; match; champion*; athlet*; basketball; stadium
+Travel and tourism = travel*; tourist*; tourism; holiday*; trip; hotel; beach; airport; journey
+Famous people = famous; born; writer*; biography; died; novel*; author; poet; prize
+Family and generations = family; families; father; mother; parents; marriage; children; generation*; teenager*; divorce; teenage
+Stories and fiction = story; stories; tale*; once upon a time; fiction; king; princess; folktale*; wolf; magic
+The press and the media = newspaper*; press; journalis*; media; television; news; tv; headline*; reporter*
+Lifestyles = lifestyle*; traditional; clothes; past; customs; traditions; fashion; modern life
+Unemployment and jobs = unemploy*; job*; career*; salary; workers; workplace; employees; graduates
+
+@@english 4am 3am 2am 1am 5ap 4ap 3ap
+Family = family; father; mother; brother*; sister*; uncle; parents; cousin*; grandma; grandfather; grandmother; aunt; grandparents; members
+Friends and greetings = friend*; hello; penfriend; pen; e mail; nice to meet; penpal; hi; greetings
+School = school; classroom; timetable; subject*; pupil*; teacher*; maths; schoolthings; classmates; exams; middle school; study; studies; homework
+Daily activities = wakes; gets; breakfast; daily; every day; morning; evening; housework; lunch; dinner; leisure; routine; bed
+Algeria and other countries = country; flag; capital; currency; national; celebrat*; anthem; religious; independence; nationality; language; countries; ramadhan; eid; festival*
+Shopping and clothes = shopping; shop; buy; clothes; price*; wear*; jeans; shirt; market; cost; dress; assistant; shoes; size; customer; supermarket
+Health and food = doctor; healthy; food*; headache; dentist; sick; fruit; fruits; vegetables; medicine; eat*; diet; ill; hospital; stomachache; health; pain; toothache; patient; recipe
+Travel and holidays = travel*; tourist*; tourism; holiday*; trip; hotel; beach; plane; airport; visit*; summer; travelling; journey; sea; leaflet
+Landmarks and monuments = landmark*; monument*; tower; built; mosque; casbah; unesco; statue of liberty; big ben; eiffel; museum; stonehenge; building; taj mahal; built in; located; memorial; designed; palace
+Famous people = famous; born; writer*; biography; died; novel*; author; figure*; outstanding; scientist*; poet; footballer; actor; singer; award*; childhood
+Childhood memories and experiences = childhood; memories; used to; experience*; accident; primary school; remember; memory
+Dreams and future careers = dream*; career*; future; become; ambition*; project*; job; university; want to be
+Charity and community = charity; volunteer*; citizen*; community; orphan*; needy; poor; charities; red crescent; donate; elderly; charitable; helping
+Personality and interests = personality; hobbies; interest*; favourite; likes; dislikes; traits; tall; hair; eyes; hobby; height; generous; kind; shy; funny; weight; feature*
+Science and inventions = invent*; scientist*; discover*; technolog*; computer*; internet; robot*; phone; telephone; scientific; electricity; edison; invention
+The environment = pollution; environment*; recycl*; trees; planet; waste; plant; forest*; clean; rubbish; animals; endangered; climate; litter; water
+House = house; room; rooms; kitchen; bedroom*; living room; garage; garden; bathroom; furniture; bed; sitting
+Pets and animals = animal*; pet; pets; cat; dog; wild; lion*; elephant*; bird*; rabbit; monkey; zoo
+Sports = football*; sport*; player*; team; match; champion*; basketball; swimming; tennis; stadium; plays
+Stories = story; stories; once upon a time; king; wolf; fox; tale*; princess; magic; giant
+Jobs = job; jobs; nurse; policeman; teacher; engineer; pilot; farmer; works; fireman; baker; driver; postman
+
+@@amazigh all
+تمازيغت = tamazight; ad; ur; deg; ⴰ*; yemma; aqcic; tameṭṭut; aḍris; amezruy; taqcict
+
+@@art all
+الرسم والتلوين = الرسم; الألوان; التلوين; اللوحة; الخط العربي; الزخرفة; ارسم
+الموسيقى = الموسيقى; النشيد; اللحن; الآلات الموسيقية; النوتة; الأنشودة

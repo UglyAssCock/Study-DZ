@@ -1,0 +1,42 @@
+name: describe-new-documents
+
+# Reads the PDFs that have no line in files/catalog.txt yet: topic, school year, school, solution...
+# Start it by hand after new PDFs were imported. See tools/catalog/README.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout Repository (without the PDFs)
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/catalog/
+            /files/index.txt
+            /files/catalog.txt
+
+      - name: Install the reading tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra
+          pip install -r tools/catalog/requirements.txt
+
+      - name: Read the new PDFs
+        run: python3 tools/catalog/update.py
+
+      - name: Save the catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/catalog.txt
+          git diff --cached --quiet || git commit -m "Describe new documents"
+          git pull --rebase
+          git push
