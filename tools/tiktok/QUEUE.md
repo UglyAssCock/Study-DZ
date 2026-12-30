@@ -35,3 +35,12 @@ It copies the voice of a short recording and needs the exact words of that recor
 for videos: the sample voices of the model page belong to unknown people. Never put the owner's recording in this public repository.
 Numbers as words, Arabic letters only. About 12 seconds of computing for one second of speech on 4 cores; play at 0.88 speed.
 Install: conda-forge `pytorch=2.*=cpu_generic*`, torchaudio; pip `habibi-tts f5-tts --no-deps`, then what is missing; vocos in `m/vocos`.
+
+## OmniVoice (`omnivoice_say.py`), the engine of VoiceStudio, tested, waiting for the owner's choice
+
+Algerian Arabic (`arq`), invented voices (`instruct`), nobody's voice is copied, no limit. The words of the test were clear.
+About 2 seconds of computing for one second of speech, only with `dtype=torch.bfloat16` on a processor with AMX
+(the GGUF version of VoiceStudio is about 20 times slower here). The same trick should make KasbahTTS faster: not tried.
+The weights are CC-BY-NC (non-commercial); the owner was told and says the videos are not made to earn money.
+Same seed and same `instruct` for a voice; for more than one part, use the first recording as `ref_audio` to keep the voice.
+Install: `pip install --no-deps omnivoice` in the KasbahTTS environment; weights `drbaph/OmniVoice-bf16`, the rest `k2-fsa/OmniVoice`.
