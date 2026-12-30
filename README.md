@@ -33,6 +33,23 @@ app too. **Actions → describe-new-documents → Run workflow** then reads thei
 3. Download the results of the run:
    - `StudyDZ-test-APK`: for your own phone. It shows Google's test ads, so tapping them is safe. Never upload it.
    - `StudyDZ-PlayStore-AAB`: signed, for Google Play.
+4. Write the release notes in `tools/store/texts/news.txt` and paste them into the Play Console.
+
+## Pictures, video and texts on Google Play
+
+`tools/store` makes them from the app itself, so they can be made again after every change of the design:
+
+```
+flutter test tools/store/pictures_test.dart --dart-define=OUT=/some/folder --dart-define=PAPER=/folder/with/pages
+tools/store/film.sh /some/folder
+```
+
+- The first line draws the 8 phone pictures, the 4 tablet pictures and the feature graphic. `PAPER` holds the pages of
+  the paper in the reader: `pdftoppm -scale-to-x 900 -scale-to-y -1 -png files/bac/bac_2023_math_se_merged.pdf PAPER/p`.
+- The second line films the app for 30 seconds: wide for YouTube and Google Play, tall for TikTok and Facebook. The music
+  is computed by `music.py`, so nobody else has rights to it.
+- `texts` holds the descriptions, the release notes and the YouTube text. Google's limits: short description 80
+  characters, full description 4,000, release notes 500, YouTube title 100.
 
 ## Working on a computer
 

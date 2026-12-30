@@ -1,6 +1,6 @@
 /// Kept equal to the version in pubspec.yaml (a test checks it).
 const appVersion = '1.1.0';
-const appBuild = 3;
+const appBuild = 10;
 
 /// The documents and their lists are read from GitHub, for all students from the branch "main".
 /// `flutter build apk --dart-define=BRANCH=name` makes a test app that reads them from another branch.

@@ -24,4 +24,6 @@ This is for documents only. Changes to the app or to the workflows go to a branc
 - `README.md` says how the code is organised and how to build it. Tests: `flutter analyze` and `flutter test`.
 - The biggest text of an official paper is subject, stream and year. "BAC 2026" alone says nothing to a student.
 - Ads: all numbers are in `lib/ads/ads_config.dart`. When and how often they appear is the owner's decision.
+- `tools/store` draws the pictures, the video and holds the texts for Google Play (see `README.md`). The paragraphs about
+  the ministry at the end of `texts/full.txt` stay word for word.
 - Subjects that a student may leave out (art, sport, Tamazight) stay visible in the calculator with a switch.

@@ -2,7 +2,7 @@ name: study_dz
 description: Study DZ Algerian Educational App
 publish_to: 'none'
 # The number after "+" is the Play Store version code. Raise it for every upload.
-version: 1.1.0+3
+version: 1.1.0+10
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

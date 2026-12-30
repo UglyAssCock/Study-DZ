@@ -93,7 +93,12 @@ class HomePage extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: Container(
-              decoration: BoxDecoration(color: head, borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30))),
+              decoration: BoxDecoration(
+                color: head,
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30)),
+                // Reaches under the bar. On some display sizes a thin pale line would show between the two.
+                boxShadow: [BoxShadow(color: head, offset: const Offset(0, -1))],
+              ),
               clipBehavior: Clip.antiAlias,
               child: CustomPaint(
                 painter: const TilePattern(Color(0x12FFFFFF)),
