@@ -265,6 +265,43 @@ void main() {
     });
   });
 
+  group('Streams', () {
+    StudyFile named(String path, List<String> streams) => StudyFile.fromPath(path, forStreams: streams)!;
+
+    test('a paper is shown to the streams its heading names', () {
+      final f = named('files/3as/3as_science_se_t2_exam_5.pdf', const ['SE', 'MATH']);
+      expect([for (final s in bacStreams) if (Library.suits(f, s.code)) s.code], ['SE', 'MATH']);
+      // The natural sciences of the other papers are too much for the mathematics stream.
+      expect(Library.suits(file('files/3as/3as_science_se_t2_exam_6.pdf'), 'MATH'), isFalse);
+    });
+
+    test('management shares the philosophy of the science streams, and nothing else', () {
+      expect(Library.suits(file('files/3as/3as_philo_mt_t1_exam_1.pdf'), 'GE'), isTrue);
+      expect(Library.suits(file('files/3as/3as_philo_lp_t1_exam_1.pdf'), 'GE'), isFalse);
+      expect(Library.suits(file('files/3as/3as_math_se_t1_exam_1.pdf'), 'GE'), isFalse);
+    });
+
+    test('every main subject of a stream has documents, and philosophy starts with the third year', () {
+      final lib = Library(Store(tempDir()))..setFiles(realFiles);
+      for (final s in const ['SE', 'MATH', 'TM', 'GE']) {
+        expect(lib.ofSubject('2AS', s, 'philo'), isEmpty, reason: s);
+        expect(lib.ofSubject('3AS', s, 'philo').length, greaterThan(100), reason: s);
+      }
+      expect(lib.ofSubject('2AS', 'LP', 'philo').length, greaterThan(60));
+      const main = {
+        'SE': ['arabic', 'math', 'physics', 'science'], 'MATH': ['arabic', 'math', 'physics', 'science'], 'TM': ['arabic', 'math', 'physics', 'engineering'],
+        'GE': ['arabic', 'math', 'accounting', 'economy', 'law'], 'LP': ['arabic', 'philo'], 'LE': ['arabic', 'french', 'english', 'third_lang'],
+      };
+      main.forEach((stream, subjects) {
+        for (final level in const ['2AS', '3AS']) {
+          for (final s in subjects) {
+            expect(lib.ofSubject(level, stream, s), isNotEmpty, reason: '$level $stream $s');
+          }
+        }
+      });
+    });
+  });
+
   test('filters can be combined', () {
     final files = [
       file('files/3as/3as_math_se_t1_exam_1.pdf', year: 2023, solved: true, topic: 'الدوال'),

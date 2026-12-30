@@ -84,11 +84,23 @@ def changes_of(words):
 def apply(parts, change):
     """The corrected parts of one copy. The stream code goes when it means nothing at the new level."""
     new = dict(parts, **change)
+    # In the second year only the stream of philosophy has philosophy. Many papers were imported as sciences.
+    if new['level'] == '2as' and new['subject'] == 'philo' and new['stream'] not in ('lp', 'le'):
+        new['stream'] = 'lp'
     if new['level'] != parts['level'] and 'stream' not in change:
         first = new['level'] == '1as', parts['level'] == '1as'
         if not new['level'].endswith('as') or first[0] != first[1]:
             new['stream'] = ''
     return new
+
+
+def real_name(name, change):
+    """The name a file should have had, or nothing when its name is right."""
+    parts = parse(name)
+    if parts is None or change is None:
+        return ''
+    new = compose(apply(parts, change))
+    return new if new != compose(parts) else ''
 
 
 def headings(reading):
@@ -161,11 +173,7 @@ def catalogue_lines(papers, copies):
         change = d.get('change')
 
         def real(n):
-            parts = parse(n)
-            if not change or parts is None:
-                return ''
-            new = compose(apply(parts, change))
-            return new if new != n else ''
+            return real_name(n, change)
         if d.get('hide'):
             out.append((name, '\t'.join([name, str(pages), str(kb), '', 'x', '', ''])))
             out += [(c, f'{c}\t={name}') for c in copies.get(name, ())]

@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-from describe import apply, catalogue_lines, changes_of, compose, describe, fixes, parse
+from describe import catalogue_lines, changes_of, describe, fixes, parse, real_name
 from read_pdf import read
 from school import Schools, school_of
 
@@ -97,8 +97,7 @@ def main(again):
         for n in others:
             if n not in lines:
                 change, _ = changes_of(fixes().get(original, '').split())
-                parts = parse(os.path.basename(n).removesuffix('.pdf').lower())
-                real = compose(apply(parts, change)) if change and parts else ''
+                real = real_name(os.path.basename(n).removesuffix('.pdf').lower(), change)
                 lines[n] = f'{n}\t={original}' + (f'\t{real}' if real else '')
     with open(CATALOGUE, 'w', encoding='utf-8') as f:
         f.writelines(lines[n] + '\n' for n in names)

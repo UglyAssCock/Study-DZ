@@ -15150,72 +15150,72 @@ files/1as_tech_t1_exams_1_électrique.pdf	=1as_engineering_tc_st_t1_exam_1_élec
 2as_math_tm_t3_test_9	=2as_math_mt_t3_test_9
 2as_philo_le_book_c6a41	349	49266				الكتاب المدرسي: إشكاليات فلسفية
 2as_philo_lp_book_c6a41	=2as_philo_le_book_c6a41
-2as_philo_se_t1_exam_1	2	247	2009			المنطق الصوري، التفكير الفلسفي
-2as_philo_se_t1_exam_10	4	486		s	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي
-2as_philo_se_t1_exam_11	1	98	2016	P	ثانوية خالد بن الوليد	المنطق الصوري
-2as_philo_se_t1_exam_12	4	1234		sP	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي
-2as_philo_se_t1_exam_13	1	549	2017	P	ثانوية غربي بشير	
-2as_philo_se_t1_exam_14	3	1387		sP	مؤسسة سليم الخاصة	المنطق الصوري
-2as_philo_se_t1_exam_15	5	481	2019	sP	مؤسسة أوبينياتر الخاصة	الفلسفة اليونانية، الفلسفة الإسلامية، التفكير الفلسفي
-2as_philo_se_t1_exam_17	1	325		P	مؤسسة سليم الخاصة	الفلسفة الحديثة والمعاصرة
-2as_philo_se_t1_exam_18	1	128	2020		ثانوية النور بنات	المنطق الصوري
-2as_philo_se_t1_exam_19	4	518	2019	sP		الفلسفة الحديثة والمعاصرة، الفلسفة الإسلامية
-2as_philo_se_t1_exam_2	1	90	2010			
-2as_philo_se_t1_exam_20	1	117	2020	P		المنطق الصوري، الفلسفة الإسلامية
-2as_philo_se_t1_exam_23	4	585	2021	sP		المنطق الصوري
-2as_philo_se_t1_exam_24	1	116				المنطق الصوري
-2as_philo_se_t1_exam_3	1	272	2011		مؤسسة سليم الخاصة	المنطق الصوري
-2as_philo_se_t1_exam_4	1	230	2012	P	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي، الفلسفة الإسلامية
-2as_philo_se_t1_exam_5	1	96				المنطق الصوري
-2as_philo_se_t1_exam_6	1	228	2010		مؤسسة سليم الخاصة	المنطق الصوري
-2as_philo_se_t1_exam_7	1	139		P		المنطق الصوري
-2as_philo_se_t1_exam_8	1	161	2014			المنطق الصوري، التفكير الفلسفي
-2as_philo_se_t1_exam_9	1	154	2014		ثانوية داود محمد الجبلي - الرمشي	المنطق الصوري
-2as_philo_se_t1_lesson_31a58	13	877				أبو حامد الغزالي: المنقذ من الضلال
-2as_philo_se_t1_lesson_49e08	5	336			ثانوية الشهيد عطوي الحاج عين الريش	الفلسفة اليونانية
-2as_philo_se_t1_lesson_4cb5c	3	228		s		المشكلة الفلسفية والمشكلة العلمية
-2as_philo_se_t1_lesson_58d5f	7	674				أبو حامد الغزالي: المنقذ من الضلال
-2as_philo_se_t1_lesson_87eb2	2	417			ثانوية ثانوية أحمد بن بلة	الفلسفة الحديثة
-2as_philo_se_t1_lesson_bf19b	2	190				الفلسفة المعاصرة
-2as_philo_se_t1_resume_22493	1	75				أبو حامد الغزالي: المنقذ من الضلال
-2as_philo_se_t1_test_1	3	422		s	مؤسسة سليم الخاصة	التفكير الفلسفي
-2as_philo_se_t1_test_10	1	158	2025	P		الفلسفة اليونانية
-2as_philo_se_t1_test_4	1	181	2019	P	مؤسسة أوبينياتر الخاصة	التفكير الفلسفي
-2as_philo_se_t1_test_7	1	343		P		
-2as_philo_se_t1_test_8	1	330		P		التفكير الفلسفي، الفلسفة الحديثة والمعاصرة
-2as_philo_se_t1_test_9	3	361	2024	sP		التفكير الفلسفي، المنطق الصوري
-2as_philo_se_t2_exam_1	1	75				
-2as_philo_se_t2_exam_10	1	90	2015	P	ثانوية عمر بن عبد العزيز	الفلسفة الإسلامية، الفلسفة اليونانية، الفلسفة الحديثة والمعاصرة
-2as_philo_se_t2_exam_11	1	69		P		التفكير الفلسفي
-2as_philo_se_t2_exam_12	1	251		P	ثانوية حدادي حمانة	
-2as_philo_se_t2_exam_13	1	159	2016			الفلسفة الإسلامية
-2as_philo_se_t2_exam_14	1	527	2017	P		التفكير الفلسفي، الفلسفة الإسلامية
-2as_philo_se_t2_exam_15	1	256		P		الفلسفة الإسلامية، الفلسفة اليونانية
-2as_philo_se_t2_exam_16	1	213	2017			
-2as_philo_se_t2_exam_17	1	292	2018	P		المنطق الصوري
-2as_philo_se_t2_exam_2	1	87				الفلسفة اليونانية
-2as_philo_se_t2_exam_20	5	249	2019	P	مؤسسة سليم الخاصة	الفلسفة اليونانية، المنطق الصوري
-2as_philo_se_t2_exam_21	1	108		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد	
-2as_philo_se_t2_exam_22	1	125	2020	P		التفكير الفلسفي، الفلسفة اليونانية
-2as_philo_se_t2_exam_23	1	182	2020	P	ثانوية مولود قاسم نايت بلقاسم	
-2as_philo_se_t2_exam_24	1	64	2021		ثانوية العيدوني سليمان العنصر	الفلسفة الحديثة والمعاصرة
-2as_philo_se_t2_exam_26	4	548	2021	sP		الفلسفة الإسلامية، الفلسفة اليونانية
-2as_philo_se_t2_exam_6	5	325	2014	sP		الفلسفة الحديثة والمعاصرة، الفلسفة اليونانية، الفلسفة الإسلامية
-2as_philo_se_t2_exam_7	4	565	2015	s		الفلسفة الحديثة والمعاصرة
-2as_philo_se_t2_exam_8	5	566	2015	sP	مؤسسة سليم الخاصة	الفلسفة الإسلامية، الفلسفة اليونانية، التفكير الفلسفي
-2as_philo_se_t2_exam_9	1	109	2015	P	ثانوية مخازنية مبروك	الفلسفة الإسلامية
-2as_philo_se_t2_test_10	4	272	2022	sP		الفلسفة الحديثة والمعاصرة، المنطق الصوري
-2as_philo_se_t2_test_11	1	69				الفلسفة الإسلامية
-2as_philo_se_t2_test_4	1	124		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد	التفكير الفلسفي
-2as_philo_se_t2_test_5	1	105		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد	
-2as_philo_se_t2_test_6	4	316	2019	sP		الفلسفة الحديثة والمعاصرة، الفلسفة اليونانية
-2as_philo_se_t2_test_7	1	103	2020	P	ثانوية مولود قاسم نايت بلقاسم	
-2as_philo_se_t2_test_8	3	311		P	مؤسسة أوبينياتر الخاصة	
-2as_philo_se_t2_test_9	5	320	2021	sP		المنطق الصوري
-2as_philo_se_t3_exam_1	1	96	2010	L		
-2as_philo_se_t3_exam_3	1	266			مؤسسة سليم الخاصة	الفلسفة الحديثة والمعاصرة
-2as_philo_se_t3_exam_6	4	887		sP	مؤسسة سليم الخاصة	الفلسفة اليونانية، الفلسفة الحديثة والمعاصرة
-2as_philo_se_t3_exam_7	1	113	2023			
+2as_philo_se_t1_exam_1	2	247	2009			المنطق الصوري، التفكير الفلسفي	2as_philo_lp_t1_exam_1
+2as_philo_se_t1_exam_10	4	486		s	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي	2as_philo_lp_t1_exam_10
+2as_philo_se_t1_exam_11	1	98	2016	P	ثانوية خالد بن الوليد	المنطق الصوري	2as_philo_lp_t1_exam_11
+2as_philo_se_t1_exam_12	4	1234		sP	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي	2as_philo_lp_t1_exam_12
+2as_philo_se_t1_exam_13	1	549	2017	P	ثانوية غربي بشير		2as_philo_lp_t1_exam_13
+2as_philo_se_t1_exam_14	3	1387		sP	مؤسسة سليم الخاصة	المنطق الصوري	2as_philo_lp_t1_exam_14
+2as_philo_se_t1_exam_15	5	481	2019	sP	مؤسسة أوبينياتر الخاصة	الفلسفة اليونانية، الفلسفة الإسلامية، التفكير الفلسفي	2as_philo_lp_t1_exam_15
+2as_philo_se_t1_exam_17	1	325		P	مؤسسة سليم الخاصة	الفلسفة الحديثة والمعاصرة	2as_philo_lp_t1_exam_17
+2as_philo_se_t1_exam_18	1	128	2020		ثانوية النور بنات	المنطق الصوري	2as_philo_lp_t1_exam_18
+2as_philo_se_t1_exam_19	4	518	2019	sP		الفلسفة الحديثة والمعاصرة، الفلسفة الإسلامية	2as_philo_lp_t1_exam_19
+2as_philo_se_t1_exam_2	1	90	2010				2as_philo_lp_t1_exam_2
+2as_philo_se_t1_exam_20	1	117	2020	P		المنطق الصوري، الفلسفة الإسلامية	2as_philo_lp_t1_exam_20
+2as_philo_se_t1_exam_23	4	585	2021	sP		المنطق الصوري	2as_philo_lp_t1_exam_23
+2as_philo_se_t1_exam_24	1	116				المنطق الصوري	2as_philo_lp_t1_exam_24
+2as_philo_se_t1_exam_3	1	272	2011		مؤسسة سليم الخاصة	المنطق الصوري	2as_philo_lp_t1_exam_3
+2as_philo_se_t1_exam_4	1	230	2012	P	مؤسسة سليم الخاصة	المنطق الصوري، التفكير الفلسفي، الفلسفة الإسلامية	2as_philo_lp_t1_exam_4
+2as_philo_se_t1_exam_5	1	96				المنطق الصوري	2as_philo_lp_t1_exam_5
+2as_philo_se_t1_exam_6	1	228	2010		مؤسسة سليم الخاصة	المنطق الصوري	2as_philo_lp_t1_exam_6
+2as_philo_se_t1_exam_7	1	139		P		المنطق الصوري	2as_philo_lp_t1_exam_7
+2as_philo_se_t1_exam_8	1	161	2014			المنطق الصوري، التفكير الفلسفي	2as_philo_lp_t1_exam_8
+2as_philo_se_t1_exam_9	1	154	2014		ثانوية داود محمد الجبلي - الرمشي	المنطق الصوري	2as_philo_lp_t1_exam_9
+2as_philo_se_t1_lesson_31a58	13	877				أبو حامد الغزالي: المنقذ من الضلال	2as_philo_lp_t1_lesson_31a58
+2as_philo_se_t1_lesson_49e08	5	336			ثانوية الشهيد عطوي الحاج عين الريش	الفلسفة اليونانية	2as_philo_lp_t1_lesson_49e08
+2as_philo_se_t1_lesson_4cb5c	3	228		s		المشكلة الفلسفية والمشكلة العلمية	2as_philo_lp_t1_lesson_4cb5c
+2as_philo_se_t1_lesson_58d5f	7	674				أبو حامد الغزالي: المنقذ من الضلال	2as_philo_lp_t1_lesson_58d5f
+2as_philo_se_t1_lesson_87eb2	2	417			ثانوية ثانوية أحمد بن بلة	الفلسفة الحديثة	2as_philo_lp_t1_lesson_87eb2
+2as_philo_se_t1_lesson_bf19b	2	190				الفلسفة المعاصرة	2as_philo_lp_t1_lesson_bf19b
+2as_philo_se_t1_resume_22493	1	75				أبو حامد الغزالي: المنقذ من الضلال	2as_philo_lp_t1_resume_22493
+2as_philo_se_t1_test_1	3	422		s	مؤسسة سليم الخاصة	التفكير الفلسفي	2as_philo_lp_t1_test_1
+2as_philo_se_t1_test_10	1	158	2025	P		الفلسفة اليونانية	2as_philo_lp_t1_test_10
+2as_philo_se_t1_test_4	1	181	2019	P	مؤسسة أوبينياتر الخاصة	التفكير الفلسفي	2as_philo_lp_t1_test_4
+2as_philo_se_t1_test_7	1	343		P			2as_philo_lp_t1_test_7
+2as_philo_se_t1_test_8	1	330		P		التفكير الفلسفي، الفلسفة الحديثة والمعاصرة	2as_philo_lp_t1_test_8
+2as_philo_se_t1_test_9	3	361	2024	sP		التفكير الفلسفي، المنطق الصوري	2as_philo_lp_t1_test_9
+2as_philo_se_t2_exam_1	1	75					2as_philo_lp_t2_exam_1
+2as_philo_se_t2_exam_10	1	90	2015	P	ثانوية عمر بن عبد العزيز	الفلسفة الإسلامية، الفلسفة اليونانية، الفلسفة الحديثة والمعاصرة	2as_philo_lp_t2_exam_10
+2as_philo_se_t2_exam_11	1	69		P		التفكير الفلسفي	2as_philo_lp_t2_exam_11
+2as_philo_se_t2_exam_12	1	251		P	ثانوية حدادي حمانة		2as_philo_lp_t2_exam_12
+2as_philo_se_t2_exam_13	1	159	2016			الفلسفة الإسلامية	2as_philo_lp_t2_exam_13
+2as_philo_se_t2_exam_14	1	527	2017	P		التفكير الفلسفي، الفلسفة الإسلامية	2as_philo_lp_t2_exam_14
+2as_philo_se_t2_exam_15	1	256		P		الفلسفة الإسلامية، الفلسفة اليونانية	2as_philo_lp_t2_exam_15
+2as_philo_se_t2_exam_16	1	213	2017				2as_philo_lp_t2_exam_16
+2as_philo_se_t2_exam_17	1	292	2018	P		المنطق الصوري	2as_philo_lp_t2_exam_17
+2as_philo_se_t2_exam_2	1	87				الفلسفة اليونانية	2as_philo_lp_t2_exam_2
+2as_philo_se_t2_exam_20	5	249	2019	P	مؤسسة سليم الخاصة	الفلسفة اليونانية، المنطق الصوري	2as_philo_lp_t2_exam_20
+2as_philo_se_t2_exam_21	1	108		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد		2as_philo_lp_t2_exam_21
+2as_philo_se_t2_exam_22	1	125	2020	P		التفكير الفلسفي، الفلسفة اليونانية	2as_philo_lp_t2_exam_22
+2as_philo_se_t2_exam_23	1	182	2020	P	ثانوية مولود قاسم نايت بلقاسم		2as_philo_lp_t2_exam_23
+2as_philo_se_t2_exam_24	1	64	2021		ثانوية العيدوني سليمان العنصر	الفلسفة الحديثة والمعاصرة	2as_philo_lp_t2_exam_24
+2as_philo_se_t2_exam_26	4	548	2021	sP		الفلسفة الإسلامية، الفلسفة اليونانية	2as_philo_lp_t2_exam_26
+2as_philo_se_t2_exam_6	5	325	2014	sP		الفلسفة الحديثة والمعاصرة، الفلسفة اليونانية، الفلسفة الإسلامية	2as_philo_lp_t2_exam_6
+2as_philo_se_t2_exam_7	4	565	2015	s		الفلسفة الحديثة والمعاصرة	2as_philo_lp_t2_exam_7
+2as_philo_se_t2_exam_8	5	566	2015	sP	مؤسسة سليم الخاصة	الفلسفة الإسلامية، الفلسفة اليونانية، التفكير الفلسفي	2as_philo_lp_t2_exam_8
+2as_philo_se_t2_exam_9	1	109	2015	P	ثانوية مخازنية مبروك	الفلسفة الإسلامية	2as_philo_lp_t2_exam_9
+2as_philo_se_t2_test_10	4	272	2022	sP		الفلسفة الحديثة والمعاصرة، المنطق الصوري	2as_philo_lp_t2_test_10
+2as_philo_se_t2_test_11	1	69				الفلسفة الإسلامية	2as_philo_lp_t2_test_11
+2as_philo_se_t2_test_4	1	124		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد	التفكير الفلسفي	2as_philo_lp_t2_test_4
+2as_philo_se_t2_test_5	1	105		P	ثانوية ذراع بن خدة - الشهيد فتحي سعيد		2as_philo_lp_t2_test_5
+2as_philo_se_t2_test_6	4	316	2019	sP		الفلسفة الحديثة والمعاصرة، الفلسفة اليونانية	2as_philo_lp_t2_test_6
+2as_philo_se_t2_test_7	1	103	2020	P	ثانوية مولود قاسم نايت بلقاسم		2as_philo_lp_t2_test_7
+2as_philo_se_t2_test_8	3	311		P	مؤسسة أوبينياتر الخاصة		2as_philo_lp_t2_test_8
+2as_philo_se_t2_test_9	5	320	2021	sP		المنطق الصوري	2as_philo_lp_t2_test_9
+2as_philo_se_t3_exam_1	1	96	2010	L			2as_philo_lp_t3_exam_1
+2as_philo_se_t3_exam_3	1	266			مؤسسة سليم الخاصة	الفلسفة الحديثة والمعاصرة	2as_philo_lp_t3_exam_3
+2as_philo_se_t3_exam_6	4	887		sP	مؤسسة سليم الخاصة	الفلسفة اليونانية، الفلسفة الحديثة والمعاصرة	2as_philo_lp_t3_exam_6
+2as_philo_se_t3_exam_7	1	113	2023				2as_philo_lp_t3_exam_7
 2as_physics_lp_book_61640	117	9478				دليل الأستاذ (آداب وفلسفة)
 2as_physics_lp_book_a5dad	257	38339				الكتاب المدرسي (آداب وفلسفة)
 2as_physics_mt_book_06aac	108	8969				دليل الأستاذ (الشعب العلمية)

@@ -238,7 +238,11 @@ class Library extends ChangeNotifier {
   static bool suits(StudyFile f, String stream) {
     if (f.level == '1AS' && stream.isNotEmpty && f.forStreams.isNotEmpty) return f.forStreams.contains(stream);
     if (stream.isEmpty || f.stream == 'ALL' || f.stream == stream) return true;
-    const sciences = {'SE', 'MATH', 'TM'}, letters = {'LP', 'LE'};
+    // Some papers are filed under one stream but written for others: their heading says so.
+    if (f.forStreams.contains(stream)) return true;
+    const letters = {'LP', 'LE'};
+    // Management has the philosophy programme and exam of technical mathematics.
+    final sciences = f.subject == 'philo' ? const {'SE', 'MATH', 'TM', 'GE'} : const {'SE', 'MATH', 'TM'};
     if (sciences.contains(stream) && sciences.contains(f.stream)) return f.subject != 'science' && f.subject != 'engineering';
     if (letters.contains(stream) && letters.contains(f.stream)) return f.subject != 'third_lang';
     return false;

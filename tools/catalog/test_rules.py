@@ -2,7 +2,7 @@
 import unittest
 
 import identity
-from describe import apply, catalogue_lines, changes_of, compose, describe, parse
+from describe import apply, catalogue_lines, changes_of, compose, describe, parse, real_name
 from school import Schools, arabic_name, known_school, latin_name
 from solution import has_solution
 from text import Seg, fold
@@ -71,6 +71,13 @@ class Rules(unittest.TestCase):
         lines = dict(catalogue_lines([('3as_math_mt_t1_exam_12', 2, 90_000, d, 'ثانوية هواري بومدين')], {'3as_math_mt_t1_exam_12': ['3as_math_se_t1_exam_12']}))
         self.assertEqual(lines['3as_math_mt_t1_exam_12'].split('\t')[7], '3as_math_mt_t2_test_12')
         self.assertEqual(lines['3as_math_se_t1_exam_12'], '3as_math_se_t1_exam_12\t=3as_math_mt_t1_exam_12\t3as_math_se_t2_test_12')
+
+    def test_real_names(self):
+        # Only literature and philosophy has philosophy in the second year.
+        self.assertEqual(real_name('2as_philo_se_t1_exam_12', {}), '2as_philo_lp_t1_exam_12')
+        self.assertEqual(real_name('2as_philo_se_t1_exam_12', {'kind': 'test'}), '2as_philo_lp_t1_test_12')
+        for name in ('2as_philo_le_book_c6a41', '3as_philo_se_t1_exam_12', '2as_math_se_t1_exam_12', 'bac_2020_philo_se_merged', 'files/icon.png'):
+            self.assertEqual(real_name(name, {}), '', name)
 
 
 if __name__ == '__main__':
