@@ -4,6 +4,7 @@ import 'package:study_dz/core/app.dart';
 import 'package:study_dz/data/grades.dart';
 import 'package:study_dz/data/plan.dart';
 import 'package:study_dz/features/calculator_page.dart';
+import 'package:study_dz/ui/widgets.dart';
 
 import 'support.dart';
 
@@ -79,6 +80,57 @@ void main() {
     await settle(t);
     expect(level, findsOneWidget);
     expect(find.text('15.00 / 20'), findsNothing);
+  });
+
+  testWidgets('optional subjects are on the page, and a tap adds or removes one', (t) async {
+    mockAndroid(t);
+    final app = testApp(setUp: (a) => a.settings.update((s) {
+          s.onboarded = true;
+          s.guide = 99;
+          s.level = '4AM';
+        }));
+    await pumpApp(t, app);
+    app.tab.value = 3;
+    await settle(t);
+    Future<void> sheet(String name) async {
+      final button = find.widgetWithText(PopChip, name);
+      await t.ensureVisible(button);
+      await settle(t);
+      await t.tap(button);
+      await settle(t);
+    }
+
+    Finder chip(String id) => find.byKey(ValueKey('optional_$id'));
+    List<String> offered() => [for (final s in const ['sport', 'art', 'music', 'cs', 'amazigh']) if (chip(s).evaluate().isNotEmpty) s];
+    bool counts(Sheet s, String subject) => app.grades.rows('4AM', '', s).any((r) => r.subject == subject);
+
+    await sheet('الفصل الأول');
+    expect(find.text('المواد الاختيارية').hitTestable(), findsWidgets, reason: 'without scrolling');
+    expect(offered(), ['sport', 'art', 'music', 'cs', 'amazigh']);
+    for (final (id, on) in const [('sport', true), ('art', true), ('music', false), ('cs', false), ('amazigh', false)]) {
+      expect(find.descendant(of: chip(id), matching: find.byIcon(on ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded)), findsOneWidget, reason: id);
+      expect(counts(Sheet.term1, id), on, reason: id);
+    }
+    // Tamazight has the coefficient 2.
+    app.grades.setMark('4AM', '', Sheet.term1, 'math', MarkPart.exam, 10);
+    app.grades.setMark('4AM', '', Sheet.term1, 'amazigh', MarkPart.exam, 16);
+    await settle(t);
+    double average() => app.grades.result('4AM', '', Sheet.term1).average!;
+    expect(average(), 10);
+    await t.ensureVisible(chip('amazigh'));
+    await settle(t);
+    await t.tap(chip('amazigh'));
+    await settle(t);
+    expect(average(), 12);
+    await t.tap(chip('amazigh'));
+    await settle(t);
+    expect(average(), 10, reason: 'taken out again');
+    await t.tap(chip('amazigh'));
+    await settle(t);
+    expect(average(), 12, reason: 'its mark was kept');
+
+    await sheet('شهادة المتوسط');
+    expect(offered(), ['sport', 'art', 'music', 'amazigh'], reason: 'no computer science in the BEM');
   });
 
   testWidgets('a mark that is too high is not counted, and the box says why', (t) async {

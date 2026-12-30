@@ -118,6 +118,36 @@ void main() {
     expect([for (final s in [Sheet.term1, Sheet.exam]) g.rows('4AM', '', s).any((r) => r.subject == 'cs')], [true, false]);
   });
 
+  test('the choice of optional subjects stays after a restart', () async {
+    g.setOption('4AM', '', 'amazigh', true);
+    g.setOption('4AM', '', 'sport', false);
+    await store.flush();
+    g = Grades(Store(store.dir));
+    expect(g.options('4AM', ''), {'art', 'amazigh'});
+    expect(g.options('3AM', ''), {'sport', 'art'}, reason: 'other classes keep the usual ones');
+  });
+
+  test('every class can add its optional subjects, and they come last', () {
+    Set<String> offered(String level, Sheet s) => g.optionalOn(level, s).toSet();
+    expect(offered('5AP', Sheet.term1), {'sport', 'art', 'music', 'amazigh'});
+    expect(offered('4AP', Sheet.term1), {'sport', 'art', 'music'}, reason: 'Tamazight gets remarks in the first term');
+    expect(offered('4AP', Sheet.term2), {'sport', 'art', 'music', 'amazigh'});
+    expect(offered('1AM', Sheet.term1), {'sport', 'art', 'music', 'cs', 'amazigh'});
+    expect(offered('4AM', Sheet.exam), {'sport', 'art', 'music', 'amazigh'});
+    expect(offered('2AS', Sheet.term1), {'sport', 'art', 'amazigh'});
+    expect(offered('3AS', Sheet.exam), {'sport', 'amazigh'});
+    for (final level in ['1AP', '2AP', '3AP', '4AP', '5AP', '1AM', '2AM', '3AM', '4AM']) {
+      for (final s in optionalSubjects(level).keys) {
+        g.setOption(level, '', s, true);
+      }
+    }
+    for (final (level, stream) in [('5AP', ''), ('4AM', ''), ('1AS', 'TC_ST'), ('2AS', 'GE'), ('3AS', 'LE')]) {
+      final optional = [for (final r in g.rows(level, stream, Sheet.term1)) r.optional];
+      expect(optional, [...optional.where((o) => !o), ...optional.where((o) => o)], reason: level);
+      expect(optional.where((o) => o), isNotEmpty, reason: level);
+    }
+  });
+
   test('a student can correct a coefficient', () async {
     int english(Sheet s) => g.rows('4AM', '', s).firstWhere((r) => r.subject == 'english').coefficient;
     expect(english(Sheet.term1), 3);

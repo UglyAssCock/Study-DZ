@@ -215,13 +215,15 @@ class WordText extends StatelessWidget {
 
 /// A choice in a row of choices.
 class PopChip extends StatelessWidget {
-  const PopChip(this.text, {super.key, required this.selected, required this.onTap, this.color = Brand.green, this.icon, this.emoji});
+  const PopChip(this.text, {super.key, required this.selected, required this.onTap, this.color = Brand.green, this.icon, this.emoji, this.end});
 
   final String text;
   final bool selected;
   final VoidCallback onTap;
   final Color color;
-  final IconData? icon;
+
+  /// [icon] stands before the text and [end] after it.
+  final IconData? icon, end;
   final String? emoji;
 
   @override
@@ -239,6 +241,7 @@ class PopChip extends StatelessWidget {
         if (emoji != null) ...[Symbol(emoji!, size: 15, color: fg), const SizedBox(width: 6)],
         if (icon != null) ...[Icon(icon, size: 17, color: selected ? Colors.white : look.soft), const SizedBox(width: 5)],
         Flexible(child: Text(text, style: TextStyle(color: fg, fontSize: 14, height: 1.35, fontWeight: FontWeight.w700))),
+        if (end != null) ...[const SizedBox(width: 6), Icon(end, size: 18, color: selected ? Colors.white : look.soft)],
       ]),
     );
   }

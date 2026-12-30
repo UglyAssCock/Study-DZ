@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../ads/ad_widgets.dart';
 import '../core/app.dart';
-import '../data/coefficients.dart';
 import '../data/curriculum.dart';
 import '../data/grades.dart';
 import '../ui/fennec.dart';
@@ -52,6 +51,18 @@ String _nameOf(App app, String level, String id) => switch (id) {
       _ => subjectName(id, app.lang, level),
     };
 
+/// Short names for the buttons of the optional subjects.
+String _shortName(App app, String level, String id) => switch (id) {
+      'sport' => app.tr('البدنية', 'Sport', 'Sport'),
+      'art' => levelOf(level).cycle == Cycle.high ? app.tr('الفنية', 'Arts', 'Art') : app.tr('التشكيلية', 'Arts plastiques', 'Art'),
+      'music' => app.tr('الموسيقية', 'Musique', 'Music'),
+      'amazigh' => app.tr('الأمازيغية', 'Tamazight', 'Tamazight'),
+      'cs' => app.tr('المعلوماتية', 'Informatique', 'Computing'),
+      _ => _nameOf(app, level, id),
+    };
+
+String _optionalTitle(App app) => app.tr('المواد الاختيارية', 'Matières facultatives', 'Optional subjects');
+
 /// Average calculator. Marks are saved as they are typed, and every sheet starts empty.
 class CalculatorPage extends StatefulWidget {
   const CalculatorPage({super.key});
@@ -88,11 +99,6 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     onPressed: () => _clear(app, level, stream, sheets[tab]),
                     icon: const Icon(Icons.delete_outline_rounded),
                   ),
-                IconButton(
-                  tooltip: app.tr('المواد الاختيارية', 'Matières facultatives', 'Optional subjects'),
-                  onPressed: () => _options(app, level, stream),
-                  icon: const Icon(Icons.tune_rounded),
-                ),
               ],
             ),
             body: Column(children: [
@@ -159,30 +165,6 @@ class _CalculatorPageState extends State<CalculatorPage> {
     );
     if (ok == true) app.grades.clear(level, stream, sheet);
   }
-
-  void _options(App app, String level, String stream) => showSheet<void>(
-        context,
-        (c) => ListenableBuilder(
-          listenable: app.grades,
-          builder: (c, _) => Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            child: ListView(shrinkWrap: true, children: [
-              Text(app.tr('هل تدرس هذه المواد؟', 'Étudies-tu ces matières ?', 'Do you take these subjects?'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(app.tr('المواد التي تلغيها لا تدخل في حساب المعدل.', 'Une matière désactivée ne compte pas.', 'A subject you turn off does not count.'),
-                  textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, height: 1.45, color: Look.of(c).soft)),
-              const SizedBox(height: 12),
-              for (final id in optionalSubjects(level).keys)
-                SwitchListTile(
-                  value: app.grades.options(level, stream).contains(id),
-                  onChanged: (v) => app.grades.setOption(level, stream, id, v),
-                  secondary: Symbol(subjectOf(id).emoji, size: 24, color: Look.of(c).ink),
-                  title: WordText(_nameOf(app, level, id), style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
-                ),
-            ]),
-          ),
-        ),
-      );
 }
 
 String _sheetName(App app, String level, Sheet s) => switch (s) {
@@ -228,6 +210,8 @@ class _MarksSheet extends StatelessWidget {
           PopButton(app.tr('أين أربح نقاطاً أكثر؟', 'Où gagner des points ?', 'Where can I gain points?'),
               icon: Icons.insights_rounded, color: Brand.gold, small: true, onTap: () => _report(context, app)),
         ],
+        const SizedBox(height: 12),
+        _OptionalSubjects(level: level, stream: stream, sheet: sheet),
       ],
     );
     return CustomScrollView(
@@ -237,12 +221,18 @@ class _MarksSheet extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: SliverList.list(children: [
-            for (final row in rows)
+            for (final row in rows) ...[
+              if (row.optional && row == rows.firstWhere((r) => r.optional))
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 8),
+                  child: Text(_optionalTitle(app), style: TextStyle(fontSize: 16.5, height: 1.35, fontWeight: FontWeight.w800, color: look.soft)),
+                ),
               Padding(
                 key: ValueKey(row.subject),
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _SubjectMarks(level: level, stream: stream, sheet: sheet, row: row, max: max, last: row == rows.last),
               ),
+            ],
             const SizedBox(height: 4),
             _Formula(level: level, sheet: sheet),
           ]),
@@ -270,6 +260,39 @@ class _MarksSheet extends StatelessWidget {
     );
     if (!ok || !context.mounted) return;
     await showSheet<void>(context, (_) => _Report(level: level, stream: stream, sheet: sheet));
+  }
+}
+
+/// The subjects that not every student takes: a tap adds one to the average or takes it out. The marks of a
+/// subject that is taken out are kept for when it comes back.
+class _OptionalSubjects extends StatelessWidget {
+  const _OptionalSubjects({required this.level, required this.stream, required this.sheet});
+  final String level, stream;
+  final Sheet sheet;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = App.of(context), look = Look.of(context), g = app.grades, chosen = g.options(level, stream);
+    return Pop(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(_optionalTitle(app), style: const TextStyle(fontSize: 17, height: 1.35, fontWeight: FontWeight.w800)),
+        Text(app.tr('اضغط على المادة لإضافتها إلى معدلك أو حذفها منه.', 'Touche une matière pour l\'ajouter à ta moyenne ou l\'enlever.', 'Tap a subject to add it to your average or take it out.'),
+            style: TextStyle(fontSize: 14, height: 1.45, fontWeight: FontWeight.w500, color: look.soft)),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 9, children: [
+          for (final id in g.optionalOn(level, sheet))
+            PopChip(
+              _shortName(app, level, id),
+              key: ValueKey('optional_$id'),
+              emoji: subjectOf(id).emoji,
+              end: chosen.contains(id) ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded,
+              selected: chosen.contains(id),
+              onTap: () => g.setOption(level, stream, id, !chosen.contains(id)),
+            ),
+        ]),
+      ]),
+    );
   }
 }
 

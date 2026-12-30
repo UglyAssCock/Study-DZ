@@ -126,6 +126,12 @@ class Grades extends ChangeNotifier {
   Set<String> options(String level, String stream) =>
       _options[tableKey(level, stream)] ?? {for (final e in optionalSubjects(level).entries) if (e.value.$2) e.key};
 
+  /// The optional subjects a student can add to this sheet. The BEM has no computer science.
+  List<String> optionalOn(String level, Sheet sheet) => [
+        for (final s in optionalSubjects(level).keys)
+          if (!remarksOnly(level, sheet).contains(s) && !(sheet == Sheet.exam && s == 'cs')) s,
+      ];
+
   void setOption(String level, String stream, String subject, bool on) {
     final next = {...options(level, stream)};
     on ? next.add(subject) : next.remove(subject);
@@ -145,6 +151,7 @@ class Grades extends ChangeNotifier {
     _save();
   }
 
+  /// The subjects of a sheet, the optional ones last.
   List<GradeRow> rows(String level, String stream, Sheet sheet) {
     final key = tableKey(level, stream), mine = _changed[key] ?? const {}, chosen = options(level, stream), skip = remarksOnly(level, sheet), exam = sheet == Sheet.exam;
     GradeRow row(String subject, int usual, {bool optional = false}) {
@@ -157,11 +164,10 @@ class Grades extends ChangeNotifier {
     return [
       for (final e in (coefficients[key] ?? const <String, int>{}).entries)
         if (!skip.contains(e.key)) row(e.key, e.value),
-      for (final e in optionalSubjects(level).entries)
-        // The BEM has no computer science.
-        if (chosen.contains(e.key) && !skip.contains(e.key) && !(exam && e.key == 'cs')) row(e.key, e.value.$1, optional: true),
       if (!exam && levelOf(level).cycle == Cycle.high)
         for (final s in const ['projects', 'reading']) GradeRow(s, const [MarkPart.exam], bonus: true),
+      for (final s in optionalOn(level, sheet))
+        if (chosen.contains(s)) row(s, optionalSubjects(level)[s]!.$1, optional: true),
     ];
   }
 
