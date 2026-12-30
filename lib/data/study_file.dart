@@ -195,6 +195,14 @@ class StudyFile {
   /// One line under the title: the topics, or the school when they are not known.
   String get about => hasOwnTitle ? '' : topic.isNotEmpty ? topic : school;
 
+  /// "بكالوريا", "شهادة التعليم المتوسط"...: which exam an official paper is from.
+  String exam(String lang) => switch (level) {
+        '3AS' => const L10nText('بكالوريا', 'Baccalauréat', 'Baccalaureate'),
+        '4AM' => const L10nText('شهادة التعليم المتوسط', 'BEM', 'BEM'),
+        _ => const L10nText('شهادة التعليم الابتدائي', 'Examen de 5ème', 'Primary certificate'),
+      }
+          .of(lang);
+
   /// "درس", "ملخص" or "كتاب": what a document with its own title is.
   String kind(String lang) => switch (type) {
         DocType.lesson => const L10nText('درس', 'Cours', 'Lesson'),
@@ -204,7 +212,8 @@ class StudyFile {
       }
           .of(lang);
 
-  /// "اختبار الفصل الأول", or the title of the lesson, summary or book.
+  /// "الرياضيات · علوم تجريبية · 2026" for an official paper, "اختبار الفصل الأول" for a school paper, or the
+  /// title of the lesson, summary or book. See [heading] for the same in two short lines.
   String title(String lang) {
     if (hasOwnTitle) return topic;
     if (isMock) {
@@ -216,11 +225,7 @@ class StudyFile {
           .of(lang);
     }
     return switch (type) {
-      DocType.official => switch (level) {
-          '3AS' => L10nText('بكالوريا $year', 'Baccalauréat $year', 'Baccalaureate $year').of(lang),
-          '4AM' => L10nText('شهادة التعليم المتوسط $year', 'BEM $year', 'BEM $year').of(lang),
-          _ => L10nText('شهادة التعليم الابتدائي $year', 'Examen de 5ème $year', 'Primary certificate $year').of(lang),
-        },
+      DocType.official => [subjectName(subject, lang, level), if (stream != 'ALL') streamName(stream, lang), '$year'].join(' · '),
       DocType.exam => switch (term) {
           3 => const L10nText('اختبار الفصل الثالث', 'Composition du 3e trimestre', 'Term 3 exam'),
           2 => const L10nText('اختبار الفصل الثاني', 'Composition du 2e trimestre', 'Term 2 exam'),
@@ -236,6 +241,16 @@ class StudyFile {
       DocType.lesson || DocType.summary => kind(lang),
       DocType.book => const L10nText('الكتاب المدرسي', 'Manuel scolaire', 'Textbook').of(lang),
     };
+  }
+
+  /// For places that show several subjects: the text that has to stand out, always with the subject or the
+  /// document's own title, and the smaller line that goes with it.
+  ///
+  /// An official paper has its subject on the first line and "علوم تجريبية · 2026" on the second.
+  (String big, String small) heading(String lang) {
+    final name = subjectName(subject, lang, level);
+    if (isOfficial) return (stream == 'ALL' ? title(lang) : '$name\n${streamName(stream, lang)} · $year', exam(lang));
+    return hasOwnTitle ? (topic, name) : (name, title(lang));
   }
 
   /// "2023/2024" for school papers, "2024" for official exams, or ''.

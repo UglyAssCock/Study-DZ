@@ -66,8 +66,12 @@ void main() {
         expect(utf8.encode(name).length, lessThan(240), reason: name); // Android's limit is 255, and it may add "(1)"
         expect(name, isNot(matches(r'[\\/:*?"<>|\n]')));
         expect(name, endsWith('.${f.path.split('.').last}'));
-        expect(name, contains(f.level));
+        expect(name, contains(f.isOfficial ? {'3AS': 'BAC ', '4AM': 'BEM ', '5AP': '5AP '}[f.level]! + '${f.year}' : f.level));
       }
+      String of(String path) => printName(StudyFile.fromPath(path)!, 'ar');
+      expect(of('files/bac/bac_2026_math_se_merged.pdf'), 'الرياضيات - علوم تجريبية - BAC 2026.pdf');
+      expect(of('files/bem/bem_2019_math_merged.pdf'), 'الرياضيات - BEM 2019.pdf');
+      expect(of('files/3as/3as_math_se_t1_exam_4.pdf'), 'الرياضيات - اختبار الفصل الأول - 4 - 3AS.pdf');
     });
 
     testWidgets('is not turned around at its end', (t) async {

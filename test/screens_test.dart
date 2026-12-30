@@ -218,11 +218,6 @@ void main() {
         await t.tap(find.byIcon(Icons.undo_rounded));
         await settle(t);
         expect(coefficient(), 3);
-        nav(t).pop();
-        await settle(t);
-        await t.tap(find.byIcon(Icons.tune_rounded));
-        await settle(t);
-        await shot(t, '${l.name}/calc_options');
       });
 
       testWidgets('library screens', (t) async {

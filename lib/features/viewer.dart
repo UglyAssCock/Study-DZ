@@ -129,6 +129,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final a = App.of(context), look = Look.of(context), f = widget.file, pages = _pdf?.pages ?? 1;
     final fav = a.progress.isFavourite(f.path);
+    final (big, small) = f.heading(a.lang);
     return PopScope(
       onPopInvokedWithResult: (popped, _) {
         if (popped) _finish();
@@ -139,13 +140,17 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
           centerTitle: false,
           titleSpacing: 0,
           title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(f.title(a.lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, height: 1.25, fontWeight: FontWeight.w800)),
-            Text(
-              [subjectName(f.subject, a.lang, f.level), if (f.school.isNotEmpty) f.school else levelOf(f.level).short.of(a.lang), if (!f.isOfficial && f.yearLabel.isNotEmpty) f.yearLabel].join(' · '),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 13, height: 1.25, fontWeight: FontWeight.w500, color: look.soft),
-            ),
+            Text(big,
+                maxLines: f.isOfficial ? 2 : 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: f.isOfficial ? 15.5 : 16.5, height: 1.25, fontWeight: FontWeight.w800)),
+            if (!f.isOfficial)
+              Text(
+                [small, if (f.school.isNotEmpty) f.school else levelOf(f.level).short.of(a.lang), if (f.yearLabel.isNotEmpty) f.yearLabel].join(' · '),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13, height: 1.25, fontWeight: FontWeight.w500, color: look.soft),
+              ),
           ]),
           actions: [
             IconButton(
@@ -348,17 +353,20 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
   }
 }
 
-/// The name of the copy for printing.
+/// The name of the copy for printing: "الرياضيات - علوم تجريبية - BAC 2026.pdf",
+/// "الرياضيات - اختبار الفصل الأول - ثانوية النصر - 3AS - 2023-2024.pdf".
 ///
-/// The Latin level stands right before the year. Otherwise the phone turns the end of an Arabic name
+/// A Latin word stands right before the year. Otherwise the phone turns the end of an Arabic name
 /// around and shows "pdf.2020-2019".
 String printName(StudyFile f, String lang) {
   final start = [
-    f.title(lang),
     subjectName(f.subject, lang, f.level),
+    if (!f.isOfficial) f.title(lang) else if (f.stream != 'ALL') streamName(f.stream, lang) else if (f.level == '5AP') f.exam(lang),
     if (f.school.isNotEmpty) f.school else if (!f.isOfficial && f.number.isNotEmpty) f.number,
   ].join(' - ').replaceAll(RegExp(r'[\\/:*?"<>|\n\r\t]+'), '-');
-  final end = [f.level, if (!f.isOfficial && f.year != null) '${f.year}-${f.year! + 1}'].join(' - ');
+  final end = f.isOfficial
+      ? '${switch (f.level) { '3AS' => 'BAC', '4AM' => 'BEM', _ => f.level }} ${f.year}'
+      : [f.level, if (f.year != null) '${f.year}-${f.year! + 1}'].join(' - ');
   final room = 100 - end.length; // letters, because Android refuses very long names
   return '${start.length > room ? start.substring(0, room).trim() : start} - $end.${f.path.split('.').last.toLowerCase()}';
 }

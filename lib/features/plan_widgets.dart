@@ -115,7 +115,10 @@ class TaskLine extends StatelessWidget {
                 ),
                 if (file != null)
                   Text(
-                    [file.title(lang), if (file.school.isNotEmpty) file.school, if (!file.isOfficial && file.yearLabel.isNotEmpty) file.yearLabel].join(' · '),
+                    // The subject is already in large letters above.
+                    file.isOfficial
+                        ? '${file.exam(lang)} ${file.year}'
+                        : [file.title(lang), if (file.school.isNotEmpty) file.school, if (file.yearLabel.isNotEmpty) file.yearLabel].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w500, color: look.soft),

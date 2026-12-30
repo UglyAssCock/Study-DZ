@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/app.dart';
 import '../data/curriculum.dart';
 import '../data/study_file.dart';
+import '../ui/symbol.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'viewer.dart';
@@ -25,44 +26,72 @@ String pagesLabel(int n, String lang) {
   return r >= 3 && r <= 10 ? '$n صفحات' : r >= 11 ? '$n صفحة' : '$n صفحة';
 }
 
+/// The coloured square in front of a document. Where subjects are mixed it shows the subject, otherwise the
+/// kind of document.
+class FileBadge extends StatelessWidget {
+  const FileBadge(this.file, {super.key, this.subject = false, this.width = 46, this.height = 54});
+  final StudyFile file;
+  final bool subject;
+  final double width, height;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = subjectOf(file.subject);
+    return Container(
+      width: width,
+      height: height,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: s.color, borderRadius: BorderRadius.circular(width * .28)),
+      child: subject ? Symbol(s.emoji, size: width * .52) : Icon(iconOf(file.type), color: Colors.white, size: width * .54),
+    );
+  }
+}
+
 /// A document in a list: what it is, where and when it is from, and whether the solution is inside.
 class FileTile extends StatelessWidget {
   const FileTile(this.file, {super.key, this.showSubject = false, this.showLevel = false});
   final StudyFile file;
-  final bool showSubject, showLevel;
+
+  /// For lists with several subjects: the subject comes first, in large letters.
+  final bool showSubject;
+
+  /// For lists with several levels: the level, or the name of the official exam.
+  final bool showLevel;
 
   @override
   Widget build(BuildContext context) {
     final app = App.of(context), look = Look.of(context), lang = app.lang, f = file;
     final subject = subjectOf(f.subject), fav = app.progress.isFavourite(f.path);
     final mark = app.progress.markOf(f.path);
+    final (big, small) = f.heading(lang);
     final where = [
-      if (showSubject) subjectName(f.subject, lang, f.level),
-      if (showLevel) levelOf(f.level).short.of(lang),
-      if (f.isOfficial && f.stream != 'ALL') streamName(f.stream, lang),
+      if (showSubject && f.hasOwnTitle) small,
+      if (showLevel) f.isOfficial ? small : levelOf(f.level).short.of(lang),
       // First-year lists only hold the papers of the student's own common core.
-      if (f.forStreams.isNotEmpty && f.forStreams.length < 3 && (f.level != '1AS' || showLevel))
+      if (!f.isOfficial && f.forStreams.isNotEmpty && f.forStreams.length < 3 && (f.level != '1AS' || showLevel))
         for (final s in f.forStreams) streamName(s, lang),
     ].join(' · ');
-    final title = [f.title(lang), if (!f.isOfficial && !f.hasOwnTitle && f.yearLabel.isNotEmpty) f.yearLabel].join(' ');
+    final paper = [f.title(lang), if (f.yearLabel.isNotEmpty) f.yearLabel].join(' ');
+    final title = f.isOfficial || f.hasOwnTitle
+        ? big
+        : showSubject
+            ? '$big\n$paper'
+            : paper;
+    final size = [if (f.pages > 0) pagesLabel(f.pages, lang), if (f.sizeKb > 0) sizeLabel(f.sizeKb, lang)].join(' · ');
 
     return Pop(
       onTap: () => openFile(context, f),
       padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 4, 12),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 46,
-          height: 54,
-          decoration: BoxDecoration(color: subject.color, borderRadius: BorderRadius.circular(13)),
-          child: Icon(iconOf(f.type), color: Colors.white, size: 25),
-        ),
+        FileBadge(f, subject: showSubject),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 16, height: 1.35, fontWeight: FontWeight.w800, color: look.ink)),
+                // The year comes last and must never be cut off.
+                maxLines: f.hasOwnTitle ? 3 : null,
+                overflow: f.hasOwnTitle ? TextOverflow.ellipsis : null,
+                style: TextStyle(fontSize: f.isOfficial ? 18 : 16, height: 1.35, fontWeight: FontWeight.w800, color: look.ink)),
             if (f.school.isNotEmpty)
               Text(f.school,
                   maxLines: 1,
@@ -81,8 +110,7 @@ class FileTile extends StatelessWidget {
                 Tag(app.tr('مع الحل', 'Avec corrigé', 'With solution'), color: Brand.green, icon: Icons.check_circle_rounded, solid: true),
               if (f.hasOwnTitle) Tag(f.kind(lang), color: subject.color),
               if (f.hasOwnTitle && f.yearLabel.isNotEmpty) Tag(f.yearLabel, color: look.soft),
-              if (f.pages > 0) Tag(pagesLabel(f.pages, lang), color: look.soft),
-              if (f.sizeKb > 0) Tag(sizeLabel(f.sizeKb, lang), color: look.soft),
+              if (size.isNotEmpty) Text(size, style: TextStyle(fontSize: 13.5, height: 1.4, fontWeight: FontWeight.w600, color: look.soft)),
               if (f.school.isEmpty && f.topic.isEmpty && f.number.isNotEmpty)
                 Tag(app.tr('رقم ${f.number}', 'N° ${f.number}', 'No. ${f.number}'), color: look.soft),
               if (mark != null && mark.part > 0 && mark.pages > 1)
@@ -141,6 +169,8 @@ class RecentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = App.of(context), look = Look.of(context), f = file, c = subjectOf(f.subject).color;
     final part = app.progress.markOf(f.path)?.part ?? 0;
+    final (big, small) = f.heading(app.lang);
+    final about = f.isOfficial ? '' : [f.yearLabel, f.about].where((x) => x.isNotEmpty).join(' · ');
     return SizedBox(
       width: 172,
       child: Pop(
@@ -151,7 +181,7 @@ class RecentCard extends StatelessWidget {
             Icon(iconOf(f.type), size: 19, color: look.onWash(c)),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(subjectName(f.subject, app.lang, f.level),
+              child: Text(small,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 13.5, height: 1.3, fontWeight: FontWeight.w700, color: look.onWash(c))),
@@ -161,13 +191,13 @@ class RecentCard extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Flexible(
-                child: Text([f.title(app.lang), if (!f.isOfficial) f.yearLabel].join(' '),
-                    maxLines: 2,
+                child: Text(big,
+                    maxLines: about.isEmpty ? 3 : 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700)),
+                    style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w800)),
               ),
-              if (f.about.isNotEmpty)
-                Text(f.about, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
+              if (about.isNotEmpty)
+                Text(about, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
             ]),
           ),
           const SizedBox(height: 6),

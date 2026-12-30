@@ -353,6 +353,7 @@ class _ContinueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = App.of(context), look = Look.of(context), c = subjectOf(file.subject).color, m = app.progress.markOf(file.path)!;
+    final (big, small) = file.heading(app.lang);
     return _Pad(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionTitle(app.tr('مواصلة القراءة', 'Reprendre la lecture', 'Continue reading')),
       const SizedBox(height: 8),
@@ -361,18 +362,13 @@ class _ContinueCard extends StatelessWidget {
         color: look.wash(c),
         edge: look.onWash(c).withOpacity(.35),
         child: Row(children: [
-          Container(
-            width: 52,
-            height: 62,
-            decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(14)),
-            child: Icon(iconOf(file.type), color: Colors.white, size: 28),
-          ),
+          FileBadge(file, subject: true, width: 52, height: 62),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(subjectName(file.subject, app.lang, file.level), style: TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w700, color: look.onWash(c))),
-              Text([file.title(app.lang), if (!file.isOfficial) file.yearLabel].join(' '),
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, height: 1.35, fontWeight: FontWeight.w800)),
+              Text(big, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, height: 1.35, fontWeight: FontWeight.w800)),
+              Text([small, if (!file.isOfficial) file.yearLabel].join(' ').trim(),
+                  style: TextStyle(fontSize: 14, height: 1.35, fontWeight: FontWeight.w700, color: look.onWash(c))),
               if (file.about.isNotEmpty)
                 Text(file.about, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, height: 1.4, fontWeight: FontWeight.w500, color: look.soft)),
               const SizedBox(height: 7),

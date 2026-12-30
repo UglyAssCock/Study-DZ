@@ -101,10 +101,15 @@ class _OfficialPageState extends State<OfficialPage> {
                   return Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 9),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      // Small, because the year is in the title of every paper.
                       if (_subject.isEmpty && newYear)
                         Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 6),
-                          child: Text('${f.year}', style: TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.w800, color: look.accent)),
+                          padding: const EdgeInsets.only(top: 6, bottom: 7),
+                          child: Row(children: [
+                            Text('${f.year}', style: TextStyle(fontSize: 14.5, height: 1.2, fontWeight: FontWeight.w700, color: look.soft)),
+                            const SizedBox(width: 10),
+                            Expanded(child: Divider(height: 1, thickness: 2, color: look.line)),
+                          ]),
                         ),
                       FileTile(f, key: ValueKey(f.path), showSubject: true),
                     ]),

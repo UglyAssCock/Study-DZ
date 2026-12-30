@@ -21,10 +21,39 @@ void main() {
       expect((f.level, f.subject, f.stream, f.term, f.type, f.number), ('2AS', 'math', 'MATH', 1, DocType.exam, '12'));
       final b = file('files/bac/bac_2018_arabic_le_merged.pdf');
       expect((b.level, b.subject, b.stream, b.term, b.type, b.year), ('3AS', 'arabic', 'LE', 0, DocType.official, 2018));
-      expect(file('files/bem/bem_2021_math_merged.pdf').title('ar'), 'شهادة التعليم المتوسط 2021');
       expect(file('files/5ap/5ap_french_t2_test_3.pdf').title('fr'), 'Devoir du 2e trimestre');
       expect(StudyFile.fromPath('files/icon.png'), isNull);
       expect(StudyFile.fromPath('files/3as/notes.txt'), isNull);
+    });
+
+    test('an official paper is called subject, stream and year', () {
+      final bac = file('files/bac/bac_2026_physics_se_merged.pdf');
+      expect(bac.title('ar'), 'العلوم الفيزيائية · علوم تجريبية · 2026');
+      expect(bac.heading('ar'), ('العلوم الفيزيائية\nعلوم تجريبية · 2026', 'بكالوريا'));
+      expect(file('files/bac/bac_2018_arabic_le_merged.pdf').heading('fr'), ('Arabe\nLangues étrangères · 2018', 'Baccalauréat'));
+      expect(file('files/bem/bem_2021_math_merged.pdf').heading('ar'), ('الرياضيات · 2021', 'شهادة التعليم المتوسط'));
+      expect(file('files/5eme/5eme_2008_french_merged.pdf').heading('ar'), ('اللغة الفرنسية · 2008', 'شهادة التعليم الابتدائي'));
+      // Where subjects are mixed, a school paper starts with its subject too.
+      expect(file('files/5ap/5ap_french_t2_test_3.pdf').heading('fr'), ('Français', 'Devoir du 2e trimestre'));
+      expect(file('files/3as/3as_math_se_t1_resume_4.pdf', topic: 'النهايات').heading('ar'), ('النهايات', 'الرياضيات'));
+    });
+
+    test('every year of the official papers is there', () {
+      Set<int?> years(String level, String subject, [String stream = '']) =>
+          {for (final f in realFiles) if (f.isOfficial && f.level == level && f.subject == subject && (stream.isEmpty || f.stream == stream)) f.year};
+      final all = [for (var y = 2008; y <= 2026; y++) y];
+      for (final s in const ['arabic', 'math', 'french']) {
+        // There was no exam in 2020, and the last one was in 2021.
+        expect(years('5AP', s), containsAll([for (var y = 2008; y <= 2021; y++) if (y != 2020) y]), reason: s);
+      }
+      for (final s in const ['arabic', 'math', 'french', 'english', 'physics', 'science', 'islamic', 'hisgeo', 'civics']) {
+        expect(years('4AM', s), containsAll(all), reason: s);
+      }
+      for (final s in const ['SE', 'MATH', 'TM', 'GE', 'LP', 'LE']) {
+        for (final subject in const ['arabic', 'math', 'french', 'english', 'islamic', 'hisgeo', 'philo']) {
+          expect(years('3AS', subject, s), containsAll(all), reason: '$subject $s');
+        }
+      }
     });
 
     test('civil engineering is not civics, and the term of a lesson called t1 is unknown', () {
@@ -90,7 +119,7 @@ void main() {
         ('files/3as/3as_math_tm_t1_exam_9.pdf', 'third_lang', 'LE', 0, DocType.official),
         ('files/3as/3as_math_tm_t1_exam_9.pdf', 'third_lang', 'LE', 0, DocType.official),
       ]);
-      expect(l.last.title('ar'), 'بكالوريا 2026');
+      expect(l.last.exam('ar'), 'بكالوريا');
     });
 
     test('mock exams have their own name, damaged files are left out', () {
