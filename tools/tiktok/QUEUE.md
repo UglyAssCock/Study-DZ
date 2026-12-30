@@ -11,8 +11,11 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2025 | parts a to e recorded, f and g missing | Fola, `gemini-3.8-flash-lite-tts` |
 | maths 2024 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2023 | parts a to c recorded, checked and cut, d missing | Leda, `gemini-3.1-flash-tts-preview` |
+| science 2026, 2025, 2024 | text in `sci_read.js`, 5 recordings each | the owner records the voice: do not make them with a computer voice |
 
 Next: maths 2022.
+
+The owner heard Kokoro (open, no Arabic) and did not like it.
 
 ## Recipe for one paper (`ID` such as `bem2022m`)
 
