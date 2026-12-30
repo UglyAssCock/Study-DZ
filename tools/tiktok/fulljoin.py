@@ -2,7 +2,9 @@
 import wave,json,sys,numpy as np
 P=sys.argv[1] if len(sys.argv)>1 else 'full'
 t=[];out=[];at=0
+import os
 for k in 'abcdefg':
+    if not os.path.exists(f'voice/{P}_{k}.p.wav'): continue
     w=wave.open(f'voice/{P}_{k}.p.wav'); sr=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),'<i2'); T=json.load(open(f'voice/{P}_{k}.time.json'))['t']
     t+=[round(at+v,2) for v in T]; gap=np.zeros(int(.45*sr),'<i2'); out+=[x,gap]; at+=(len(x)+len(gap))/sr
 y=np.concatenate(out); w=wave.open(f'voice/{P}.p.wav','wb'); w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(y.tobytes());w.close()
