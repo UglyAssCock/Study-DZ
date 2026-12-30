@@ -1,4 +1,4 @@
-node fullshot.js; cd look; python3 -c "
+node fullshot.js $1; cd look; python3 -c "
 from PIL import Image
 for q in range(2):
     c=Image.new('RGB',(4*500,2*870),'white')

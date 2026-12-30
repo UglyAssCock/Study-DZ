@@ -1,5 +1,5 @@
 // Each lesson: segments [spoken, caption, picture]. "~" before the spoken text: same line as the one before.
-const m=(x,s='')=>`<span class=m style="${s}">${x}</span>`
+var m=(x,s='')=>`<span class=m style="${s}">${x}</span>`
 const F=(a,b)=>`<span class=f><span>${a}</span><span>${b}</span></span>`,H=F(1,2)
 const X=(l,n,s)=>`<span><i>${l}</i><sub>${n}</sub>${s?`<sup>${s}</sup>`:''}</span>`,U=n=>X('U',n===undefined?'n':n)
 const Q=x=>`<span class=rt>${x}</span>`,sq='<sup>2</sup>'
