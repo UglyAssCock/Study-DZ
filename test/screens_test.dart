@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_dz/core/app.dart';
 import 'package:study_dz/data/grades.dart';
@@ -21,6 +22,7 @@ import 'package:study_dz/features/rewards.dart';
 import 'package:study_dz/features/streak_page.dart';
 import 'package:study_dz/features/subject_page.dart';
 import 'package:study_dz/features/viewer.dart';
+import 'package:study_dz/ui/widgets.dart';
 
 import 'support.dart';
 
@@ -325,7 +327,7 @@ void main() {
         mockAndroid(t, answers: {
           'openPdf': (_) => {'pages': 3, 'width': 595, 'height': 842},
           'renderPage': (a) => pages.isEmpty ? whitePage : pages[a!['page']! as int].readAsBytesSync(),
-          'saveToDownloads': (_) => {'uri': 'content://x/1', 'place': 'Download/StudyDZ/اختبار الفصل الأول - الرياضيات - 3AS.pdf'},
+          'saveToDownloads': (_) => {'uri': 'content://x/1', 'place': 'Download/StudyDZ/${printName(file, app.lang)}'},
           'openSaved': (_) => false,
         });
         await pumpApp(t, app, phone: l.phone);
@@ -341,7 +343,7 @@ void main() {
         expect(find.bySemanticsLabel(watch), findsOneWidget);
         await t.tap(find.text(watch));
         await settle(t);
-        expect(find.text('اختبار الفصل الأول - الرياضيات - 3AS.pdf'), findsOneWidget);
+        expect(find.text(printName(file, app.lang)), findsOneWidget);
         await t.tap(find.text(app.tr('فتح الملف للطباعة', 'Ouvrir pour imprimer', 'Open to print')));
         await settle(t);
         expect(find.textContaining(app.tr('لا يوجد في هاتفك تطبيق', 'Aucune application', 'No app on your phone')), findsOneWidget);
@@ -356,10 +358,18 @@ void main() {
             }));
         await pumpApp(t, app, phone: l.phone);
         await shot(t, '${l.name}/start1');
-        final next = app.tr('التالي', 'Suivant', 'Next');
+        expect(SystemChrome.latestStyle?.statusBarIconBrightness, l.theme == 'dark' ? Brightness.light : Brightness.dark, reason: 'the clock of the phone must be readable');
+        final next = app.tr('التالي', 'Suivant', 'Next'), rtl = l.lang == 'ar';
+        final button = t.getRect(find.byType(PopButton));
+        expect(t.getRect(find.byType(Bar)).left, button.left);
+        expect(t.getRect(find.byType(Bar)).right, button.right);
         await t.tap(find.text(next));
         await settle(t);
         await shot(t, '${l.name}/start2');
+        // The arrow stands where the page begins, and the bar still ends with the rest of the page.
+        final bar = t.getRect(find.byType(Bar)), arrow = t.getRect(find.byType(IconButton));
+        expect(rtl ? bar.left : bar.right, rtl ? button.left : button.right);
+        expect(rtl ? arrow.left : arrow.right, rtl ? bar.right : bar.left);
       });
     });
   }

@@ -75,6 +75,7 @@ class _StudyDzAppState extends State<StudyDzApp> with WidgetsBindingObserver {
       app.streak.useFreezes();
       app.ads.returned(busy: app.reading > 0);
       app.progress.refresh(); // the day may have changed
+      app.reminders.resumed();
     }
   }
 
@@ -95,9 +96,13 @@ class _StudyDzAppState extends State<StudyDzApp> with WidgetsBindingObserver {
               locale: s.lang == 'ar' ? const Locale('ar', 'DZ') : Locale(s.lang),
               supportedLocales: const [Locale('ar', 'DZ'), Locale('fr'), Locale('en')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
-              builder: (context, child) => Keyboard(
-                open: MediaQuery.viewInsetsOf(context).bottom > 0,
-                child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child!),
+              builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+                // For pages without a title bar. Without this the clock of the phone is white on a pale page.
+                value: overlay(Look.of(context).dark),
+                child: Keyboard(
+                  open: MediaQuery.viewInsetsOf(context).bottom > 0,
+                  child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child!),
+                ),
               ),
               home: s.onboarded ? const HomeShell() : const OnboardingPage(),
             );

@@ -308,19 +308,6 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
     );
   }
 
-  String get _printName {
-    final f = widget.file, a = app;
-    final name = [
-      f.title(a.lang),
-      subjectName(f.subject, a.lang, f.level),
-      f.level,
-      if (f.school.isNotEmpty) f.school else if (!f.isOfficial && f.number.isNotEmpty) f.number,
-      if (!f.isOfficial && f.year != null) '${f.year}-${f.year! + 1}',
-    ].join(' - ').replaceAll(RegExp(r'[\\/:*?"<>|\n\r\t]+'), '-');
-    final ext = f.path.split('.').last.toLowerCase();
-    return '${name.length > 100 ? name.substring(0, 100).trim() : name}.$ext';
-  }
-
   Future<void> _savePrintCopy() async {
     final a = app;
     final ok = await offerForAd(
@@ -338,7 +325,7 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
     SavedCopy? copy;
     var denied = false;
     try {
-      copy = await Native.saveToDownloads(_local!.path, _printName, mime);
+      copy = await Native.saveToDownloads(_local!.path, printName(widget.file, a.lang), mime);
     } on PlatformException catch (e) {
       denied = e.code == 'DENIED';
     } catch (_) {}
@@ -359,6 +346,21 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
       ),
     );
   }
+}
+
+/// The name of the copy for printing.
+///
+/// The Latin level stands right before the year. Otherwise the phone turns the end of an Arabic name
+/// around and shows "pdf.2020-2019".
+String printName(StudyFile f, String lang) {
+  final start = [
+    f.title(lang),
+    subjectName(f.subject, lang, f.level),
+    if (f.school.isNotEmpty) f.school else if (!f.isOfficial && f.number.isNotEmpty) f.number,
+  ].join(' - ').replaceAll(RegExp(r'[\\/:*?"<>|\n\r\t]+'), '-');
+  final end = [f.level, if (!f.isOfficial && f.year != null) '${f.year}-${f.year! + 1}'].join(' - ');
+  final room = 100 - end.length; // letters, because Android refuses very long names
+  return '${start.length > room ? start.substring(0, room).trim() : start} - $end.${f.path.split('.').last.toLowerCase()}';
 }
 
 /// Says where the copy for printing is, and opens or sends it.

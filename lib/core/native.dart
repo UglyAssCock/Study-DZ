@@ -52,6 +52,7 @@ class Native {
   static Future<bool> shareSaved(String uri, String mime) => _ok('shareSaved', {'uri': uri, 'mime': mime});
   static Future<bool> openUrl(String url) => _ok('openUrl', {'url': url});
   static Future<bool> rateApp() => _ok('rateApp');
+  static Future<bool> notificationSettings() => _ok('notificationSettings');
 
   static Future<bool> _ok(String method, [Map<String, Object?>? args]) async {
     try {

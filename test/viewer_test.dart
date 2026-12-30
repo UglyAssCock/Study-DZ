@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +57,29 @@ void main() {
     t.state<NavigatorState>(find.byType(Navigator).first).pop();
     await settle(t);
   }
+
+  group('the name of a copy for printing', () {
+    test('is one that every phone accepts, for all documents', () {
+      for (final f in realFiles) {
+        final name = printName(f, 'ar');
+        expect(utf8.encode(name).length, lessThan(240), reason: name); // Android's limit is 255, and it may add "(1)"
+        expect(name, isNot(matches(r'[\\/:*?"<>|\n]')));
+        expect(name, endsWith('.${f.path.split('.').last}'));
+        expect(name, contains(f.level));
+      }
+    });
+
+    testWidgets('is not turned around at its end', (t) async {
+      await t.runAsync(loadFonts);
+      final f = realFiles.firstWhere((f) => f.year == 2019 && f.school.isNotEmpty && f.type == DocType.exam && !f.isOfficial);
+      final name = printName(f, 'ar');
+      expect(name, endsWith('${f.level} - 2019-2020.pdf'));
+      final p = TextPainter(text: TextSpan(text: name, style: const TextStyle(fontFamily: 'Baloo')), textDirection: TextDirection.rtl)..layout();
+      double left(String part) => p.getBoxesForSelection(TextSelection(baseOffset: name.indexOf(part), extentOffset: name.indexOf(part) + part.length)).single.left;
+      expect([left('2019'), left('2020'), left('.pdf')], orderedEquals([left('2019'), left('2020'), left('.pdf')]..sort()));
+      p.dispose();
+    });
+  });
 
   testWidgets('a book of 600 pages only draws the pages around the visible one', (t) async {
     await open(t);
@@ -195,6 +220,10 @@ void main() {
     }
 
     await choose('High');
+    await t.tap(find.text('Next'), warnIfMissed: false); // the app does not choose a year for the student
+    await settle(t);
+    expect(find.textContaining('Which year'), findsOneWidget);
+    expect(find.text('Stream'), findsNothing);
     await choose('2AS');
     await choose('Management');
     await t.tap(find.text('Next'));
@@ -205,6 +234,24 @@ void main() {
     await settle(t);
     expect(find.byType(HomeShell), findsOneWidget);
     expect((a.settings.name, a.settings.level, a.settings.stream, a.settings.lang, a.streak.goalMinutes), ('Amel', '2AS', 'GE', 'en', 30));
+  });
+
+  testWidgets('moving to another cycle asks for the year', (t) async {
+    mockAndroid(t);
+    final a = testApp(setUp: (a) => a.settings.update((s) => s..lang = 'en'..level = '3AS'..stream = 'SE'..guide = 99..onboarded = true));
+    await pumpApp(t, a);
+    await t.tap(find.textContaining('Experimental').first);
+    await settle(t);
+    await t.tap(find.text('Middle'));
+    await settle(t);
+    await t.tap(find.text('Confirm'), warnIfMissed: false);
+    await settle(t);
+    expect((a.settings.level, a.settings.stream), ('3AS', 'SE'));
+    await t.tap(find.text('4AM (BEM)'));
+    await settle(t);
+    await t.tap(find.text('Confirm'));
+    await settle(t);
+    expect((a.settings.level, a.settings.stream), ('4AM', ''));
   });
 
   test('links lead to the pages of Study DZ', () {

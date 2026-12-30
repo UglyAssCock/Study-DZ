@@ -126,12 +126,12 @@ void main() {
       final a = testApp(now: DateTime(2026, 12, 29, 17, 20), files: false);
       a.reminders.hour = 18;
       a.streak.add(const Duration(minutes: 20));
-      var danger = a.reminders.upcoming().where((r) => r.id == 200).single;
+      var danger = a.reminders.upcoming().where((r) => r.warning).single;
       expect(danger.at, DateTime(2026, 12, 30, 20, 45)); // today is already won
       expect(a.reminders.upcoming().where((r) => r.at.day == 29), isEmpty);
 
       a.reminders.hour = 20;
-      danger = a.reminders.upcoming().where((r) => r.id == 200).single;
+      danger = a.reminders.upcoming().where((r) => r.warning).single;
       expect(danger.at, DateTime(2026, 12, 30, 22)); // not right after the daily one
     });
 
@@ -139,7 +139,7 @@ void main() {
       final now = DateTime(2026, 12, 29, 17, 20), dir = tempDir();
       File('${dir.path}/study_dz_v7_state.json').writeAsStringSync('{"streak":{"freezes":0,"done":["2026-12-26","2026-12-27","2026-12-28"]}}');
       final a = testApp(now: now, files: false, dir: dir);
-      String on(int day) => a.reminders.upcoming().where((r) => r.at.day == day && r.id != 200).single.title;
+      String on(int day) => a.reminders.upcoming().where((r) => r.at.day == day && !r.warning).single.title;
       expect([for (final day in [29, 30, 31]) on(day).contains('استرجاع')], [false, true, false]);
       a.streak.giveFreeze(); // now a missed day is covered
       expect(on(30), isNot(contains('استرجاع')));

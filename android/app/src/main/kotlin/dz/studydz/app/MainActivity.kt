@@ -1,11 +1,14 @@
 package dz.studydz.app
 
 import android.Manifest
+import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
@@ -49,6 +52,11 @@ class MainActivity : FlutterActivity() {
             "openSaved" -> result.success(start(viewer(call)))
             "shareSaved" -> result.success(start(Intent.createChooser(sender(call), null)))
             "openUrl" -> result.success(start(Intent(Intent.ACTION_VIEW, Uri.parse(call.argument<String>("url")))))
+            "notificationSettings" -> {
+                val page = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+                result.success((Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && start(page)) || start(details))
+            }
             "rateApp" -> {
                 val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
                     .setPackage("com.android.vending")
@@ -90,10 +98,15 @@ class MainActivity : FlutterActivity() {
         .setDataAndType(Uri.parse(call.argument<String>("uri")), call.argument<String>("mime"))
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
-    private fun sender(call: MethodCall) = Intent(Intent.ACTION_SEND)
-        .setType(call.argument<String>("mime"))
-        .putExtra(Intent.EXTRA_STREAM, Uri.parse(call.argument<String>("uri")))
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    private fun sender(call: MethodCall): Intent {
+        val file = Uri.parse(call.argument<String>("uri"))
+        return Intent(Intent.ACTION_SEND)
+            .setType(call.argument<String>("mime"))
+            .putExtra(Intent.EXTRA_STREAM, file)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            // Without this, Android's "send with" window shows a number in place of the file's name.
+            .apply { clipData = ClipData.newRawUri(null, file) }
+    }
 
     private fun start(intent: Intent): Boolean = try {
         startActivity(intent)

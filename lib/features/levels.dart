@@ -10,17 +10,29 @@ String levelLabel(String level, String stream, String lang) =>
     [levelOf(level).short.of(lang), if (stream.isNotEmpty) streamName(stream, lang)].join(' · ');
 
 /// Cycle, then year, then stream. Everything is on one screen, so changing your mind is one tap.
-class LevelChooser extends StatelessWidget {
+class LevelChooser extends StatefulWidget {
   const LevelChooser({super.key, required this.level, required this.stream, required this.onChanged});
 
   /// Empty until the student has chosen.
   final String level, stream;
   final void Function(String level, String stream) onChanged;
 
+  static bool complete(String level, String stream) => level.isNotEmpty && (streamsOf(level).isEmpty || stream.isNotEmpty);
+
+  @override
+  State<LevelChooser> createState() => _LevelChooserState();
+}
+
+class _LevelChooserState extends State<LevelChooser> {
+  /// The cycle that was tapped while no year is chosen yet. The app never picks the year itself: a student in
+  /// a hurry would go on with the wrong class.
+  Cycle? _cycle;
+
   @override
   Widget build(BuildContext context) {
     final app = App.of(context), lang = app.lang, look = Look.of(context);
-    final chosen = level.isEmpty ? null : levelOf(level);
+    final level = widget.level, stream = widget.stream, onChanged = widget.onChanged;
+    final chosen = level.isEmpty ? null : levelOf(level), cycle = chosen?.cycle ?? _cycle;
     Widget heading(String t) => Padding(
           padding: const EdgeInsets.only(top: 18, bottom: 8),
           child: Text(t, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: look.soft)),
@@ -31,10 +43,14 @@ class LevelChooser extends StatelessWidget {
           if (i > 0) const SizedBox(width: 10),
           Expanded(
             child: Pop(
-              onTap: () => onChanged(levels.firstWhere((l) => l.cycle == c).code, ''),
-              selected: chosen?.cycle == c,
-              color: chosen?.cycle == c ? c.color : look.card,
-              edge: chosen?.cycle == c ? null : look.line,
+              onTap: () {
+                if (c == cycle) return;
+                _cycle = c;
+                onChanged('', '');
+              },
+              selected: c == cycle,
+              color: c == cycle ? c.color : look.card,
+              edge: c == cycle ? null : look.line,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
               child: Column(children: [
                 Text(c.emoji, style: const TextStyle(fontSize: 28, height: 1.2)),
@@ -46,17 +62,17 @@ class LevelChooser extends StatelessWidget {
                     Cycle.high => app.tr('ثانوي', 'Lycée', 'High'),
                   },
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 15.5, height: 1.3, fontWeight: FontWeight.w800, color: chosen?.cycle == c ? Colors.white : look.ink),
+                  style: TextStyle(fontSize: 15.5, height: 1.3, fontWeight: FontWeight.w800, color: c == cycle ? Colors.white : look.ink),
                 ),
               ]),
             ),
           ),
         ],
       ]),
-      if (chosen != null) ...[
+      if (cycle != null) ...[
         heading(app.tr('السنة', 'Année', 'Year')),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final l in levels.where((l) => l.cycle == chosen.cycle))
+          for (final l in levels.where((l) => l.cycle == cycle))
             PopChip(
               switch (l.code) {
                 '3AS' => app.tr('الثالثة (بكالوريا)', '3AS (BAC)', '3AS (BAC)'),
@@ -68,7 +84,7 @@ class LevelChooser extends StatelessWidget {
               onTap: () => onChanged(l.code, streamsOf(l.code).any((s) => s.code == stream) ? stream : ''),
             ),
         ]),
-        if (chosen.hasStreams) ...[
+        if (chosen != null && chosen.hasStreams) ...[
           heading(app.tr('الشعبة', 'Filière', 'Stream')),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final s in streamsOf(level))
@@ -78,8 +94,6 @@ class LevelChooser extends StatelessWidget {
       ],
     ]);
   }
-
-  static bool complete(String level, String stream) => level.isNotEmpty && (streamsOf(level).isEmpty || stream.isNotEmpty);
 }
 
 /// Asks for a level and stream. Null when the student closes the sheet.

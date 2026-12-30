@@ -69,15 +69,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: Column(children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 20, 0),
-                  child: Row(children: [
-                    SizedBox(
-                      width: 48,
-                      height: 48,
-                      child: _step == 0 ? null : IconButton(onPressed: _back, tooltip: app.tr('رجوع', 'Retour', 'Back'), icon: const Icon(Icons.arrow_back_rounded)),
-                    ),
-                    Expanded(child: Bar((_step + 1) / 3, height: 14)),
-                  ]),
+                  padding: EdgeInsetsDirectional.fromSTEB(_step == 0 ? 20 : 8, 8, 20, 0),
+                  child: SizedBox(
+                    height: 48,
+                    child: Row(children: [
+                      if (_step > 0) IconButton(onPressed: _back, tooltip: app.tr('رجوع', 'Retour', 'Back'), icon: const Icon(Icons.arrow_back_rounded)),
+                      Expanded(child: Bar((_step + 1) / 3, height: 14)),
+                    ]),
+                  ),
                 ),
                 Expanded(
                   child: ListView(padding: const EdgeInsets.fromLTRB(20, 14, 20, 20), children: [

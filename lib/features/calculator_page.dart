@@ -79,40 +79,40 @@ class _CalculatorPageState extends State<CalculatorPage> {
         return GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
-          appBar: AppBar(
-            title: Text(app.tr('حاسبة المعدل', 'Ma moyenne', 'My average')),
-            actions: [
-              if (!year && app.grades.hasMarks(level, stream, sheets[tab]))
+            appBar: AppBar(
+              title: Text(app.tr('حاسبة المعدل', 'Ma moyenne', 'My average')),
+              actions: [
+                if (!year && app.grades.hasMarks(level, stream, sheets[tab]))
+                  IconButton(
+                    tooltip: app.tr('مسح العلامات', 'Effacer les notes', 'Clear the marks'),
+                    onPressed: () => _clear(app, level, stream, sheets[tab]),
+                    icon: const Icon(Icons.delete_outline_rounded),
+                  ),
                 IconButton(
-                  tooltip: app.tr('مسح العلامات', 'Effacer les notes', 'Clear the marks'),
-                  onPressed: () => _clear(app, level, stream, sheets[tab]),
-                  icon: const Icon(Icons.delete_outline_rounded),
+                  tooltip: app.tr('المواد الاختيارية', 'Matières facultatives', 'Optional subjects'),
+                  onPressed: () => _options(app, level, stream),
+                  icon: const Icon(Icons.tune_rounded),
                 ),
-              IconButton(
-                tooltip: app.tr('المواد الاختيارية', 'Matières facultatives', 'Optional subjects'),
-                onPressed: () => _options(app, level, stream),
-                icon: const Icon(Icons.tune_rounded),
+              ],
+            ),
+            body: Column(children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                child: live?.average == null ? _levelButton(app, level, stream) : _LiveAverage(live!, maxMark(level)),
               ),
-            ],
-          ),
-          body: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: live?.average == null ? _levelButton(app, level, stream) : _LiveAverage(live!, maxMark(level)),
-            ),
-            ChipRow([
-              for (final (i, sheet) in sheets.indexed)
-                PopChip(_sheetName(app, level, sheet), selected: i == tab, color: _violet, onTap: () => _open(i)),
-              PopChip(app.tr('السنة والهدف', 'Année et objectif', 'Year & goal'), icon: Icons.flag_rounded, selected: year, color: _violet, onTap: () => _open(sheets.length)),
+              ChipRow([
+                for (final (i, sheet) in sheets.indexed)
+                  PopChip(_sheetName(app, level, sheet), selected: i == tab, color: _violet, onTap: () => _open(i)),
+                PopChip(app.tr('السنة والهدف', 'Année et objectif', 'Year & goal'), icon: Icons.flag_rounded, selected: year, color: _violet, onTap: () => _open(sheets.length)),
+              ]),
+              const SizedBox(height: 4),
+              Expanded(
+                child: year
+                    ? _YearSheet(key: ValueKey('$level|$stream'), level: level, stream: stream)
+                    : _MarksSheet(key: ValueKey('$level|$stream|$tab'), level: level, stream: stream, sheet: sheets[tab]),
+              ),
             ]),
-            const SizedBox(height: 4),
-            Expanded(
-              child: year
-                  ? _YearSheet(key: ValueKey('$level|$stream'), level: level, stream: stream)
-                  : _MarksSheet(key: ValueKey('$level|$stream|$tab'), level: level, stream: stream, sheet: sheets[tab]),
-            ),
-          ]),
-          bottomNavigationBar: const AdBanner(),
+            bottomNavigationBar: const AdBanner(),
           ),
         );
       },

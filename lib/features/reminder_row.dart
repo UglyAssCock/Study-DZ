@@ -15,26 +15,26 @@ class ReminderRow extends StatelessWidget {
     final app = App.of(context), look = Look.of(context), r = app.reminders;
     final time = '${_two(r.hour)}:${_two(r.minute)}';
     return Pop(
-      onTap: () => _toggle(context, !r.on),
+      onTap: () => _toggle(context, !r.active),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(children: [
-        Icon(r.on ? Icons.notifications_active_rounded : Icons.notifications_off_rounded, size: 28, color: r.on ? look.onWash(Brand.ember) : look.soft),
+        Icon(r.active ? Icons.notifications_active_rounded : Icons.notifications_off_rounded, size: 28, color: r.active ? look.onWash(Brand.ember) : look.soft),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(app.tr('ذكّرني بالمراجعة', 'Me rappeler de réviser', 'Remind me to study'), style: const TextStyle(fontSize: 16, height: 1.35, fontWeight: FontWeight.w800)),
             Text(
-              r.on ? app.tr('كل يوم، وتنبيه مسائي إذا كانت سلسلتك في خطر', 'Chaque jour, et le soir si ta série est en danger', 'Every day, and in the evening if your streak is at risk') : app.tr('متوقف', 'Désactivé', 'Off'),
+              r.active ? app.tr('كل يوم، وتنبيه مسائي إذا كانت سلسلتك في خطر', 'Chaque jour, et le soir si ta série est en danger', 'Every day, and in the evening if your streak is at risk') : app.tr('متوقف', 'Désactivé', 'Off'),
               style: TextStyle(fontSize: 13.5, height: 1.4, fontWeight: FontWeight.w500, color: look.soft),
             ),
           ]),
         ),
-        if (r.on)
+        if (r.active)
           TextButton(
             onPressed: () => _pick(context),
             child: Text(time, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           ),
-        ExcludeSemantics(child: IgnorePointer(child: Switch(value: r.on, onChanged: (_) {}))),
+        ExcludeSemantics(child: IgnorePointer(child: Switch(value: r.active, onChanged: (_) {}))),
       ]),
     );
   }
@@ -44,7 +44,12 @@ class ReminderRow extends StatelessWidget {
     if (!on) return r.disable();
     final ok = await r.enable(r.hour, r.minute);
     if (!ok && context.mounted) {
-      toast(context, app.tr('فعّل إشعارات التطبيق من إعدادات الهاتف أولاً', 'Autorise d\'abord les notifications dans les réglages du téléphone', 'Allow notifications in your phone settings first'));
+      toast(
+        context,
+        app.tr('إشعارات التطبيق غير مسموحة في هاتفك', 'Les notifications de l\'application sont bloquées', 'Notifications are not allowed on your phone'),
+        action: app.tr('السماح بها', 'Autoriser', 'Allow'),
+        onAction: r.openSettings,
+      );
     }
   }
 

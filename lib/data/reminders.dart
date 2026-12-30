@@ -7,15 +7,21 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../core/app.dart';
 import '../core/dates.dart';
+import '../core/native.dart';
 import 'curriculum.dart';
 import 'streak.dart';
 
 /// One notification to be shown at a given time.
 class PlannedReminder {
-  const PlannedReminder(this.id, this.at, this.title, this.body);
-  final int id;
+  const PlannedReminder(this.at, this.title, this.body, {this.warning = false});
   final DateTime at;
   final String title, body;
+
+  /// "Your streak is in danger", and not the daily reminder.
+  final bool warning;
+
+  /// Always the same for the same evening, so a new plan replaces the old one day by day.
+  int get id => daysBetween(DateTime(2024), at) * 2 + (warning ? 1 : 0);
 }
 
 /// Daily study reminder and "your streak is in danger" message.
@@ -41,13 +47,23 @@ class Reminders extends ChangeNotifier {
   static const days = 14;
   final App _app;
   final _plugin = FlutterLocalNotificationsPlugin();
-  static final bool _supported = !kIsWeb && Platform.isAndroid;
-  bool _ready = false;
+  @visibleForTesting
+  static bool supported = !kIsWeb && Platform.isAndroid;
+  bool _ready = false, _inSettings = false;
   bool on = false;
   int hour = 18, minute = 0;
 
+  /// False when the phone blocks the notifications of this app. That can change at any time: in the phone's
+  /// settings, or because Android takes permissions away from apps that were not used for months.
+  bool _allowed = true;
+
+  /// The reminder is on and will really appear.
+  bool get active => on && _allowed;
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+
   Future<void> start() async {
-    if (!_supported) return;
+    if (!supported) return;
     try {
       await _plugin.initialize(
         const InitializationSettings(android: AndroidInitializationSettings('ic_stat_flame')),
@@ -56,6 +72,7 @@ class Reminders extends ChangeNotifier {
       _ready = true;
       final launch = await _plugin.getNotificationAppLaunchDetails();
       if (launch?.didNotificationLaunchApp ?? false) _open();
+      await _check();
       await schedule();
     } catch (_) {}
   }
@@ -67,10 +84,9 @@ class Reminders extends ChangeNotifier {
   Future<bool> enable(int h, int m) async {
     hour = h;
     minute = m;
-    if (_supported) {
-      final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-      final allowed = await android?.requestNotificationsPermission() ?? true;
-      if (!allowed) {
+    if (supported) {
+      _allowed = await _android?.requestNotificationsPermission() ?? true;
+      if (!_allowed) {
         on = false;
         _changed();
         return false;
@@ -82,10 +98,32 @@ class Reminders extends ChangeNotifier {
     return true;
   }
 
+  /// Android asks twice at most. After that, notifications can only be allowed in the phone's settings.
+  void openSettings() {
+    _inSettings = true;
+    Native.notificationSettings();
+  }
+
+  /// The student is back in the app. Whoever has just allowed the notifications wants the reminder on.
+  Future<void> resumed() async {
+    if (!on && !_inSettings) return;
+    await _check();
+    if (_inSettings && _allowed) await enable(hour, minute);
+    _inSettings = false;
+  }
+
+  Future<void> _check() async {
+    if (!supported) return;
+    final allowed = await _android?.areNotificationsEnabled() ?? true;
+    if (allowed == _allowed) return;
+    _allowed = allowed;
+    notifyListeners();
+  }
+
   Future<void> disable() async {
     on = false;
     _changed();
-    if (_ready) await _plugin.cancelAll();
+    await schedule();
   }
 
   void _changed() {
@@ -101,8 +139,12 @@ class Reminders extends ChangeNotifier {
   Future<void> _schedule() async {
     if (!_ready) return;
     try {
-      await _plugin.cancelAll();
-      if (!on) return;
+      // Android may close the app at any moment, also in the middle of this. What is planned therefore stays
+      // until its replacement is set. Deleting everything first could leave the student without reminders.
+      final wanted = on ? upcoming() : const <PlannedReminder>[];
+      for (final id in (await _known()).difference({for (final r in wanted) r.id})) {
+        await _plugin.cancel(id);
+      }
       final details = NotificationDetails(
         android: AndroidNotificationDetails(
           'study',
@@ -112,7 +154,7 @@ class Reminders extends ChangeNotifier {
           styleInformation: const BigTextStyleInformation(''),
         ),
       );
-      for (final r in upcoming()) {
+      for (final r in wanted) {
         await _plugin.zonedSchedule(
           r.id,
           r.title,
@@ -124,6 +166,15 @@ class Reminders extends ChangeNotifier {
         );
       }
     } catch (_) {}
+  }
+
+  /// The notifications that are planned, or still shown on the phone.
+  Future<Set<int>> _known() async {
+    final ids = {for (final p in await _plugin.pendingNotificationRequests()) p.id};
+    try {
+      ids.addAll({for (final a in await _plugin.getActiveNotifications()) a.id}.whereType<int>());
+    } catch (_) {}
+    return ids;
   }
 
   /// What will be shown in the next two weeks.
@@ -139,13 +190,13 @@ class Reminders extends ChangeNotifier {
       final day = addDays(today, i), when = at(day, hour, minute);
       if (!when.isAfter(now) || (i == 0 && streak.doneToday)) continue;
       final (title, body) = day == rescue ? _lost() : _daily(day, i);
-      out.add(PlannedReminder(100 + i, when, title, body));
+      out.add(PlannedReminder(when, title, body));
     }
     // The evening message only makes sense on the next day that can break the streak.
     if (streak.current > 0) {
       final late = hour * 60 + minute >= 19 * 60 + 30;
       final when = late ? at(broken, 22, 0) : at(broken, 20, 45);
-      if (when.isAfter(now)) out.add(PlannedReminder(200, when, _danger().$1, _danger().$2));
+      if (when.isAfter(now)) out.add(PlannedReminder(when, _danger().$1, _danger().$2, warning: true));
     }
     return out..sort((a, b) => a.at.compareTo(b.at));
   }

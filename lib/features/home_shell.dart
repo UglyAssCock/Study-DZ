@@ -55,6 +55,7 @@ class _HomeShellState extends State<HomeShell> {
       );
       if (leave != true) return;
     }
+    await app.store.flush(); // the app is closed at once, even in the middle of a save
     await SystemNavigator.pop();
   }
 
