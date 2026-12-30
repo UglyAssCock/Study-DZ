@@ -51,13 +51,14 @@ class _PlanSetupPageState extends State<PlanSetupPage> {
             if (more != null) Text(more, style: TextStyle(fontSize: 14, height: 1.45, fontWeight: FontWeight.w500, color: look.soft)),
           ]),
         );
+    final title = levelOf(_level).hasStreams ? app.tr('السنة والشعبة', 'Année et filière', 'Year and stream') : app.tr('السنة', 'Année', 'Year');
     return Scaffold(
       appBar: AppBar(title: Text(app.planner.exists ? app.tr('تعديل الخطة', 'Modifier le plan', 'Edit the plan') : app.tr('خطة جديدة', 'Nouveau plan', 'New plan'))),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
-        heading(app.tr('السنة والشعبة', 'Année et filière', 'Year and stream')),
+        heading(title),
         Pop(
           onTap: () async {
-            final r = await pickLevel(context, level: _level, stream: _stream, title: app.tr('السنة والشعبة', 'Année et filière', 'Year and stream'));
+            final r = await pickLevel(context, level: _level, stream: _stream, title: title);
             if (r == null || !mounted) return;
             setState(() {
               _level = r.$1;

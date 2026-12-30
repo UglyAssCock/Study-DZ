@@ -9,6 +9,7 @@ import 'package:study_dz/data/plan.dart';
 import 'package:study_dz/data/study_file.dart';
 import 'package:study_dz/features/home_shell.dart';
 import 'package:study_dz/features/viewer.dart';
+import 'package:study_dz/ui/widgets.dart';
 
 import 'support.dart';
 
@@ -252,6 +253,34 @@ void main() {
     await t.tap(find.text('Confirm'));
     await settle(t);
     expect((a.settings.level, a.settings.stream), ('4AM', ''));
+  });
+
+  testWidgets('only students who have a stream read about one', (t) async {
+    mockAndroid(t);
+    final word = RegExp(r'شعبت|والشعبة|filière|stream');
+    for (final (level, stream) in [('4AM', ''), ('5AP', ''), ('3AS', 'SE')]) {
+      for (final lang in ['ar', 'fr', 'en']) {
+        final a = testApp(setUp: (a) => a.settings.update((s) => s..lang = lang..level = level..stream = stream..onboarded = true));
+        await pumpApp(t, a);
+        final seen = <String>[];
+        void look() => seen.addAll([for (final w in t.widgetList<Text>(find.textContaining(word))) w.data ?? '']);
+        look();
+        for (var i = 0; i < 4; i++) {
+          await t.tap(find.byType(PopButton).last); // through the guide
+          await settle(t);
+          look();
+        }
+        a.tab.value = 2;
+        await settle(t);
+        look();
+        await t.tap(find.byType(PopButton).last);
+        await settle(t);
+        look();
+        expect(find.textContaining(RegExp(r'^(السنة|Année|Year)')), findsWidgets, reason: 'the plan is being set up');
+        expect(seen, stream.isEmpty ? isEmpty : hasLength(greaterThan(3)), reason: '$level $lang');
+        await t.pumpWidget(const SizedBox.shrink()); // the next student opens the app anew
+      }
+    }
   });
 
   test('links lead to the pages of Study DZ', () {

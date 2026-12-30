@@ -32,13 +32,13 @@ class _GuideState extends State<_Guide> {
 
   @override
   Widget build(BuildContext context) {
-    final app = App.of(context), look = Look.of(context);
+    final app = App.of(context), look = Look.of(context), stream = app.settings.stream.isNotEmpty;
     final slides = <(Widget, String, String)>[
       (
         const Fennec(size: 120, mood: Mood.cheer),
         app.tr('كل ما يخص سنتك في مكان واحد', 'Toute ton année au même endroit', 'Your whole year in one place'),
         app.tr(
-          'صفحة «سنتي» تفتح على مستواك وشعبتك: خطة اليوم، آخر ملف قرأته، والعد التنازلي للامتحان.',
+          'صفحة «سنتي» تفتح على مستواك${stream ? ' وشعبتك' : ''}: خطة اليوم، آخر ملف قرأته، والعد التنازلي للامتحان.',
           '« Mon année » s\'ouvre sur ton niveau : plan du jour, dernier fichier lu et compte à rebours.',
           '"My year" opens on your own level: today\'s plan, the last file you read and the exam countdown.',
         ),
@@ -56,9 +56,9 @@ class _GuideState extends State<_Guide> {
         const _GuideIcon(Icons.local_fire_department_rounded, Brand.ember),
         app.tr('خطة تناسبك وسلسلة أيام', 'Un plan pour toi et une série de jours', 'A plan for you and a daily streak'),
         app.tr(
-          'اختر شعبتك وأيامك، وتصلك خطة اليوم والأسبوع والشهر. حقق هدفك كل يوم لتكبر سلسلتك 🔥',
-          'Choisis ta filière et tes jours : ton plan du jour, de la semaine et du mois est prêt. Atteins ton objectif chaque jour 🔥',
-          'Choose your stream and days to get a plan for the day, week and month. Reach your goal every day to grow your streak 🔥',
+          'اختر ${stream ? 'شعبتك وأيامك' : 'أيام مراجعتك'}، وتصلك خطة اليوم والأسبوع والشهر. حقق هدفك كل يوم لتكبر سلسلتك 🔥',
+          'Choisis ${stream ? 'ta filière et ' : ''}tes jours : ton plan du jour, de la semaine et du mois est prêt. Atteins ton objectif chaque jour 🔥',
+          'Choose your ${stream ? 'stream and ' : ''}days to get a plan for the day, week and month. Reach your goal every day to grow your streak 🔥',
         ),
       ),
       (

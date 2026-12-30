@@ -277,7 +277,7 @@ class _PlanInvite extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = App.of(context);
+    final app = App.of(context), stream = app.settings.stream.isNotEmpty;
     return _Pad(Pop(
       onTap: () async {
         await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PlanSetupPage()));
@@ -291,7 +291,9 @@ class _PlanInvite extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(app.tr('أنشئ خطة مراجعتك', 'Crée ton plan de révision', 'Create your study plan'),
                 style: const TextStyle(fontSize: 18.5, height: 1.3, fontWeight: FontWeight.w800, color: Colors.white)),
-            Text(app.tr('خطة اليوم والأسبوع والشهر حسب شعبتك', 'Jour, semaine et mois, selon ta filière', 'Day, week and month, for your stream'),
+            Text(
+                app.tr('خطة اليوم والأسبوع والشهر حسب ${stream ? 'شعبتك' : 'سنتك'}', 'Jour, semaine et mois, selon ${stream ? 'ta filière' : 'ton année'}',
+                    'Day, week and month, for your ${stream ? 'stream' : 'year'}'),
                 style: const TextStyle(fontSize: 14.5, height: 1.4, fontWeight: FontWeight.w500, color: Colors.white)),
           ]),
         ),

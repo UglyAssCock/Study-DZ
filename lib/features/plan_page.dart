@@ -65,7 +65,7 @@ class _NoPlan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = App.of(context), look = Look.of(context);
+    final app = App.of(context), look = Look.of(context), stream = app.settings.stream.isNotEmpty;
     return Scaffold(
       appBar: AppBar(title: Text(app.tr('خطتي', 'Mon plan', 'My plan'))),
       body: Center(
@@ -79,9 +79,9 @@ class _NoPlan extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               app.tr(
-                'اختر سنتك وشعبتك وأيامك، وتحصل على مهام اليوم والأسبوع والشهر. المواد ذات المعامل الكبير تتكرر أكثر، وعند اقتراب الاختبارات تزيد التمارين.',
-                'Choisis ton année, ta filière et tes jours : tu obtiens les tâches du jour, de la semaine et du mois. Les gros coefficients reviennent plus souvent, et les exercices augmentent avant les examens.',
-                'Choose your year, stream and days to get tasks for the day, week and month. Bigger coefficients come up more often, and practice increases before exams.',
+                'اختر سنتك${stream ? ' وشعبتك' : ''} وأيامك، وتحصل على مهام اليوم والأسبوع والشهر. المواد ذات المعامل الكبير تتكرر أكثر، وعند اقتراب الاختبارات تزيد التمارين.',
+                'Choisis ton année${stream ? ', ta filière' : ''} et tes jours : tu obtiens les tâches du jour, de la semaine et du mois. Les gros coefficients reviennent plus souvent, et les exercices augmentent avant les examens.',
+                'Choose your year${stream ? ', stream' : ''} and days to get tasks for the day, week and month. Bigger coefficients come up more often, and practice increases before exams.',
               ),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 15.5, height: 1.6, fontWeight: FontWeight.w500, color: look.soft),
