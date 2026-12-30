@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 */2 * * *'
   push:
+    # The harvester always pushes to main, so other branches must not start it.
+    branches: [main]
     paths:
       - 'links.txt'
       - '.github/workflows/auto_import.yml'
@@ -28,6 +30,7 @@ permissions:
 
 jobs:
   harvest-study-sites:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
