@@ -70,9 +70,11 @@ class Look extends ThemeExtension<Look> {
 /// The lower edge of a raised button or card.
 Color edgeOf(Color c) => HSLColor.fromColor(c).withLightness((HSLColor.fromColor(c).lightness * .72).clamp(0, 1)).toColor();
 
-/// Fonts for characters that Baloo does not have, such as emoji. Android finds them by itself, so this
-/// is only filled by the tests.
-List<String> extraFonts = const [];
+/// The emoji of the app, so that they look the same everywhere: old phones do not know the newer ones, and
+/// Android 7 shows none. The file only holds the signs that the app uses. For a new one, open
+/// https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text= followed by all the signs, download the font
+/// it names and convert it to ttf (a test checks that none is missing).
+const symbolFonts = ['Symbols'];
 
 ThemeData buildTheme(Look look) {
   final scheme = ColorScheme.fromSeed(
@@ -90,7 +92,7 @@ ThemeData buildTheme(Look look) {
     useMaterial3: true,
     colorScheme: scheme,
     fontFamily: 'Baloo',
-    fontFamilyFallback: extraFonts,
+    fontFamilyFallback: symbolFonts,
     scaffoldBackgroundColor: look.page,
     splashFactory: InkSparkle.splashFactory,
   );
@@ -135,6 +137,13 @@ ThemeData buildTheme(Look look) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
       titleTextStyle: TextStyle(fontFamily: 'Baloo', fontSize: 20, fontWeight: FontWeight.w800, color: look.ink),
       contentTextStyle: TextStyle(fontFamily: 'Baloo', fontSize: 15.5, height: 1.5, fontWeight: FontWeight.w500, color: look.ink),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: look.card,
+      surfaceTintColor: Colors.transparent,
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: look.line, width: 2)),
+      labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: 'Baloo', fontSize: 15.5, fontWeight: FontWeight.w700, color: look.ink)),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

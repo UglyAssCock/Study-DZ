@@ -118,6 +118,17 @@ class SchoolCalendar extends ChangeNotifier {
     return switch (today.month) { >= 9 && <= 12 => 1, 1 || 2 || 3 => 2, _ => 3 };
   }
 
+  /// The term whose marks the student is getting. They come back in the weeks after the exams, so a term
+  /// stays for a month after its exams began.
+  int marksTermOf(String level, DateTime today) {
+    for (final e in events) {
+      if (e.kind != 'term_exam' || e.term == 0 || !e.concerns(level)) continue;
+      final days = daysBetween(e.start, dayOf(today));
+      if (days >= 0 && days <= 30) return e.term;
+    }
+    return termOf(level, today);
+  }
+
   List<SchoolEvent> inMonth(String level, int year, int month) {
     final first = DateTime(year, month), last = DateTime(year, month + 1, 0);
     return events.where((e) => e.concerns(level) && !e.end.isBefore(first) && !e.start.isAfter(last)).toList();

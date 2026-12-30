@@ -70,13 +70,15 @@ class _CalculatorPageState extends State<CalculatorPage> {
     final (level, stream) = _other ?? (s.level, s.stream);
     final exam = officialExam(level);
     final sheets = [Sheet.term1, Sheet.term2, Sheet.term3, if (exam != null) Sheet.exam];
-    final tab = (_tab ?? app.calendar.termOf(level, app.now()) - 1).clamp(0, sheets.length);
-    final year = tab == sheets.length;
+    final tab = (_tab ?? app.calendar.marksTermOf(level, app.now()) - 1).clamp(0, sheets.length);
+    final year = tab == sheets.length, typing = Keyboard.isOpen(context);
     return ListenableBuilder(
       listenable: app.grades,
-      builder: (context, _) => GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Scaffold(
+      builder: (context, _) {
+        final live = typing && !year ? app.grades.result(level, stream, sheets[tab]) : null;
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Scaffold(
           appBar: AppBar(
             title: Text(app.tr('حاسبة المعدل', 'Ma moyenne', 'My average')),
             actions: [
@@ -96,26 +98,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
           body: Column(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: Pop(
-                onTap: () async {
-                  final r = await pickLevel(context, level: level, stream: stream, title: app.tr('احسب معدل أي مستوى', 'Calculer pour un niveau', 'Calculate for any level'));
-                  if (r != null && mounted) {
-                    setState(() {
-                      _other = r == (s.level, s.stream) ? null : r;
-                      _tab = null;
-                    });
-                  }
-                },
-                color: _violet,
-                radius: 15,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                child: Row(children: [
-                  const Icon(Icons.school_rounded, color: Colors.white, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(levelLabel(level, stream, app.lang), style: const TextStyle(fontSize: 15.5, height: 1.35, fontWeight: FontWeight.w800, color: Colors.white))),
-                  const Icon(Icons.expand_more_rounded, color: Colors.white),
-                ]),
-              ),
+              child: live?.average == null ? _levelButton(app, level, stream) : _LiveAverage(live!, maxMark(level)),
             ),
             ChipRow([
               for (final (i, sheet) in sheets.indexed)
@@ -129,11 +112,33 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   : _MarksSheet(key: ValueKey('$level|$stream|$tab'), level: level, stream: stream, sheet: sheets[tab]),
             ),
           ]),
-          bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0 ? null : const AdBanner(),
-        ),
-      ),
+          bottomNavigationBar: const AdBanner(),
+          ),
+        );
+      },
     );
   }
+
+  Widget _levelButton(App app, String level, String stream) => Pop(
+        onTap: () async {
+          final r = await pickLevel(context, level: level, stream: stream, title: app.tr('احسب معدل أي مستوى', 'Calculer pour un niveau', 'Calculate for any level'));
+          if (r != null && mounted) {
+            setState(() {
+              _other = r == (app.settings.level, app.settings.stream) ? null : r;
+              _tab = null;
+            });
+          }
+        },
+        color: _violet,
+        radius: 15,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        child: Row(children: [
+          const Icon(Icons.school_rounded, color: Colors.white, size: 22),
+          const SizedBox(width: 10),
+          Expanded(child: Text(levelLabel(level, stream, app.lang), style: const TextStyle(fontSize: 15.5, height: 1.35, fontWeight: FontWeight.w800, color: Colors.white))),
+          const Icon(Icons.expand_more_rounded, color: Colors.white),
+        ]),
+      );
 
   void _open(int i) {
     FocusScope.of(context).unfocus();
@@ -198,9 +203,8 @@ class _MarksSheet extends StatelessWidget {
     final rows = g.rows(level, stream, sheet), r = g.result(level, stream, sheet), goal = g.goal(level, stream);
     final note = _note(app);
     final need = r.filled == 0 || r.complete ? null : neededInRest(goal, r, rows, (x) => g.average(level, stream, sheet, x.subject) != null);
-    return ListView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (note != null) ...[
           _Hint(note),
@@ -224,13 +228,25 @@ class _MarksSheet extends StatelessWidget {
           PopButton(app.tr('أين أربح نقاطاً أكثر؟', 'Où gagner des points ?', 'Where can I gain points?'),
               icon: Icons.insights_rounded, color: Brand.gold, small: true, onTap: () => _report(context, app)),
         ],
-        const SizedBox(height: 14),
-        for (final row in rows) ...[
-          _SubjectMarks(level: level, stream: stream, sheet: sheet, row: row, max: max),
-          const SizedBox(height: 10),
-        ],
-        const SizedBox(height: 4),
-        _Formula(level: level, sheet: sheet),
+      ],
+    );
+    return CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      slivers: [
+        SliverPadding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 14), sliver: SteadyHeader(child: header)),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          sliver: SliverList.list(children: [
+            for (final row in rows)
+              Padding(
+                key: ValueKey(row.subject),
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _SubjectMarks(level: level, stream: stream, sheet: sheet, row: row, max: max, last: row == rows.last),
+              ),
+            const SizedBox(height: 4),
+            _Formula(level: level, sheet: sheet),
+          ]),
+        ),
       ],
     );
   }
@@ -314,6 +330,33 @@ class _Formula extends StatelessWidget {
 /// Rounded up, so the promise "you need X" is never too low.
 double _up(double v) => (v * 100 - 1e-6).ceil() / 100;
 
+String _progress(App app, GradeResult r) => r.complete
+    ? app.tr('معدلك', 'Ta moyenne', 'Your average')
+    : app.tr('معدل مؤقت: ${r.filled} من ${r.total} ${r.total > 10 ? 'مادة' : 'مواد'}', 'Provisoire : ${r.filled} sur ${r.total} matières', 'So far: ${r.filled} of ${r.total} subjects');
+
+/// The average in one line at the top of the page, because the big card is out of sight while the student types.
+class _LiveAverage extends StatelessWidget {
+  const _LiveAverage(this.result, this.max);
+  final GradeResult result;
+  final int max;
+
+  @override
+  Widget build(BuildContext context) => Pop(
+        color: gradeColor(result.average!, max),
+        radius: 15,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 24), // like the button it stands in for
+          child: Row(children: [
+            Expanded(child: Text(_progress(App.of(context), result), style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w800, color: Colors.white))),
+            const SizedBox(width: 10),
+            Text('${result.average!.toStringAsFixed(2)} / $max',
+                textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18.5, height: 1.2, fontWeight: FontWeight.w800, color: Colors.white)),
+          ]),
+        ),
+      );
+}
+
 class _ResultCard extends StatelessWidget {
   const _ResultCard({required this.result, required this.max});
   final GradeResult result;
@@ -343,10 +386,7 @@ class _ResultCard extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(
-              result.complete ? app.tr('معدلك', 'Ta moyenne', 'Your average') : app.tr('معدل مؤقت: ${result.filled} من ${result.total} ${result.total > 10 ? 'مادة' : 'مواد'}', 'Provisoire : ${result.filled} sur ${result.total} matières', 'So far: ${result.filled} of ${result.total} subjects'),
-              style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700, color: Colors.white),
-            ),
+            Text(_progress(app, result), style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w700, color: Colors.white)),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
@@ -387,11 +427,12 @@ class _ResultCard extends StatelessWidget {
 }
 
 class _SubjectMarks extends StatelessWidget {
-  const _SubjectMarks({required this.level, required this.stream, required this.sheet, required this.row, required this.max});
+  const _SubjectMarks({required this.level, required this.stream, required this.sheet, required this.row, required this.max, required this.last});
   final String level, stream;
   final Sheet sheet;
   final GradeRow row;
   final int max;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
@@ -409,6 +450,7 @@ class _SubjectMarks extends StatelessWidget {
                 },
           value: marks[part.index],
           max: max,
+          last: last && part == row.parts.last,
           onChanged: (v) => g.setMark(level, stream, sheet, s.id, part, v),
         );
     final small = TextStyle(fontSize: 13.5, height: 1.35, fontWeight: FontWeight.w500, color: look.soft);
@@ -419,6 +461,7 @@ class _SubjectMarks extends StatelessWidget {
           child: InkWell(
             onTap: row.bonus ? null : () => showSheet<void>(context, (_) => _SubjectSheet(level: level, stream: stream, sheet: sheet, subject: s.id)),
             borderRadius: BorderRadius.circular(13),
+            canRequestFocus: false, // so that the "next" key goes from mark to mark
             child: Row(children: [
               Container(
                 width: 42,
@@ -547,12 +590,15 @@ class _SubjectSheet extends StatelessWidget {
 
 /// A box for one mark. Accepts "14,5" and "14.5"; anything above the maximum turns red and is not used.
 class MarkField extends StatefulWidget {
-  const MarkField({super.key, required this.label, required this.value, required this.max, required this.onChanged, this.hint});
+  const MarkField({super.key, required this.label, required this.value, required this.max, required this.onChanged, this.hint, this.last = false});
   final String label;
   final String? hint;
   final double? value;
   final int max;
   final ValueChanged<double?> onChanged;
+
+  /// The keyboard's "next" key becomes "done".
+  final bool last;
 
   @override
   State<MarkField> createState() => _MarkFieldState();
@@ -600,7 +646,7 @@ class _MarkFieldState extends State<MarkField> {
       textAlign: TextAlign.center,
       textDirection: TextDirection.ltr,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      textInputAction: TextInputAction.next,
+      textInputAction: widget.last ? TextInputAction.done : TextInputAction.next,
       inputFormatters: [_digits, FilteringTextInputFormatter.allow(RegExp(r'[0-9.,،٫]')), LengthLimitingTextInputFormatter(5)],
       style: TextStyle(fontSize: 18, height: 1.25, fontWeight: FontWeight.w800, color: _wrong ? look.onWash(Brand.red) : look.ink),
       decoration: InputDecoration(
@@ -656,6 +702,7 @@ class _YearSheet extends StatelessWidget {
                     hint: r.average == null || typed != null ? null : r.average!.toStringAsFixed(2),
                     value: typed,
                     max: max,
+                    last: sheet == Sheet.term3,
                     onChanged: (v) => g.setTypedAverage(level, stream, sheet, v),
                   ),
                 ),

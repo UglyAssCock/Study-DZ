@@ -73,7 +73,11 @@ class _HomeShellState extends State<HomeShell> {
           child: Scaffold(
             body: IndexedStack(
               index: tab,
-              children: [for (var i = 0; i < _pages.length; i++) _built.contains(i) ? _pages[i] : const SizedBox.shrink()],
+              children: [
+                for (var i = 0; i < _pages.length; i++)
+                  // The hidden pages stand still, and the "next" key of the keyboard does not go there.
+                  TickerMode(enabled: i == tab, child: ExcludeFocus(excluding: i != tab, child: _built.contains(i) ? _pages[i] : const SizedBox.shrink())),
+              ],
             ),
             bottomNavigationBar: _NavBar(
               index: tab,
@@ -136,14 +140,17 @@ class _NavBar extends StatelessWidget {
                         child: Icon(icon, size: 25, color: i == index ? look.onWash(color) : look.soft),
                       ),
                       const SizedBox(height: 2),
-                      FitText(
-                        label,
-                        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15),
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          height: 1.3,
-                          fontWeight: i == index ? FontWeight.w800 : FontWeight.w500,
-                          color: i == index ? look.onWash(color) : look.soft,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: FitText(
+                          label,
+                          textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15),
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.3,
+                            fontWeight: i == index ? FontWeight.w800 : FontWeight.w500,
+                            color: i == index ? look.onWash(color) : look.soft,
+                          ),
                         ),
                       ),
                     ]),

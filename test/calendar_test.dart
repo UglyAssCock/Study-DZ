@@ -57,6 +57,26 @@ void main() {
       expect(cal.termOf('1AM', DateTime(2027, 9, 25)), 1);
     });
 
+    test('knows the term whose marks are coming back', () {
+      final days = {
+        DateTime(2026, 10, 1): 1,
+        DateTime(2026, 12, 6): 1,
+        DateTime(2026, 12, 30): 1, // winter holiday
+        DateTime(2027, 1, 6): 2,
+        DateTime(2027, 3, 1): 2,
+        DateTime(2027, 3, 25): 2, // spring holiday
+        DateTime(2027, 4, 5): 3,
+        DateTime(2027, 6, 1): 3,
+        DateTime(2027, 6, 30): 3,
+        DateTime(2027, 9, 25): 1,
+      };
+      for (final level in ['5AP', '4AM', '3AS']) {
+        for (final MapEntry(key: day, value: term) in days.entries) {
+          expect(cal.marksTermOf(level, day), term, reason: '$level $day');
+        }
+      }
+    });
+
     test('a broken or older file is refused and the current one stays', () {
       final c = SchoolCalendar()..use(File('assets/calendar.json').readAsStringSync());
       final n = c.events.length;

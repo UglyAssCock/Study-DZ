@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'symbol.dart';
@@ -10,6 +11,18 @@ import 'theme.dart';
 const easeOutStrong = Cubic(.23, 1, .32, 1);
 
 bool calm(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+/// Says whether the keyboard is open. Inside a tab MediaQuery cannot tell, because the page around the tab
+/// has already made room for the keyboard.
+class Keyboard extends InheritedWidget {
+  const Keyboard({super.key, required this.open, required super.child});
+  final bool open;
+
+  static bool isOpen(BuildContext context) => context.dependOnInheritedWidgetOfExactType<Keyboard>()?.open ?? false;
+
+  @override
+  bool updateShouldNotify(Keyboard old) => open != old.open;
+}
 
 /// A raised surface that sinks when pressed, like a real key.
 class Pop extends StatefulWidget {
@@ -74,6 +87,7 @@ class _PopState extends State<Pop> {
     final body = Padding(padding: EdgeInsets.only(bottom: d), child: face);
     if (widget.onTap == null) return body;
     return Semantics(
+      container: true, // otherwise a screen reader takes a whole sheet with one button for the button
       button: true,
       selected: widget.selected,
       label: widget.label,
@@ -90,6 +104,27 @@ class _PopState extends State<Pop> {
         child: body,
       ),
     );
+  }
+}
+
+/// The top of a scrolling page. When it grows or shrinks out of sight, what is below stays where it is.
+class SteadyHeader extends SliverToBoxAdapter {
+  const SteadyHeader({super.key, super.child});
+
+  @override
+  RenderSliverToBoxAdapter createRenderObject(BuildContext context) => _RenderSteadyHeader();
+}
+
+class _RenderSteadyHeader extends RenderSliverToBoxAdapter {
+  double? _height;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    final before = _height, offset = constraints.scrollOffset, now = _height = geometry!.scrollExtent;
+    if (before != null && now != before && offset > 0) {
+      geometry = SliverGeometry(scrollOffsetCorrection: math.max(now - before, -offset));
+    }
   }
 }
 

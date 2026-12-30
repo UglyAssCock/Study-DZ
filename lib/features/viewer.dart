@@ -355,21 +355,60 @@ class _ViewerPageState extends State<ViewerPage> with WidgetsBindingObserver {
                     : a.tr('لم يُحفظ الملف. تأكد من وجود مساحة كافية ثم أعد المحاولة.', 'Non enregistré. Vérifie l\'espace libre et réessaie.', 'Not saved. Check the free space and try again.'),
                 mood: Mood.worried,
               )
-            : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(a.tr('الملف محفوظ في هاتفك', 'Le fichier est enregistré', 'The file is on your phone'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 8),
-                Text(saved.place, textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 14, height: 1.5, color: Look.of(c).soft)),
-                const SizedBox(height: 16),
-                PopButton(a.tr('فتح الملف للطباعة', 'Ouvrir pour imprimer', 'Open to print'), icon: Icons.print_rounded, onTap: () async {
-                  if (!await Native.openSaved(saved.uri, mime) && c.mounted) {
-                    toast(c, a.tr('لا يوجد تطبيق لفتح هذا الملف', 'Aucune application ne peut l\'ouvrir', 'No app can open this file'));
-                  }
-                }),
-                const SizedBox(height: 10),
-                PopButton(a.tr('إرسال', 'Envoyer', 'Send'), icon: Icons.share_rounded, color: Look.of(c).card, textColor: Look.of(c).ink, onTap: () => Native.shareSaved(saved.uri, mime)),
-              ]),
+            : SavedCopyView(saved, mime),
       ),
     );
+  }
+}
+
+/// Says where the copy for printing is, and opens or sends it.
+class SavedCopyView extends StatefulWidget {
+  const SavedCopyView(this.copy, this.mime, {super.key});
+  final SavedCopy copy;
+  final String mime;
+
+  @override
+  State<SavedCopyView> createState() => _SavedCopyViewState();
+}
+
+class _SavedCopyViewState extends State<SavedCopyView> {
+  bool _noApp = false;
+
+  Future<void> _start(Future<bool> started) async {
+    final ok = await started;
+    if (mounted) setState(() => _noApp = !ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final a = App.of(context), look = Look.of(context), place = widget.copy.place, cut = place.lastIndexOf('/');
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(a.tr('الملف محفوظ في هاتفك', 'Le fichier est enregistré', 'The file is on your phone'),
+          textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 8),
+      // On two lines, because an Arabic name after Latin folders gets mixed up on one.
+      Text(place.substring(cut + 1), textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, height: 1.5)),
+      if (cut > 0)
+        Text(place.substring(0, cut), textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 14, height: 1.5, color: look.soft)),
+      const SizedBox(height: 16),
+      PopButton(a.tr('فتح الملف للطباعة', 'Ouvrir pour imprimer', 'Open to print'),
+          icon: Icons.print_rounded, onTap: () => _start(Native.openSaved(widget.copy.uri, widget.mime))),
+      const SizedBox(height: 10),
+      PopButton(a.tr('إرسال', 'Envoyer', 'Send'),
+          icon: Icons.share_rounded, color: look.card, textColor: look.ink, onTap: () => _start(Native.shareSaved(widget.copy.uri, widget.mime))),
+      if (_noApp)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              a.tr('لا يوجد في هاتفك تطبيق لفتح هذا الملف.', 'Aucune application de ton téléphone ne peut ouvrir ce fichier.', 'No app on your phone can open this file.'),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 15, height: 1.5, fontWeight: FontWeight.w700, color: look.dark ? const Color(0xFFFF9B8F) : Brand.red),
+            ),
+          ),
+        ),
+    ]);
   }
 }
 

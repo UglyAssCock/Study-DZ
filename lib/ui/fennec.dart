@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -23,16 +24,40 @@ class Fennec extends StatefulWidget {
 }
 
 class _FennecState extends State<Fennec> with SingleTickerProviderStateMixin {
+  /// Where the painter shows a blink and a move of the ear, and how long the fennec rests before each.
+  static const _moves = [(from: .395, to: .49, rest: 3400), (from: .70, to: .80, rest: 3000)];
+
   late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 5200));
+  Timer? _next;
+  int _move = 0;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    widget.alive && !calm(context) ? _c.repeat() : _c.stop();
+    _rest();
+  }
+
+  /// Waits for the next move. Nothing is drawn meanwhile: an animation that never stops empties the
+  /// battery of a weak phone. On a hidden page the fennec does not move at all.
+  void _rest() {
+    _next?.cancel();
+    if (!widget.alive || calm(context) || !TickerMode.of(context)) {
+      _c.value = 0;
+      return;
+    }
+    final m = _moves[_move];
+    _next = Timer(Duration(milliseconds: m.rest), () {
+      _move = (_move + 1) % _moves.length;
+      _c.value = m.from;
+      _c.animateTo(m.to, duration: _c.duration! * (m.to - m.from)).whenComplete(() {
+        if (mounted) _rest();
+      });
+    });
   }
 
   @override
   void dispose() {
+    _next?.cancel();
     _c.dispose();
     super.dispose();
   }

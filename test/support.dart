@@ -10,7 +10,6 @@ import 'package:study_dz/core/store.dart';
 import 'package:study_dz/data/library.dart';
 import 'package:study_dz/data/study_file.dart';
 import 'package:study_dz/main.dart';
-import 'package:study_dz/ui/theme.dart';
 
 /// Folder for pictures of the screens. Empty: the tests only check that everything fits.
 /// `flutter test test/screens_test.dart --dart-define=SHOTS=/some/folder`
@@ -24,7 +23,7 @@ final List<StudyFile> realFiles = parseLibrary(_index, _catalogue);
 
 bool _fonts = false;
 
-/// The app's own fonts, the icons and, when the computer has them, colour emoji.
+/// The app's own fonts and the icons.
 Future<void> loadFonts() async {
   if (_fonts) return;
   _fonts = true;
@@ -40,11 +39,7 @@ Future<void> loadFonts() async {
   final flutter = File(Platform.resolvedExecutable).parent.path.split('/bin/cache').first;
   final icons = File('$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) await load('MaterialIcons', [icons.path]);
-  final emoji = File('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf');
-  if (shotsDir.isNotEmpty && emoji.existsSync()) {
-    await load('Emoji', [emoji.path]);
-    extraFonts = const ['Emoji'];
-  }
+  await load('Symbols', ['assets/fonts/NotoColorEmoji-Symbols.ttf']);
 }
 
 Directory tempDir() {
@@ -93,7 +88,7 @@ Future<void> pumpApp(WidgetTester t, App app, {Phone phone = normalPhone}) async
   await settle(t);
 }
 
-/// Lets animations finish. The mascot never stops moving, so pumpAndSettle cannot be used.
+/// Lets animations finish. The mascot moves again and again, so pumpAndSettle cannot be used.
 Future<void> settle(WidgetTester t) async {
   for (var i = 0; i < 12; i++) {
     await t.pump(const Duration(milliseconds: 100));

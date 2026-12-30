@@ -203,7 +203,7 @@ void main() {
         }
         await open('4AM', '');
         final english = find.text(app.tr('اللغة الإنجليزية', 'Anglais', 'English'));
-        await t.scrollUntilVisible(english, 200, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
+        await t.scrollUntilVisible(english, 200, scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first);
         await t.ensureVisible(english);
         await settle(t);
         await t.tap(english);
@@ -325,7 +325,8 @@ void main() {
         mockAndroid(t, answers: {
           'openPdf': (_) => {'pages': 3, 'width': 595, 'height': 842},
           'renderPage': (a) => pages.isEmpty ? whitePage : pages[a!['page']! as int].readAsBytesSync(),
-          'saveToDownloads': (_) => {'uri': 'content://x/1', 'place': 'Download/StudyDZ/اختبار.pdf'},
+          'saveToDownloads': (_) => {'uri': 'content://x/1', 'place': 'Download/StudyDZ/اختبار الفصل الأول - الرياضيات - 3AS.pdf'},
+          'openSaved': (_) => false,
         });
         await pumpApp(t, app, phone: l.phone);
         openFile(t.element(find.byType(Scaffold).first), file, task: task);
@@ -335,8 +336,15 @@ void main() {
         await shot(t, '${l.name}/viewer');
         await t.tap(find.byTooltip(app.tr('حفظ نسخة للطباعة', 'Enregistrer pour imprimer', 'Save a copy to print')));
         await settle(t);
-        await t.tap(find.text(app.tr('شاهد الإعلان واحفظ', 'Voir la pub et enregistrer', 'Watch the ad and save')));
+        // A screen reader has to find the button apart from the text of the sheet.
+        final watch = app.tr('شاهد الإعلان واحفظ', 'Voir la pub et enregistrer', 'Watch the ad and save');
+        expect(find.bySemanticsLabel(watch), findsOneWidget);
+        await t.tap(find.text(watch));
         await settle(t);
+        expect(find.text('اختبار الفصل الأول - الرياضيات - 3AS.pdf'), findsOneWidget);
+        await t.tap(find.text(app.tr('فتح الملف للطباعة', 'Ouvrir pour imprimer', 'Open to print')));
+        await settle(t);
+        expect(find.textContaining(app.tr('لا يوجد في هاتفك تطبيق', 'Aucune application', 'No app on your phone')), findsOneWidget);
         await shot(t, '${l.name}/viewer_saved');
       });
 

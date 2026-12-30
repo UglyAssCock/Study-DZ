@@ -59,13 +59,17 @@ class _AdBannerState extends State<AdBanner> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (ad == null || !_loaded || !App.of(context).ads.policy.banners) return const SizedBox.shrink();
+    // Never above the keyboard, where it would be tapped by mistake. The ad is kept for when the keyboard closes.
+    if (ad == null || !_loaded || Keyboard.isOpen(context) || !App.of(context).ads.policy.banners) return const SizedBox.shrink();
     return SafeArea(
       top: false,
       child: SizedBox(
         width: double.infinity,
         height: ad.size.height.toDouble(),
-        child: Center(child: SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad))),
+        // An ad that nobody sees, on a hidden tab, must not run.
+        child: TickerMode.of(context)
+            ? Center(child: SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad)))
+            : null,
       ),
     );
   }

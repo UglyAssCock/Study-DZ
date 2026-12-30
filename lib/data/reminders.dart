@@ -29,6 +29,13 @@ class Reminders extends ChangeNotifier {
     hour = m['hour'] as int? ?? 18;
     minute = m['minute'] as int? ?? 0;
     _app.store.register('reminders', () => {'on': on, 'hour': hour, 'minute': minute});
+    // Reaching the goal cancels tonight's warning at once, even while the student goes on reading.
+    var done = _app.streak.doneToday;
+    _app.streak.addListener(() {
+      if (_app.streak.doneToday == done) return;
+      done = !done;
+      schedule();
+    });
   }
 
   static const days = 14;
@@ -44,14 +51,17 @@ class Reminders extends ChangeNotifier {
     try {
       await _plugin.initialize(
         const InitializationSettings(android: AndroidInitializationSettings('ic_stat_flame')),
-        onDidReceiveNotificationResponse: (_) => _app.tab.value = 2,
+        onDidReceiveNotificationResponse: (_) => _open(),
       );
       _ready = true;
       final launch = await _plugin.getNotificationAppLaunchDetails();
-      if (launch?.didNotificationLaunchApp ?? false) _app.tab.value = 2;
+      if (launch?.didNotificationLaunchApp ?? false) _open();
       await schedule();
     } catch (_) {}
   }
+
+  /// A tapped notification leads to today's tasks, or to the last documents when there is no plan.
+  void _open() => _app.tab.value = _app.planner.exists ? 2 : 0;
 
   /// Turns the reminders on. False when the student refuses Android's permission.
   Future<bool> enable(int h, int m) async {

@@ -10,12 +10,16 @@ import 'core/app.dart';
 import 'features/home_shell.dart';
 import 'features/onboarding.dart';
 import 'ui/theme.dart';
+import 'ui/widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks(const ['Baloo Bhaijaan 2'], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    final licence = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Baloo Bhaijaan 2'], licence);
+    // The same licence, under Google's copyright line.
+    yield LicenseEntryWithLineBreaks(const ['Noto Color Emoji'], 'Copyright 2022 Google Inc.${licence.substring(licence.indexOf('\n'))}');
   });
   final app = await App.open();
   runApp(StudyDzApp(app));
@@ -91,7 +95,10 @@ class _StudyDzAppState extends State<StudyDzApp> with WidgetsBindingObserver {
               locale: s.lang == 'ar' ? const Locale('ar', 'DZ') : Locale(s.lang),
               supportedLocales: const [Locale('ar', 'DZ'), Locale('fr'), Locale('en')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
-              builder: (context, child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child!),
+              builder: (context, child) => Keyboard(
+                open: MediaQuery.viewInsetsOf(context).bottom > 0,
+                child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child!),
+              ),
               home: s.onboarded ? const HomeShell() : const OnboardingPage(),
             );
           },

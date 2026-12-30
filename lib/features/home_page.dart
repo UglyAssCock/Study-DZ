@@ -16,6 +16,7 @@ import '../ui/widgets.dart';
 import 'file_tile.dart';
 import 'levels.dart';
 import 'official_page.dart';
+import 'plan_setup.dart';
 import 'plan_widgets.dart';
 import 'rewards.dart';
 import 'saved_page.dart';
@@ -278,7 +279,10 @@ class _PlanInvite extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = App.of(context);
     return _Pad(Pop(
-      onTap: () => app.tab.value = 2,
+      onTap: () async {
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PlanSetupPage()));
+        if (app.planner.exists) app.tab.value = 2; // to see the new plan
+      },
       color: Brand.ember,
       child: Row(children: [
         const Icon(Icons.event_available_rounded, size: 40, color: Colors.white),
