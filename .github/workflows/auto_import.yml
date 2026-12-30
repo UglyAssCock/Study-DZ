@@ -156,6 +156,9 @@ jobs:
               sci_4 = ["se", "mt", "tm", "ge"]
               lit_2 = ["lp", "le"]
 
+              if level == "bac" and subject == "hisgeo":
+                  # In the real exam management, philosophy and languages each have their own paper.
+                  return ["se", "mt", "tm"] if current_stream in ["se", "mt", "tm"] else [current_stream]
               if level in ["bac", "3as"]:
                   if subject in ["islamic", "amazigh"]:
                       return all_6
@@ -469,6 +472,14 @@ jobs:
 
               if is_all_branches:
                   return all_6
+
+              if archive_type == "bac" and subject == "hisgeo":
+                  # In the real exam management, philosophy and languages each have their own paper.
+                  own = [s for s in ["ge", "lp", "le"] if s in explicit]
+                  if any(s in explicit for s in ["se", "mt", "tm"]) or (is_all_sci and not own):
+                      return ["se", "mt", "tm"] + own
+                  if own:
+                      return own
 
               if subject in ["arabic", "french", "english", "hisgeo"]:
                   if any(s in explicit for s in lit_2) or is_all_lit:

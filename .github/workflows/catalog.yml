@@ -19,7 +19,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /tools/catalog/
+            /tools/
             /files/index.txt
             /files/catalog.txt
 
@@ -30,13 +30,15 @@ jobs:
           pip install -r tools/catalog/requirements.txt
 
       - name: Read the new PDFs
-        run: python3 tools/catalog/update.py
+        run: |
+          python3 tools/catalog/update.py
+          python3 tools/library/prints.py
 
       - name: Save the catalogue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add files/catalog.txt
+          git add files/catalog.txt tools/library/prints.txt
           git diff --cached --quiet || git commit -m "Describe new documents"
           git pull --rebase
           git push

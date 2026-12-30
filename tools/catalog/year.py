@@ -1,9 +1,12 @@
 """Finds the school year of a paper."""
+import datetime
 import re
 
 from text import clean, fold
 
-FIRST, LAST = 2004, 2026  # 2026 stands for 2026/2027
+# The school year begins in September. 2026 stands for 2026/2027.
+_TODAY = datetime.date.today()
+FIRST, LAST = 2004, _TODAY.year - (_TODAY.month < 9)
 _NUM = r'(?<!\d)(\d{4})(?!\d)'
 _PAIR = re.compile(r'(?<!\d)(\d{4})\s*[/\\\-–—_.,:|]?\s*(\d{4})(?!\d)')
 _SHORT = re.compile(r'(?<!\d)(20\d\d)\s*[/\\\-–—]\s*(\d\d)(?![\d/\-])')

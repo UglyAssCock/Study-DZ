@@ -19,8 +19,11 @@ Each screen has its own file in `lib/features`.
 
 ## Adding documents
 
-1. Import the PDFs as before (`links.txt`).
-2. **Actions → describe-new-documents → Run workflow** reads the topic, year, school and solution of the new ones.
+From a link to a library: [tools/library/README.md](tools/library/README.md). It downloads the documents, compares them
+with everything that is there already, and gives them the right names.
+
+PDFs put into `files` by hand or by the importer (**Actions → master-5-sites-harvester**, field `extra_url`) appear in the
+app too. **Actions → describe-new-documents → Run workflow** then reads their topic, year, school and solution.
 
 ## Releasing a new version
 
@@ -42,6 +45,10 @@ flutter test
 flutter run
 ```
 
-`flutter test test/screens_test.dart --dart-define=SHOTS=/some/folder` saves a picture of every screen.
+- `flutter run --dart-define=BRANCH=some-branch` reads the documents of that branch instead of `main`.
+- `flutter run` always shows Google's test ads. `flutter build apk --dart-define=TEST_ADS=true` does the same for an APK:
+  never tap real ads yourself.
+- `flutter test test/screens_test.dart --dart-define=SHOTS=/some/folder` saves a picture of every screen.
+
 `test/data/eddirasa.txt` holds marks and the averages that the calculators of eddirasa.com gave for them: when a
 coefficient really changes, these lines have to change too.

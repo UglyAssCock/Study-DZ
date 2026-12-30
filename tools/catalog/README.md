@@ -19,7 +19,9 @@ Only new PDFs are read, about 3 seconds each.
 ## Correcting something
 
 - `fixes.txt`: a PDF filed under the wrong subject, level, term or kind, a damaged PDF to hide.
-- `titles.txt`: the title of a lesson, a summary or a book.
+- `titles.txt`: the title of a lesson, a summary or a book. For an official paper the line is shown in place of its
+  topics, for example the page on which each branch of technology starts. When a document has several copies, the line
+  belongs to the first one.
 - `topics_*.txt`: the words that make a topic, for each subject and level.
 
 Then run `python3 tools/catalog/update.py NAME` with the file names (without folder and `.pdf`) to read again.
