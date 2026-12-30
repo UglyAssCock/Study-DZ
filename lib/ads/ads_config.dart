@@ -1,30 +1,34 @@
 import 'package:flutter/foundation.dart';
 
-/// Every number that decides how often ads appear. Smaller limits mean fewer ads and less income.
+/// Every number that decides how often ads appear. Fewer ads mean less income.
 class AdsConfig {
-  /// Banners at the bottom of the library and calculator screens.
+  /// Banner at the bottom of the pages. There is none during the first set-up or under an open document.
   static const banners = true;
 
-  /// A full-screen ad can only appear when a document is closed, and only when all of these allow it.
-  static const documentsBetweenFullScreen = 3;
-  static const minutesBetweenFullScreen = 5;
-  static const fullScreenPerDay = 6;
+  /// Full-screen ad when the app starts. The start screen waits this long for it, then the app opens
+  /// without it. 0 turns it off.
+  static const startSeconds = 5;
 
-  /// The same limit for primary and middle school. 0 turns them off for children.
-  static const fullScreenPerDayChildren = 2;
+  /// The same ad when the student comes back after this long in another app, unless a document is open.
+  /// 0 turns it off.
+  static const minutesAway = 10;
 
-  /// No full-screen ads during a student's first hours with the app.
-  static const quietFirstHours = 24;
+  /// One full-screen ad per document: when it opens or, if none was ready, when it is closed.
+  static const documents = true;
 
-  /// "Welcome back" ad (high school only): at most one in this many hours, and only after the app has
-  /// been in the background for a while. 0 turns it off.
-  static const hoursBetweenAppOpen = 24;
-  static const minutesAwayBeforeAppOpen = 30;
+  /// Full-screen ad the first time the calculator is opened after the app has started.
+  static const calculator = true;
+
+  /// Shortest time between two full-screen ads.
+  static const secondsBetween = 30;
 
   /// Length of the ad-free session a student can win by watching one ad, and how long it can become
   /// when they choose to watch another one before it ends.
   static const adFreeMinutes = 60;
   static const adFreeMaxMinutes = 180;
+
+  /// How long a student waits for the ad of a reward. If none comes, the reward is given without it.
+  static const rewardSeconds = 8;
 
   /// Google's test ads: always in debug builds, and in `flutter build apk --dart-define=TEST_ADS=true`.
   /// Use such a build on your own phone, because tapping your own real ads can get the account banned.

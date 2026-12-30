@@ -104,9 +104,9 @@ class PrivacyPage extends StatelessWidget {
         Icons.campaign_rounded,
         app.tr('الإعلانات', 'Publicités', 'Ads'),
         app.tr(
-          'التطبيق مجاني بفضل إعلانات Google AdMob. قد تجمع Google معلومات عن الجهاز مثل عنوان IP ومعرّفات الجهاز والتفاعل مع الإعلانات. كل الإعلانات محددة بفئة «مناسب للجميع». في الابتدائي والمتوسط نطلب من Google معاملة المستعمل كطفل، بدون إعلانات مخصصة حسب الاهتمامات. وفي الثانوي تظهر استمارة الموافقة حيث يفرضها القانون.',
-          'L\'application est gratuite grâce à Google AdMob. Google peut collecter des informations sur l\'appareil : adresse IP, identifiants de l\'appareil et interactions avec les publicités. Toutes les publicités sont limitées à la catégorie « tout public ». Pour le primaire et le moyen, nous demandons à Google de traiter l\'utilisateur comme un enfant, sans publicité personnalisée. Au lycée, un formulaire de consentement s\'affiche là où la loi l\'exige.',
-          'The app is free thanks to Google AdMob. Google may collect device information such as the IP address, device identifiers and interactions with ads. All ads are limited to the "general audiences" rating. For primary and middle school we ask Google to treat the user as a child, without personalised ads. In high school a consent form appears where the law requires it.',
+          'التطبيق مجاني بفضل إعلانات Google AdMob. تجمع Google معلومات مثل عنوان IP ومعرّف الإعلانات في الهاتف والتفاعل مع الإعلانات، وقد تستعملها لاختيار الإعلانات التي تظهر. يمكنك حذف معرّف الإعلانات أو إيقاف الإعلانات المخصصة من إعدادات الهاتف: Google ثم الإعلانات.',
+          'L\'application est gratuite grâce aux publicités Google AdMob. Google collecte des informations comme l\'adresse IP, l\'identifiant publicitaire du téléphone et les interactions avec les publicités, et peut s\'en servir pour choisir celles qui s\'affichent. Tu peux supprimer cet identifiant ou désactiver la personnalisation dans les réglages du téléphone : Google, puis Annonces.',
+          'The app is free thanks to Google AdMob ads. Google collects information such as the IP address, the phone\'s advertising ID and interactions with ads, and may use it to choose which ads appear. You can delete that ID or turn off personalised ads in the phone settings: Google, then Ads.',
         ),
       ),
       (

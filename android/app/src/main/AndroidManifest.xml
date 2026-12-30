@@ -21,9 +21,12 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-7333057565331280~9422146056"/>
-        <!-- Google's ad library must not measure anything before the student has chosen a level. -->
+        <!-- Ads are prepared in the background, so that the app does not freeze on a weak phone. -->
         <meta-data
-            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
             android:value="true"/>
 
         <activity

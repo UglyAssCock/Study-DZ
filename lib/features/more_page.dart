@@ -112,7 +112,6 @@ class MorePage extends StatelessWidget {
             trailing: ExcludeSemantics(child: IgnorePointer(child: Switch(value: s.confirmExit, onChanged: (_) {}))),
           ),
           _Row(Icons.offline_pin_rounded, app.tr('الملفات المحفوظة في هاتفي', 'Fichiers hors ligne', 'Files on my phone'), () => openPage(context, const SavedPage(tab: 2))),
-          if (app.ads.privacyOptions) _Row(Icons.privacy_tip_rounded, app.tr('خيارات خصوصية الإعلانات', 'Choix de confidentialité des pubs', 'Ad privacy options'), app.ads.showPrivacyOptions),
         ]),
         title(app.tr('المساعدة', 'Aide', 'Help')),
         _Rows([

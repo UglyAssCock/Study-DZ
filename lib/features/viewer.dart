@@ -18,18 +18,20 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'celebrate.dart';
 
-/// Opens a document. When it is closed, the student sees the "goal reached" screen if there is one to
-/// show; otherwise an ad may appear, if the limits allow it.
+/// Opens a document, with a full-screen ad over it if one is ready. When it is closed, the student sees the
+/// "goal reached" screen if there is one to show, or the ad that was not ready before.
 Future<void> openFile(BuildContext context, StudyFile file, {PlanTask? task}) async {
   final nav = Navigator.of(context), app = App.read(context);
   StudyResult? result;
   app.reading++;
-  await nav.push(MaterialPageRoute<void>(builder: (_) => ViewerPage(file, task: task, onStudied: (r) => result = r)));
+  final closed = nav.push(MaterialPageRoute<void>(builder: (_) => ViewerPage(file, task: task, onStudied: (r) => result = r)));
+  final hadAd = app.ads.documentOpened();
+  await closed;
   app.reading--;
   app.progress.refresh();
   if (result?.goalReached ?? false) {
     if (nav.mounted) await celebrate(nav.context, result!);
-  } else {
+  } else if (!hadAd) {
     app.ads.documentClosed();
   }
 }

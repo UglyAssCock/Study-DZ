@@ -118,7 +118,6 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     : _MarksSheet(key: ValueKey('$level|$stream|$tab'), level: level, stream: stream, sheet: sheets[tab]),
               ),
             ]),
-            bottomNavigationBar: const AdBanner(),
           ),
         );
       },

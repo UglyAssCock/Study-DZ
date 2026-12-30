@@ -54,6 +54,15 @@ class Native {
   static Future<bool> rateApp() => _ok('rateApp');
   static Future<bool> notificationSettings() => _ok('notificationSettings');
 
+  /// The phone is connected to something. True when Android cannot tell.
+  static Future<bool> online() async {
+    try {
+      return await channel.invokeMethod<bool>('online') ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
   static Future<bool> _ok(String method, [Map<String, Object?>? args]) async {
     try {
       return await channel.invokeMethod<bool>(method, args) ?? false;

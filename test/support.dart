@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:study_dz/ads/ad_source.dart';
 import 'package:study_dz/core/app.dart';
 import 'package:study_dz/core/store.dart';
 import 'package:study_dz/data/library.dart';
@@ -48,13 +50,87 @@ Directory tempDir() {
   return d;
 }
 
-/// The whole app on a fixed date, without network or Android.
-App testApp({DateTime? now, Directory? dir, void Function(App app)? setUp, bool files = true}) {
-  final app = App(Store(dir ?? tempDir()), now: () => now ?? DateTime(2026, 12, 29, 17, 20));
+/// The whole app without network or Android, on a fixed date or with a [clock] that moves.
+App testApp({DateTime? now, DateTime Function()? clock, Directory? dir, void Function(App app)? setUp, bool files = true, AdSource? ads}) {
+  final app = App(Store(dir ?? tempDir()), now: clock ?? () => now ?? DateTime(2026, 12, 29, 17, 20), adSource: ads ?? FakeAds(supported: false));
   app.calendar.use(File('assets/calendar.json').readAsStringSync());
   if (files) app.library.setFiles(realFiles);
   setUp?.call(app);
   return app;
+}
+
+/// Ads without Google: they arrive after [wait], and the test closes them.
+class FakeAds extends AdSource {
+  FakeAds({this.supported = true, this.connected = true, this.wait = Duration.zero, this.none = false});
+
+  @override
+  final bool supported;
+  bool connected, none;
+  Duration wait;
+
+  /// What was asked for, what covered the screen, and what covers it now.
+  final asked = <AdKind>[], shown = <AdKind>[];
+  FakeAd? open;
+  int banners = 0;
+
+  @override
+  Future<void> start() async {}
+
+  @override
+  Future<bool> online() async => connected;
+
+  @override
+  Future<FullAd?> load(AdKind kind) async {
+    asked.add(kind);
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
+    return none || !connected ? null : FakeAd(this, kind);
+  }
+
+  @override
+  Future<Strip?> banner(int width) async {
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
+    if (none || !connected) return null;
+    banners++;
+    return FakeStrip(width);
+  }
+}
+
+class FakeAd extends FullAd {
+  FakeAd(this._source, this.kind);
+  final FakeAds _source;
+  final AdKind kind;
+  final _closed = Completer<bool>();
+
+  @override
+  Future<bool> show(void Function() visible) {
+    _source
+      ..open = this
+      ..shown.add(kind);
+    visible();
+    return _closed.future;
+  }
+
+  void close({bool earned = false}) {
+    _source.open = null;
+    _closed.complete(earned);
+  }
+
+  @override
+  void dispose() {}
+}
+
+class FakeStrip extends Strip {
+  FakeStrip(this.width);
+  final int width;
+
+  @override
+  Size get size => Size(width.toDouble(), 56);
+
+  @override
+  Widget get view => const ColoredBox(key: ValueKey('ad'), color: Color(0xFFB9C4D0), child: Center(child: Text('AD')));
+
+  @override
+  void dispose() {}
 }
 
 /// Answers of the Android side.

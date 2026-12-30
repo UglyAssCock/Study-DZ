@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -57,6 +59,7 @@ class MainActivity : FlutterActivity() {
                 val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
                 result.success((Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && start(page)) || start(details))
             }
+            "online" -> result.success(online())
             "rateApp" -> {
                 val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
                     .setPackage("com.android.vending")
@@ -65,6 +68,11 @@ class MainActivity : FlutterActivity() {
             }
             else -> result.notImplemented()
         }
+    }
+
+    private fun online(): Boolean {
+        val network = getSystemService(ConnectivityManager::class.java) ?: return true
+        return network.getNetworkCapabilities(network.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) ?: false
     }
 
     private fun save(call: MethodCall, result: MethodChannel.Result) {

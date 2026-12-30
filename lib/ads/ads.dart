@@ -1,256 +1,224 @@
 import 'dart:async';
-import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../data/curriculum.dart';
 import 'ad_policy.dart';
+import 'ad_source.dart';
 import 'ads_config.dart';
+import 'google_ads.dart';
 
-/// Talks to Google's ads SDK.
-///
-/// * Nothing is requested before the student has chosen a level, because the age group is unknown.
-/// * Primary and middle school: requests are marked as child-directed, which turns off personalised
-///   ads. High school: Google's consent form is shown first where the law requires it.
-/// * Every ad is limited to content rated G (suitable for everyone).
+/// Shows the full-screen ads at the right moments. How often they appear is decided in ads_config.dart.
 class Ads extends ChangeNotifier {
-  Ads(this.policy);
+  Ads(this.policy, {this.source = const GoogleAds()});
 
   final AdPolicy policy;
-  static final bool _supported = !kIsWeb && Platform.isAndroid;
+  final AdSource source;
 
-  bool _ready = false, _initialised = false, _starting = false, _showing = false;
-  InterstitialAd? _interstitial;
-  RewardedAd? _rewarded;
-  AppOpenAd? _appOpen;
-  DateTime? _appOpenAt, _leftAt;
-  Timer? _freeTimer;
-  bool _loadingInterstitial = false, _loadingRewarded = false, _loadingAppOpen = false;
+  late final _appOpen = _Slot(source, AdKind.appOpen, policy.now);
+  late final _interstitial = _Slot(source, AdKind.interstitial, policy.now);
+  late final _rewarded = _Slot(source, AdKind.rewarded, policy.now);
+  late final _slots = [_appOpen, _interstitial, _rewarded];
 
-  /// True when Google asks for a permanent "privacy options" button.
-  bool privacyOptions = false;
+  bool _ready = false, _starting = false, _showing = false, _calculator = false;
+  DateTime? _leftAt;
+  Timer? _limit, _freeTimer;
 
-  /// Ads may be requested now.
+  /// Ads exist here.
   bool get ready => _ready;
 
-  /// Changes with the age group, so banners loaded for another group are replaced.
-  int generation = 0;
+  /// The start screen is waiting for its ad.
+  bool get starting => _starting;
 
-  Future<void> setLevel(String level) async {
-    final child = levelOf(level).cycle != Cycle.high;
-    if (!_supported || _starting || (policy.child == child && _ready)) {
-      policy.child = child;
-      return;
+  /// Called once, before the first screen is drawn. [welcome]: the set-up is done, so the app may open with
+  /// an ad. The other ads are loaded after this one, which has only a few seconds to arrive.
+  Future<void> start({required bool welcome}) async {
+    if (!source.supported) return;
+    _ready = true;
+    _starting = welcome && AdsConfig.startSeconds > 0 && policy.fullScreen;
+    if (_starting) _limit = Timer(const Duration(seconds: AdsConfig.startSeconds), _open);
+    unawaited(source.start().catchError((_) {}));
+    if (!_starting) return _fill();
+
+    if (await source.online()) await _appOpen.load();
+    if (!_starting) return; // Too late. The ad is kept for when the student comes back to the app.
+    final ad = _leftAt == null ? _appOpen.take() : null;
+    if (ad == null) return _open();
+    // The app opens behind the ad as soon as the ad covers it.
+    _limit?.cancel();
+    _limit = Timer(const Duration(seconds: 3), _open);
+    await _show(ad, _appOpen, visible: _open);
+    _open();
+  }
+
+  /// Leaves the start screen.
+  void _open() {
+    if (!_starting) return;
+    _starting = false;
+    _limit?.cancel();
+    notifyListeners();
+    _fill();
+  }
+
+  /// Gets the next ads ready, so that they appear without waiting.
+  void _fill() {
+    if (!_ready || _starting || _leftAt != null) return;
+    _rewarded.load();
+    if (policy.adFree) return;
+    _interstitial.load();
+    _appOpen.load();
+  }
+
+  // ---- Moments ------------------------------------------------------------------------------------
+
+  /// A document opens: the ad covers it while it is being downloaded. False when no ad appeared.
+  bool documentOpened() => AdsConfig.documents && _interrupt();
+
+  /// A document without an ad when it opened was closed.
+  void documentClosed() {
+    if (AdsConfig.documents) _interrupt();
+  }
+
+  void calculatorOpened() {
+    if (AdsConfig.calculator && !_calculator) _calculator = _interrupt();
+  }
+
+  bool _interrupt() {
+    if (!_ready || _showing || !policy.fullScreen) return false;
+    final ad = _interstitial.take();
+    if (ad == null) return false;
+    unawaited(_show(ad, _interstitial));
+    return true;
+  }
+
+  /// The app is no longer on the screen. A full-screen ad of ours also causes this, but then the student is
+  /// still here.
+  void left() {
+    if (_showing) return;
+    _leftAt ??= policy.now();
+    for (final s in _slots) {
+      s.rest();
     }
-    policy.child = child;
-    _starting = true;
-    _ready = false;
-    _dropLoaded();
-    try {
-      // This has to happen before the SDK starts and before any ad is requested.
-      await MobileAds.instance.updateRequestConfiguration(RequestConfiguration(
-        maxAdContentRating: MaxAdContentRating.g,
-        tagForChildDirectedTreatment: child ? TagForChildDirectedTreatment.yes : TagForChildDirectedTreatment.no,
-        tagForUnderAgeOfConsent: child ? TagForUnderAgeOfConsent.yes : TagForUnderAgeOfConsent.unspecified,
-      ));
-      if (child || await _askConsent()) {
-        if (!_initialised) {
-          await MobileAds.instance.initialize();
-          _initialised = true;
-        }
-        _ready = true;
-        generation++;
-        _loadInterstitial();
-        _loadRewarded();
-        _loadAppOpen();
-      }
-    } catch (_) {
-      // Without ads the app simply works without ads.
-    } finally {
-      _starting = false;
-      notifyListeners();
+  }
+
+  /// The app is on the screen again. [busy] is true while a document is open.
+  void returned({required bool busy}) {
+    final left = _leftAt;
+    _leftAt = null;
+    if (!_ready || _starting) return;
+    if (left != null && !busy && !_showing && AdsConfig.minutesAway > 0 && policy.fullScreen && policy.now().difference(left).inMinutes >= AdsConfig.minutesAway) {
+      final ad = _appOpen.take();
+      if (ad != null) unawaited(_show(ad, _appOpen));
     }
-    // The level was changed while this was running.
-    if (policy.child != child) unawaited(setLevel(level));
+    _fill();
   }
 
-  /// Google's consent form. It appears only in the countries where it is required.
-  Future<bool> _askConsent() async {
-    final info = ConsentInformation.instance;
-    final done = Completer<void>();
-    info.requestConsentInfoUpdate(
-      ConsentRequestParameters(tagForUnderAgeOfConsent: false),
-      () async {
-        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-        if (!done.isCompleted) done.complete();
-      },
-      (_) {
-        if (!done.isCompleted) done.complete();
-      },
-    );
-    await done.future.timeout(const Duration(minutes: 5), onTimeout: () {});
-    privacyOptions = await info.getPrivacyOptionsRequirementStatus() == PrivacyOptionsRequirementStatus.required;
-    return info.canRequestAds();
-  }
-
-  void showPrivacyOptions() {
-    if (_supported) ConsentForm.showPrivacyOptionsForm((_) {});
-  }
+  // ---- Rewards ------------------------------------------------------------------------------------
 
   void startAdFree() {
     policy.startAdFree();
     notifyListeners();
     _freeTimer?.cancel();
-    _freeTimer = Timer(policy.adFreeLeft + const Duration(seconds: 1), notifyListeners);
+    _freeTimer = Timer(policy.adFreeLeft + const Duration(seconds: 1), () {
+      notifyListeners();
+      _fill();
+    });
   }
 
-  // ---- Full-screen ads ---------------------------------------------------------------------------
+  /// The ad of a reward can start at once.
+  bool get rewardReady => !_ready || _rewarded.ready;
 
-  /// A document was closed: the only moment at which a full-screen ad can appear by itself.
-  void documentClosed() {
-    if (!policy.documentClosed() || _showing) return;
-    final ad = _interstitial;
-    if (ad == null) return _loadInterstitial();
-    _interstitial = null;
-    policy.shown();
-    _showing = true;
-    ad.fullScreenContentCallback = _callback((ad) => ad.dispose(), _loadInterstitial);
-    ad.show();
-  }
-
-  void left() => _leftAt = DateTime.now();
-
-  /// The app is visible again. [busy] is true while a document is open.
-  void returned({required bool busy}) {
-    final left = _leftAt;
-    _leftAt = null;
-    if (left == null || busy || _showing) return;
-    final ad = _appOpen, at = _appOpenAt;
-    if (ad == null || at == null) return _loadAppOpen();
-    if (DateTime.now().difference(at).inHours >= 4) {
-      ad.dispose();
-      _appOpen = null;
-      return _loadAppOpen();
-    }
-    if (!policy.returned(DateTime.now().difference(left))) return;
-    _appOpen = null;
-    policy.shown(appOpen: true);
-    _showing = true;
-    ad.fullScreenContentCallback = _callback((ad) => ad.dispose(), _loadAppOpen);
-    ad.show();
+  /// Waits a little for it.
+  Future<void> rewardSoon() async {
+    if (rewardReady || !await source.online()) return;
+    await _rewarded.load().timeout(const Duration(seconds: AdsConfig.rewardSeconds), onTimeout: () {});
   }
 
   /// Plays a rewarded ad. True when the reward was earned, or when there is no ad to show: a student
   /// without a connection is never blocked by a missing ad. During an ad-free session everything is
   /// free, except [always] what makes the session longer.
   Future<bool> reward({bool always = false}) async {
-    final ad = _rewarded;
-    if (policy.adFree && !always) return true;
-    if (ad == null) {
-      _loadRewarded();
-      return true;
-    }
-    _rewarded = null;
-    var earned = false;
-    final closed = Completer<bool>();
-    ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) {
-        ad.dispose();
-        _showing = false;
-        policy.rewardWatched();
-        _loadRewarded();
-        closed.complete(earned);
-      },
-      onAdFailedToShowFullScreenContent: (ad, _) {
-        ad.dispose();
-        _showing = false;
-        _loadRewarded();
-        closed.complete(true);
-      },
-    );
+    if (!_ready || (policy.adFree && !always)) return true;
+    final ad = _rewarded.take();
+    return ad == null || await _show(ad, _rewarded);
+  }
+
+  Future<bool> _show(FullAd ad, _Slot slot, {void Function()? visible}) async {
     _showing = true;
-    await ad.show(onUserEarnedReward: (_, __) => earned = true);
-    return closed.future;
-  }
-
-  FullScreenContentCallback<T> _callback<T>(void Function(T ad) dispose, void Function() reload) {
-    void over(T ad) {
-      dispose(ad);
+    policy.shown();
+    try {
+      return await ad.show(visible ?? () {});
+    } catch (_) {
+      return true;
+    } finally {
+      ad.dispose();
       _showing = false;
-      reload();
+      policy.shown(); // The pause between two ads starts when the first one is closed.
+      unawaited(slot.load());
     }
-
-    return FullScreenContentCallback<T>(
-      onAdDismissedFullScreenContent: over,
-      onAdFailedToShowFullScreenContent: (ad, _) => over(ad),
-    );
   }
 
-  void _loadInterstitial() {
-    if (!_ready || _loadingInterstitial || _interstitial != null) return;
-    _loadingInterstitial = true;
-    final g = generation;
-    InterstitialAd.load(
-      adUnitId: AdsConfig.interstitial,
-      request: const AdRequest(),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) {
-          _loadingInterstitial = false;
-          g == generation ? _interstitial = ad : ad.dispose();
-        },
-        onAdFailedToLoad: (_) => _loadingInterstitial = false,
-      ),
-    );
-  }
-
-  void _loadRewarded() {
-    if (!_ready || _loadingRewarded || _rewarded != null) return;
-    _loadingRewarded = true;
-    final g = generation;
-    RewardedAd.load(
-      adUnitId: AdsConfig.rewarded,
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) {
-          _loadingRewarded = false;
-          g == generation ? _rewarded = ad : ad.dispose();
-        },
-        onAdFailedToLoad: (_) => _loadingRewarded = false,
-      ),
-    );
-  }
-
-  void _loadAppOpen() {
-    if (!_ready || policy.child != false || _loadingAppOpen || _appOpen != null) return;
-    if (AdsConfig.hoursBetweenAppOpen == 0) return;
-    _loadingAppOpen = true;
-    final g = generation;
-    AppOpenAd.load(
-      adUnitId: AdsConfig.appOpen,
-      request: const AdRequest(),
-      adLoadCallback: AppOpenAdLoadCallback(
-        onAdLoaded: (ad) {
-          _loadingAppOpen = false;
-          if (g != generation) {
-            ad.dispose();
-            return;
-          }
-          _appOpen = ad;
-          _appOpenAt = DateTime.now();
-        },
-        onAdFailedToLoad: (_) => _loadingAppOpen = false,
-      ),
-    );
-  }
-
-  void _dropLoaded() {
-    generation++;
-    _interstitial?.dispose();
-    _rewarded?.dispose();
-    _appOpen?.dispose();
-    _interstitial = null;
-    _rewarded = null;
-    _appOpen = null;
+  @override
+  void dispose() {
+    _limit?.cancel();
+    _freeTimer?.cancel();
+    for (final s in _slots) {
+      s.rest();
+    }
+    super.dispose();
   }
 }
+
+/// Keeps one ad ready. When none can be had, it asks again later, each time after a longer rest.
+class _Slot {
+  _Slot(this._source, this._kind, this._now);
+  final AdSource _source;
+  final AdKind _kind;
+  final DateTime Function() _now;
+
+  FullAd? _ad;
+  DateTime? _at;
+  Future<void>? _loading;
+  Timer? _again;
+  int _failed = 0;
+
+  bool get ready => _ad != null && _now().difference(_at!).abs() < _kind.life;
+
+  /// Completes when an ad is there or when there is none.
+  Future<void> load() => _loading ??= _load().whenComplete(() => _loading = null);
+
+  Future<void> _load() async {
+    if (ready) return;
+    _again?.cancel();
+    _ad?.dispose();
+    _ad = null;
+    FullAd? ad;
+    try {
+      ad = await _source.load(_kind);
+    } catch (_) {}
+    if (ad != null) {
+      _ad = ad;
+      _at = _now();
+      _failed = 0;
+    } else {
+      _again = Timer(waitBeforeAskingAgain(_failed++), load);
+    }
+  }
+
+  /// The ad, if one is ready. It can be shown only once.
+  FullAd? take() {
+    if (!ready) {
+      load();
+      return null;
+    }
+    final ad = _ad;
+    _ad = null;
+    return ad;
+  }
+
+  /// Nothing is loaded while the app is not on the screen.
+  void rest() => _again?.cancel();
+}
+
+/// 30 seconds after the first failure, then 1, 2, 4 and at most 8 minutes.
+Duration waitBeforeAskingAgain(int failures) => Duration(seconds: 30 << math.min(failures, 4));

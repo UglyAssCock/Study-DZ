@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ads/ad_widgets.dart';
 import '../core/app.dart';
 import '../data/reminders.dart';
 import '../data/study_file.dart';
@@ -25,6 +26,7 @@ class _SavedPageState extends State<SavedPage> {
     final app = App.of(context), look = Look.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(app.tr('ملفاتي', 'Mes fichiers', 'My files'))),
+      bottomNavigationBar: const AdBanner(),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),

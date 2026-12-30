@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../ads/ad_widgets.dart';
 import '../core/app.dart';
 import '../core/settings.dart';
 import '../ui/theme.dart';
@@ -21,7 +22,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  static const _pages = <Widget>[HomePage(), LibraryPage(), PlanPage(), CalculatorPage(), MorePage()];
+  static const _pages = <Widget>[HomePage(), LibraryPage(), PlanPage(), CalculatorPage(), MorePage()], _calculator = 3;
 
   /// A screen is built the first time it is opened, then kept as the student left it.
   final _built = <int>{};
@@ -80,17 +81,24 @@ class _HomeShellState extends State<HomeShell> {
                   TickerMode(enabled: i == tab, child: ExcludeFocus(excluding: i != tab, child: _built.contains(i) ? _pages[i] : const SizedBox.shrink())),
               ],
             ),
-            bottomNavigationBar: _NavBar(
-              index: tab,
-              onTap: (i) => app.tab.value = i,
-              items: [
-                (Icons.home_rounded, app.tr('سنتي', 'Mon année', 'My year'), Brand.green),
-                (Icons.local_library_rounded, app.tr('المكتبة', 'Biblio', 'Library'), const Color(0xFF2C5FE0)),
-                (Icons.event_available_rounded, app.tr('خطتي', 'Mon plan', 'My plan'), Brand.ember),
-                (Icons.calculate_rounded, app.tr('المعدل', 'Moyenne', 'Average'), const Color(0xFF7440D6)),
-                (Icons.person_rounded, app.tr('حسابي', 'Profil', 'Profile'), const Color(0xFFC92A6B)),
-              ],
-            ),
+            // One banner for the five pages: it stays while the student goes from one to the other.
+            bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
+              const AdBanner(last: false),
+              _NavBar(
+                index: tab,
+                onTap: (i) {
+                  app.tab.value = i;
+                  if (i == _calculator) app.ads.calculatorOpened();
+                },
+                items: [
+                  (Icons.home_rounded, app.tr('سنتي', 'Mon année', 'My year'), Brand.green),
+                  (Icons.local_library_rounded, app.tr('المكتبة', 'Biblio', 'Library'), const Color(0xFF2C5FE0)),
+                  (Icons.event_available_rounded, app.tr('خطتي', 'Mon plan', 'My plan'), Brand.ember),
+                  (Icons.calculate_rounded, app.tr('المعدل', 'Moyenne', 'Average'), const Color(0xFF7440D6)),
+                  (Icons.person_rounded, app.tr('حسابي', 'Profil', 'Profile'), const Color(0xFFC92A6B)),
+                ],
+              ),
+            ]),
           ),
         );
       },

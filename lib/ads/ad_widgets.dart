@@ -1,75 +1,89 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../core/app.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
-import 'ads_config.dart';
+import 'ad_source.dart';
+import 'ads.dart';
 
-/// Banner for the bottom of a screen. Takes no space until an ad has really arrived.
+/// Banner for the bottom of a page. Takes no space until an ad has really arrived.
 class AdBanner extends StatefulWidget {
-  const AdBanner({super.key});
+  const AdBanner({super.key, this.last = true});
+
+  /// Nothing is under it, so it leaves room for the phone's own buttons.
+  final bool last;
 
   @override
   State<AdBanner> createState() => _AdBannerState();
 }
 
 class _AdBannerState extends State<AdBanner> {
-  BannerAd? _ad;
-  bool _loaded = false;
-  int _generation = -1;
+  Strip? _strip;
+  Timer? _again;
+  int _asked = 0, _failed = 0;
+  bool _loading = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final ads = App.of(context).ads;
-    if (!ads.ready || !ads.policy.banners || _generation == ads.generation) return;
-    _generation = ads.generation;
-    _load(MediaQuery.sizeOf(context).width.truncate());
+    _load();
   }
 
-  Future<void> _load(int width) async {
-    _ad?.dispose();
-    _ad = null;
-    _loaded = false;
-    final size = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width);
-    if (!mounted) return;
-    _ad = BannerAd(
-      adUnitId: AdsConfig.banner,
-      size: size ?? AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          if (mounted) setState(() => _loaded = true);
-        },
-        onAdFailedToLoad: (ad, _) {
-          ad.dispose();
-          _ad = null;
-        },
-      ),
-    )..load();
+  Future<void> _load() async {
+    final ads = App.of(context).ads, width = MediaQuery.sizeOf(context).width.truncate();
+    // Nothing is loaded for a page that nobody sees. The banner is replaced when the phone is turned.
+    if (_loading || !ads.ready || !ads.policy.banners || !TickerMode.of(context) || (_strip != null && _asked == width)) return;
+    _again?.cancel();
+    _loading = true;
+    _asked = width;
+    Strip? strip;
+    try {
+      strip = await ads.source.banner(width);
+    } catch (_) {}
+    _loading = false;
+    if (!mounted) {
+      strip?.dispose();
+    } else if (strip == null) {
+      _again = Timer(waitBeforeAskingAgain(_failed++), () {
+        if (mounted) _load();
+      });
+    } else {
+      final old = _strip;
+      _failed = 0;
+      setState(() => _strip = strip);
+      WidgetsBinding.instance.addPostFrameCallback((_) => old?.dispose());
+    }
   }
 
   @override
   void dispose() {
-    _ad?.dispose();
+    _again?.cancel();
+    _strip?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final ad = _ad;
+    final strip = _strip, look = Look.of(context);
     // Never above the keyboard, where it would be tapped by mistake. The ad is kept for when the keyboard closes.
-    if (ad == null || !_loaded || Keyboard.isOpen(context) || !App.of(context).ads.policy.banners) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        width: double.infinity,
-        height: ad.size.height.toDouble(),
-        // An ad that nobody sees, on a hidden tab, must not run.
-        child: TickerMode.of(context)
-            ? Center(child: SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad)))
-            : null,
+    if (strip == null || Keyboard.isOpen(context) || !App.of(context).ads.policy.banners) return const SizedBox.shrink();
+    return DecoratedBox(
+      // A line and some room, so that nobody touches the ad when they want to touch the page.
+      decoration: BoxDecoration(color: look.card, border: Border(top: BorderSide(color: look.line, width: 2))),
+      child: SafeArea(
+        top: false,
+        bottom: widget.last,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: SizedBox(
+            width: double.infinity,
+            height: strip.size.height,
+            // An ad under another page must not run.
+            child: TickerMode.of(context) ? Center(child: SizedBox.fromSize(key: ObjectKey(strip), size: strip.size, child: strip.view)) : null,
+          ),
+        ),
       ),
     );
   }
@@ -98,10 +112,32 @@ Future<bool> offerForAd(BuildContext context, {required String title, required S
       ]),
     ),
   );
-  if (yes != true) return false;
+  if (yes != true || !context.mounted) return false;
+  if (!app.ads.rewardReady) await _wait(context, app);
   final earned = await app.ads.reward(always: always);
   if (!earned && context.mounted) {
     toast(context, app.tr('أُغلق الإعلان قبل نهايته', 'La publicité a été fermée trop tôt', 'The ad was closed before the end'));
   }
   return earned;
+}
+
+/// Shows that the ad is on its way.
+Future<void> _wait(BuildContext context, App app) async {
+  final nav = Navigator.of(context, rootNavigator: true);
+  unawaited(showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (c) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(children: [
+          const SizedBox.square(dimension: 26, child: CircularProgressIndicator(strokeWidth: 3)),
+          const SizedBox(width: 16),
+          Expanded(child: Text(app.tr('الإعلان قادم...', 'La publicité arrive...', 'The ad is coming...'))),
+        ]),
+      ),
+    ),
+  ));
+  await app.ads.rewardSoon();
+  if (nav.mounted) nav.pop();
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../ads/ad_policy.dart';
+import '../ads/ad_source.dart';
 import '../ads/ads.dart';
+import '../ads/google_ads.dart';
 import '../data/downloads.dart';
 import '../data/grades.dart';
 import '../data/library.dart';
@@ -16,7 +18,7 @@ import 'store.dart';
 
 /// Everything the screens need, in one place.
 class App {
-  App(this.store, {DateTime Function()? now, AdPolicy? policy})
+  App(this.store, {DateTime Function()? now, AdSource adSource = const GoogleAds()})
       : now = now ?? DateTime.now,
         settings = Settings(store) {
     library = Library(store);
@@ -26,7 +28,7 @@ class App {
     grades = Grades(store);
     calendar = SchoolCalendar();
     planner = Planner(store, calendar, library, progress, now: now);
-    ads = Ads(policy ?? AdPolicy(store, now: now, existingUser: settings.onboarded));
+    ads = Ads(AdPolicy(store, now: now), source: adSource);
     reminders = Reminders(this);
   }
 

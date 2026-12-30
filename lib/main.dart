@@ -9,6 +9,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/app.dart';
 import 'features/home_shell.dart';
 import 'features/onboarding.dart';
+import 'features/start_page.dart';
 import 'ui/theme.dart';
 import 'ui/widgets.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['Noto Color Emoji'], 'Copyright 2022 Google Inc.${licence.substring(licence.indexOf('\n'))}');
   });
   final app = await App.open();
+  unawaited(app.ads.start(welcome: app.settings.onboarded));
   runApp(StudyDzApp(app));
   await start(app);
 }
@@ -38,7 +40,6 @@ Future<void> start(App app) async {
 
   await Future.wait([app.library.load(), app.downloads.load()]);
   unawaited(app.reminders.start());
-  if (app.settings.onboarded) unawaited(app.ads.setLevel(app.settings.level));
   unawaited(app.library.refresh());
 }
 
@@ -83,7 +84,7 @@ class _StudyDzAppState extends State<StudyDzApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => AppScope(
         app: app,
         child: ListenableBuilder(
-          listenable: app.settings,
+          listenable: Listenable.merge([app.settings, app.ads]),
           builder: (context, _) {
             final s = app.settings;
             return MaterialApp(
@@ -104,7 +105,9 @@ class _StudyDzAppState extends State<StudyDzApp> with WidgetsBindingObserver {
                   child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child!),
                 ),
               ),
-              home: s.onboarded ? const HomeShell() : const OnboardingPage(),
+              home: s.onboarded
+                  ? AnimatedSwitcher(duration: const Duration(milliseconds: 200), child: app.ads.starting ? const StartPage() : const HomeShell())
+                  : const OnboardingPage(),
             );
           },
         ),

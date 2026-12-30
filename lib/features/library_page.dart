@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../ads/ad_widgets.dart';
 import '../core/app.dart';
 import '../data/curriculum.dart';
 import '../data/library.dart';
@@ -114,7 +113,6 @@ class _LibraryPageState extends State<LibraryPage> {
           const SizedBox(height: 10),
         ],
       ]),
-      bottomNavigationBar: const AdBanner(),
     );
   }
 

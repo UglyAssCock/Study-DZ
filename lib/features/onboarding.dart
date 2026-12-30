@@ -46,7 +46,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
       s.stream = _stream;
       s.onboarded = true;
     });
-    await app.ads.setLevel(_level);
   }
 
   @override

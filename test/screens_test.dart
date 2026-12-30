@@ -19,6 +19,7 @@ import 'package:study_dz/features/plan_widgets.dart';
 import 'package:study_dz/features/saved_page.dart';
 import 'package:study_dz/features/search_page.dart';
 import 'package:study_dz/features/rewards.dart';
+import 'package:study_dz/features/start_page.dart';
 import 'package:study_dz/features/streak_page.dart';
 import 'package:study_dz/features/subject_page.dart';
 import 'package:study_dz/features/viewer.dart';
@@ -84,14 +85,16 @@ void giveStreak(Directory dir, {bool today = true}) {
 void main() {
   for (final l in looks) {
     group(l.name, () {
+      late FakeAds ads;
       Future<App> start(WidgetTester t, {void Function(App)? more, bool today = true}) async {
         final dir = tempDir();
         giveStreak(dir, today: today);
-        final app = testApp(dir: dir, setUp: (a) {
+        final app = testApp(dir: dir, ads: ads = FakeAds(), setUp: (a) {
           busyStudent(a, l);
           more?.call(a);
         });
         mockAndroid(t);
+        app.ads.start(welcome: false);
         await pumpApp(t, app, phone: l.phone);
         return app;
       }
@@ -169,6 +172,8 @@ void main() {
         await settle(t);
         await shot(t, '${l.name}/calc_offer');
         await t.tap(find.text(app.tr('شاهد الإعلان', 'Voir la publicité', 'Watch the ad')));
+        await settle(t);
+        ads.open!.close(earned: true);
         await settle(t);
         await shot(t, '${l.name}/calc_report');
         nav(t).pop();
@@ -343,6 +348,22 @@ void main() {
         await settle(t);
         expect(find.textContaining(app.tr('لا يوجد في هاتفك تطبيق', 'Aucune application', 'No app on your phone')), findsOneWidget);
         await shot(t, '${l.name}/viewer_saved');
+      });
+
+      testWidgets('start screen', (t) async {
+        mockAndroid(t);
+        ads = FakeAds(wait: const Duration(seconds: 4));
+        final app = testApp(ads: ads, setUp: (a) => busyStudent(a, l));
+        app.ads.start(welcome: true);
+        await pumpApp(t, app, phone: l.phone);
+        await t.pump(const Duration(milliseconds: 1500));
+        expect(find.byType(StartPage), findsOneWidget);
+        await shot(t, '${l.name}/start0');
+        await t.pump(const Duration(seconds: 2));
+        await settle(t);
+        expect(find.byType(StartPage), findsNothing);
+        ads.open!.close();
+        await t.pump(const Duration(seconds: 10)); // the next ads
       });
 
       testWidgets('first start', (t) async {

@@ -140,5 +140,4 @@ Future<void> changeMyLevel(BuildContext context) async {
     s.level = r.$1;
     s.stream = r.$2;
   });
-  await app.ads.setLevel(r.$1);
 }
