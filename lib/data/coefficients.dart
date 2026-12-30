@@ -48,3 +48,7 @@ Map<String, (int coefficient, bool usual)> optionalSubjects(String level) => swi
     };
 
 String tableKey(String level, String stream) => level.endsWith('AS') ? '$level|$stream' : level;
+
+/// Whether students of [level] and [stream] are taught [subject].
+bool hasSubject(String level, String stream, String subject) =>
+    (coefficients[tableKey(level, stream)]?.containsKey(subject) ?? false) || optionalSubjects(level).containsKey(subject);

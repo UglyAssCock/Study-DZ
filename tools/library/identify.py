@@ -224,7 +224,7 @@ def streams_for(level, subject, letters, group=''):
     if only:
         return [only], False
     if level == '2as' and subject == 'philo':
-        return _LETTERS, False  # the science streams start with philosophy in the third year
+        return ['lp'], False  # the other streams start with philosophy in the third year
     named = [_CODES[l] for l in letters]
     if not named and group and level != '1as':
         # Management has its own mathematics, and only two streams learn natural sciences in depth.

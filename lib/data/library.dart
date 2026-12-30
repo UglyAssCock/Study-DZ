@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../core/app_info.dart';
 import '../core/store.dart';
+import 'coefficients.dart';
 import 'search.dart';
 import 'study_file.dart';
 
@@ -239,12 +240,15 @@ class Library extends ChangeNotifier {
     if (f.level == '1AS' && stream.isNotEmpty && f.forStreams.isNotEmpty) return f.forStreams.contains(stream);
     if (stream.isEmpty || f.stream == 'ALL' || f.stream == stream) return true;
     // Some papers are filed under one stream but written for others: their heading says so.
-    if (f.forStreams.contains(stream)) return true;
+    if (f.forStreams.contains(stream) && hasSubject(f.level, stream, f.subject)) return true;
     const letters = {'LP', 'LE'};
     // Management has the philosophy programme and exam of technical mathematics.
     final sciences = f.subject == 'philo' ? const {'SE', 'MATH', 'TM', 'GE'} : const {'SE', 'MATH', 'TM'};
     if (sciences.contains(stream) && sciences.contains(f.stream)) return f.subject != 'science' && f.subject != 'engineering';
-    if (letters.contains(stream) && letters.contains(f.stream)) return f.subject != 'third_lang';
+    // Literature has no third language, and foreign languages start with philosophy in the third year.
+    if (letters.contains(stream) && letters.contains(f.stream)) {
+      return !const {'third_lang', 'philo'}.contains(f.subject) || hasSubject(f.level, stream, f.subject);
+    }
     return false;
   }
 

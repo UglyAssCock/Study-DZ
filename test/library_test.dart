@@ -273,6 +273,9 @@ void main() {
       expect([for (final s in bacStreams) if (Library.suits(f, s.code)) s.code], ['SE', 'MATH']);
       // The natural sciences of the other papers are too much for the mathematics stream.
       expect(Library.suits(file('files/3as/3as_science_se_t2_exam_6.pdf'), 'MATH'), isFalse);
+      // A heading read wrongly does not give a stream a subject that it is not taught.
+      final wrong = named('files/3as/3as_accounting_ge_t1_exam_29.pdf', const ['MATH', 'GE']);
+      expect([for (final s in bacStreams) if (Library.suits(wrong, s.code)) s.code], ['GE']);
     });
 
     test('management shares the philosophy of the science streams, and nothing else', () {
@@ -283,10 +286,12 @@ void main() {
 
     test('every main subject of a stream has documents, and philosophy starts with the third year', () {
       final lib = Library(Store(tempDir()))..setFiles(realFiles);
-      for (final s in const ['SE', 'MATH', 'TM', 'GE']) {
-        expect(lib.ofSubject('2AS', s, 'philo'), isEmpty, reason: s);
+      for (final s in const ['SE', 'MATH', 'TM', 'GE', 'LE']) {
+        // The school book was imported for foreign languages too.
+        expect(lib.ofSubject('2AS', s, 'philo').where((f) => f.type != DocType.book), isEmpty, reason: s);
         expect(lib.ofSubject('3AS', s, 'philo').length, greaterThan(100), reason: s);
       }
+      expect(lib.ofSubject('3AS', 'LP', 'third_lang'), isEmpty);
       expect(lib.ofSubject('2AS', 'LP', 'philo').length, greaterThan(60));
       const main = {
         'SE': ['arabic', 'math', 'physics', 'science'], 'MATH': ['arabic', 'math', 'physics', 'science'], 'TM': ['arabic', 'math', 'physics', 'engineering'],

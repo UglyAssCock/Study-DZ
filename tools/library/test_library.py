@@ -169,7 +169,7 @@ class What(unittest.TestCase):
         self.assertEqual(identify.streams_for('1as', 'arabic', 'B'), (['tc_st', 'tc_l'], False))
         self.assertEqual(identify.streams_for('2as', 'law', ''), (['ge'], False))
         self.assertEqual(identify.streams_for('4am', 'math', 'S'), ([], False))
-        self.assertEqual(identify.streams_for('2as', 'philo', ''), (['lp', 'le'], False))
+        self.assertEqual(identify.streams_for('2as', 'philo', ''), (['lp'], False))
         group = identify.group_of(fold('فروض الفلسفة 3 ثانوي شعب تسيير وتقني الفصل الأول'))
         self.assertEqual(identify.streams_for('3as', 'philo', '', group), (['tm', 'ge'], False))
 
