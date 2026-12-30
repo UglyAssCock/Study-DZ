@@ -117,7 +117,11 @@ const _subjects = <Subject>[
   Subject('third_lang', L10nText('اللغة الأجنبية الثالثة', '3ème langue étrangère', 'Third foreign language'), '🗣️', Color(0xFFBF4A0A)),
   Subject('amazigh', L10nText('اللغة الأمازيغية', 'Tamazight', 'Tamazight'), 'ⵣ', Color(0xFF1470B8)),
   Subject('art', L10nText('التربية الفنية', 'Éducation artistique', 'Art & music'), '🎨', Color(0xFFBE3F86)),
+  Subject('music', L10nText('التربية الموسيقية', 'Éducation musicale', 'Music'), '🎵', Color(0xFF8E44AD)),
   Subject('sport', L10nText('التربية البدنية', 'Éducation physique', 'Physical education'), '🏃', Color(0xFFB0530A)),
+  // Only in the high school calculator: marks that add points without a coefficient.
+  Subject('projects', L10nText('المشاريع', 'Projets', 'Projects'), '🧩', Color(0xFF0A74A8)),
+  Subject('reading', L10nText('المطالعة', 'Lecture', 'Reading'), '📚', Color(0xFF1B8046)),
 ];
 
 final _subjectById = {for (final s in _subjects) s.id: s};

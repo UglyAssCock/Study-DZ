@@ -64,9 +64,9 @@ void busyStudent(App a, Look3 l) {
   final sheet = a.grades.rows(l.level, l.stream, Sheet.term1);
   for (final (i, r) in sheet.indexed) {
     final max = maxMark(l.level).toDouble();
-    a.grades.setMark(l.level, l.stream, Sheet.term1, r.subject, MarkPart.work, max * .8);
-    a.grades.setMark(l.level, l.stream, Sheet.term1, r.subject, MarkPart.test, max * (.5 + i % 4 / 10));
-    a.grades.setMark(l.level, l.stream, Sheet.term1, r.subject, MarkPart.exam, max * (.55 + i % 3 / 10));
+    for (final p in r.parts) {
+      a.grades.setMark(l.level, l.stream, Sheet.term1, r.subject, p, max * switch (p) { MarkPart.work => .8, MarkPart.test => .5 + i % 4 / 10, MarkPart.practical => .7, MarkPart.exam => .55 + i % 3 / 10 });
+    }
   }
   a.grades.setMark(l.level, l.stream, Sheet.term2, sheet.first.subject, MarkPart.exam, maxMark(l.level) * .7);
 }
@@ -177,6 +177,50 @@ void main() {
         await t.tap(year);
         await settle(t);
         await shot(t, '${l.name}/calc_year');
+      });
+
+      testWidgets('calculator: every kind of class', (t) async {
+        final app = await start(t);
+        app.tab.value = 3;
+        await settle(t);
+        Future<void> open(String level, String stream) async {
+          app.settings.update((s) => (s..level = level).stream = stream);
+          await settle(t);
+          await t.tap(find.text(app.tr('الفصل الأول', '1er trimestre', 'Term 1')).first);
+          await settle(t);
+        }
+
+        Future<void> down(double by) async {
+          await t.dragFrom(Offset(t.view.physicalSize.width / t.view.devicePixelRatio / 2, 480), Offset(0, -by));
+          await settle(t);
+        }
+
+        for (final (level, stream) in const [('1AP', ''), ('4AP', ''), ('4AM', ''), ('1AS', 'TC_ST'), ('2AS', 'LE'), ('3AS', 'TM')]) {
+          await open(level, stream);
+          await shot(t, '${l.name}/calc_$level');
+          await down(3000);
+          await shot(t, '${l.name}/calc_${level}_end');
+        }
+        await open('4AM', '');
+        final english = find.text(app.tr('اللغة الإنجليزية', 'Anglais', 'English'));
+        await t.scrollUntilVisible(english, 200, scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
+        await t.ensureVisible(english);
+        await settle(t);
+        await t.tap(english);
+        await settle(t);
+        await t.tap(find.byIcon(Icons.remove_rounded));
+        await settle(t);
+        await shot(t, '${l.name}/calc_coefficient');
+        int coefficient() => app.grades.rows('4AM', '', Sheet.term1).firstWhere((r) => r.subject == 'english').coefficient;
+        expect(coefficient(), 2);
+        await t.tap(find.byIcon(Icons.undo_rounded));
+        await settle(t);
+        expect(coefficient(), 3);
+        nav(t).pop();
+        await settle(t);
+        await t.tap(find.byIcon(Icons.tune_rounded));
+        await settle(t);
+        await shot(t, '${l.name}/calc_options');
       });
 
       testWidgets('library screens', (t) async {

@@ -7,21 +7,61 @@ import 'curriculum.dart';
 /// Which marks a sheet holds: one of the three terms, or the BEM / BAC itself.
 enum Sheet { term1, term2, term3, exam }
 
-/// The three marks of a subject in a term. Official exams and primary school use only [exam].
-enum MarkPart { work, test, exam }
+/// The marks of a subject. [practical] is the oral mark of a language or the practical work of a science,
+/// both in high school only. Every subject has an [exam] mark; without it there is no average.
+enum MarkPart { work, test, practical, exam }
+
+const _noMarks = <double?>[null, null, null, null];
+const _languages = {'arabic', 'french', 'english', 'third_lang', 'amazigh'};
+const _withPracticals = {'physics', 'science', 'engineering', 'cs'};
+
+bool isLanguage(String subject) => _languages.contains(subject);
+
+/// The marks a subject gets on a sheet, as in the ministry's circular no. 522 of 24 October 2026.
+List<MarkPart> markParts(String level, Sheet sheet, String subject) {
+  if (sheet == Sheet.exam) return const [MarkPart.exam];
+  return switch (levelOf(level).cycle) {
+    Cycle.primary => isLanguage(subject) || subject == 'math' ? const [MarkPart.work, MarkPart.exam] : const [MarkPart.exam],
+    Cycle.middle => const [MarkPart.work, MarkPart.test, MarkPart.exam],
+    Cycle.high => isLanguage(subject) || _withPracticals.contains(subject) ? MarkPart.values : const [MarkPart.work, MarkPart.test, MarkPart.exam],
+  };
+}
+
+/// Languages that a class starts to learn get remarks instead of a mark in the first term.
+Set<String> remarksOnly(String level, Sheet sheet) => sheet != Sheet.term1
+    ? const {}
+    : switch (level) {
+        '3AP' => const {'english'},
+        '4AP' => const {'french', 'amazigh'},
+        _ => const {},
+      };
 
 class GradeRow {
-  const GradeRow(this.subject, this.coefficient, {this.bonus = false});
+  const GradeRow(this.subject, this.parts, {this.coefficient = 0, this.usual = 0, this.optional = false, this.bonus = false});
   final String subject;
-  final int coefficient;
 
-  /// Only the points above half the maximum count, and the coefficient does not (art in the BEM).
+  /// The boxes to fill, the exam last.
+  final List<MarkPart> parts;
+
+  /// [usual] comes from the table, [coefficient] is the one in use: a student can change it.
+  final int coefficient, usual;
+
+  /// The student can say that they do not take this subject.
+  final bool optional;
+
+  /// Only the points above half the maximum count, and there is no coefficient: projects and reading in high
+  /// school, art and music in the BEM.
   final bool bonus;
 }
+
+/// What a mark without a coefficient adds to the points: the part above half the maximum.
+double bonusPoints(double? mark, int max) => mark == null || mark <= max / 2 ? 0 : mark - max / 2;
 
 class GradeResult {
   const GradeResult(this.points, this.coefficients, this.filled, this.total);
   final double points;
+
+  /// Subjects without a coefficient are not part of [filled] and [total]: nothing is missing without them.
   final int coefficients, filled, total;
 
   /// Null until at least one subject has a mark: the app never shows an invented average.
@@ -31,22 +71,24 @@ class GradeResult {
 
 int maxMark(String level) => levelOf(level).cycle == Cycle.primary ? 10 : 20;
 
-/// True when a subject has a single mark instead of continuous work, test and exam.
-bool singleMark(String level, Sheet sheet) => sheet == Sheet.exam || levelOf(level).cycle == Cycle.primary;
-
 String? officialExam(String level) => switch (level) { '4AM' => 'BEM', '3AS' => 'BAC', _ => null };
 
 /// Average of a subject, or null when the exam mark is missing.
 ///
-/// Term average = ((continuous work + test) / 2 + exam x 2) / 3. A missing work or test mark is left
-/// out instead of being counted as zero.
-double? subjectAverage(List<double?> marks, {required bool single}) {
-  final exam = marks[2];
+/// Primary: (work + exam) / 2. Middle: ((work + test) / 2 + exam x 2) / 3. High school: (work + test +
+/// exam x 2) / 4, or (work + test + oral or practical + exam x 2) / 5. A missing mark is left out instead
+/// of being counted as zero.
+double? subjectAverage(Cycle cycle, List<double?> marks) {
+  final exam = marks[MarkPart.exam.index];
   if (exam == null) return null;
-  if (single) return exam;
-  final others = [marks[0], marks[1]].whereType<double>().toList();
+  final others = [for (final p in MarkPart.values) if (p != MarkPart.exam) marks[p.index]].whereType<double>().toList();
   if (others.isEmpty) return exam;
-  return (others.reduce((a, b) => a + b) / others.length + exam * 2) / 3;
+  final n = others.length, sum = others.reduce((a, b) => a + b);
+  return switch (cycle) {
+    Cycle.primary => (sum / n + exam) / 2,
+    Cycle.middle => (sum / n + exam * 2) / 3,
+    Cycle.high => (sum + exam * 2) / (n + 2),
+  };
 }
 
 /// The marks typed in the calculator. They are saved for every level, stream and term.
@@ -55,15 +97,18 @@ class Grades extends ChangeNotifier {
     final m = _store.section('grades');
     (m['marks'] as Map? ?? const {}).forEach((sheet, subjects) {
       (subjects as Map).forEach((s, v) {
-        _marks.putIfAbsent('$sheet', () => {})['$s'] = [for (final x in v as List) (x as num?)?.toDouble()];
+        if (v is! List || v.length != MarkPart.values.length) return;
+        _marks.putIfAbsent('$sheet', () => {})['$s'] = [for (final x in v) (x as num?)?.toDouble()];
       });
     });
     (m['options'] as Map? ?? const {}).forEach((k, v) => _options['$k'] = {for (final o in v as List) '$o'});
+    (m['coefficients'] as Map? ?? const {}).forEach((k, v) => _changed['$k'] = {for (final e in (v as Map).entries) '${e.key}': (e.value as num).toInt()});
     (m['typed'] as Map? ?? const {}).forEach((k, v) => _typed['$k'] = (v as num).toDouble());
     (m['goals'] as Map? ?? const {}).forEach((k, v) => _goals['$k'] = (v as num).toDouble());
     _store.register('grades', () => {
           'marks': _marks,
           'options': {for (final e in _options.entries) e.key: e.value.toList()},
+          'coefficients': _changed,
           'typed': _typed,
           'goals': _goals,
         });
@@ -72,75 +117,90 @@ class Grades extends ChangeNotifier {
   final Store _store;
   final Map<String, Map<String, List<double?>>> _marks = {};
   final Map<String, Set<String>> _options = {};
+  final Map<String, Map<String, int>> _changed = {};
   final Map<String, double> _typed = {}, _goals = {};
 
   String _key(String level, String stream, Sheet sheet) => '${tableKey(level, stream)}|${sheet.name}';
 
-  Set<String> options(String level, String stream) => _options[tableKey(level, stream)] ?? const {'sport'};
+  /// The optional subjects this student takes.
+  Set<String> options(String level, String stream) =>
+      _options[tableKey(level, stream)] ?? {for (final e in optionalSubjects(level).entries) if (e.value.$2) e.key};
 
   void setOption(String level, String stream, String subject, bool on) {
     final next = {...options(level, stream)};
     on ? next.add(subject) : next.remove(subject);
+    if (on && levelOf(level).cycle == Cycle.middle) {
+      if (subject == 'art') next.remove('music');
+      if (subject == 'music') next.remove('art');
+    }
     _options[tableKey(level, stream)] = next;
-    _changed();
+    _save();
   }
 
-  /// Optional subjects that exist in [level].
-  static List<String> availableOptions(String level) => [
-        'sport',
-        if (level != '1AP' && level != '2AP') 'amazigh',
-        if (level != '2AS' && level != '3AS') 'art',
-      ];
+  /// Uses another coefficient for [subject]; null goes back to the usual one.
+  void setCoefficient(String level, String stream, String subject, int? value) {
+    final mine = _changed.putIfAbsent(tableKey(level, stream), () => {});
+    value == null ? mine.remove(subject) : mine[subject] = value.clamp(1, 10);
+    if (mine.isEmpty) _changed.remove(tableKey(level, stream));
+    _save();
+  }
 
   List<GradeRow> rows(String level, String stream, Sheet sheet) {
-    final key = tableKey(level, stream);
-    final base = (sheet == Sheet.exam ? examCoefficients[key] : null) ?? termCoefficients[key] ?? const {};
-    final chosen = options(level, stream);
+    final key = tableKey(level, stream), mine = _changed[key] ?? const {}, chosen = options(level, stream), skip = remarksOnly(level, sheet), exam = sheet == Sheet.exam;
+    GradeRow row(String subject, int usual, {bool optional = false}) {
+      final parts = markParts(level, sheet, subject);
+      return exam && (subject == 'art' || subject == 'music')
+          ? GradeRow(subject, parts, optional: true, bonus: true)
+          : GradeRow(subject, parts, coefficient: mine[subject] ?? usual, usual: usual, optional: optional);
+    }
+
     return [
-      for (final e in base.entries) GradeRow(e.key, e.value),
-      for (final o in availableOptions(level))
-        if (chosen.contains(o))
-          GradeRow(o, optionalCoefficients[o]!, bonus: o == 'art' && level == '4AM' && sheet == Sheet.exam),
+      for (final e in (coefficients[key] ?? const <String, int>{}).entries)
+        if (!skip.contains(e.key)) row(e.key, e.value),
+      for (final e in optionalSubjects(level).entries)
+        // The BEM has no computer science.
+        if (chosen.contains(e.key) && !skip.contains(e.key) && !(exam && e.key == 'cs')) row(e.key, e.value.$1, optional: true),
+      if (!exam && levelOf(level).cycle == Cycle.high)
+        for (final s in const ['projects', 'reading']) GradeRow(s, const [MarkPart.exam], bonus: true),
     ];
   }
 
   List<double?> marks(String level, String stream, Sheet sheet, String subject) =>
-      _marks[_key(level, stream, sheet)]?[subject] ?? const [null, null, null];
+      _marks[_key(level, stream, sheet)]?[subject] ?? _noMarks;
 
   void setMark(String level, String stream, Sheet sheet, String subject, MarkPart part, double? value) {
     final sheetMarks = _marks.putIfAbsent(_key(level, stream, sheet), () => {});
-    final m = sheetMarks.putIfAbsent(subject, () => [null, null, null]);
+    final m = sheetMarks.putIfAbsent(subject, () => [..._noMarks]);
     m[part.index] = value?.clamp(0, maxMark(level)).toDouble();
     if (m.every((x) => x == null)) sheetMarks.remove(subject);
-    _changed();
+    _save();
   }
 
   void clear(String level, String stream, Sheet sheet) {
     _marks.remove(_key(level, stream, sheet));
-    _changed();
+    _save();
   }
 
   bool hasMarks(String level, String stream, Sheet sheet) => _marks[_key(level, stream, sheet)]?.isNotEmpty ?? false;
 
   double? average(String level, String stream, Sheet sheet, String subject) =>
-      subjectAverage(marks(level, stream, sheet, subject), single: singleMark(level, sheet));
+      subjectAverage(levelOf(level).cycle, marks(level, stream, sheet, subject));
 
   GradeResult result(String level, String stream, Sheet sheet) {
-    var points = 0.0, coefficients = 0, filled = 0;
-    final all = rows(level, stream, sheet);
-    for (final r in all) {
+    var points = 0.0, sum = 0, filled = 0, total = 0;
+    for (final r in rows(level, stream, sheet)) {
       final a = average(level, stream, sheet, r.subject);
+      if (r.bonus) {
+        points += bonusPoints(a, maxMark(level));
+        continue;
+      }
+      total++;
       if (a == null) continue;
       filled++;
-      if (r.bonus) {
-        final half = maxMark(level) / 2;
-        if (a > half) points += a - half;
-      } else {
-        points += a * r.coefficient;
-        coefficients += r.coefficient;
-      }
+      points += a * r.coefficient;
+      sum += r.coefficient;
     }
-    return GradeResult(points, coefficients, filled, all.length);
+    return GradeResult(points, sum, filled, total);
   }
 
   /// Average of a term copied from the school report, for students who do not type every mark.
@@ -148,7 +208,7 @@ class Grades extends ChangeNotifier {
 
   void setTypedAverage(String level, String stream, Sheet term, double? value) {
     value == null ? _typed.remove(_key(level, stream, term)) : _typed[_key(level, stream, term)] = value;
-    _changed();
+    _save();
   }
 
   double? termAverage(String level, String stream, Sheet term) =>
@@ -169,10 +229,10 @@ class Grades extends ChangeNotifier {
 
   void setGoal(String level, String stream, double value) {
     _goals[tableKey(level, stream)] = value;
-    _changed();
+    _save();
   }
 
-  void _changed() {
+  void _save() {
     _store.save();
     notifyListeners();
   }
@@ -190,12 +250,10 @@ double? neededInRest(double goal, GradeResult r, List<GradeRow> rows, bool Funct
 }
 
 /// Number of points the average gains when the exam mark of a subject goes up by [step].
-double gainOf(GradeRow row, List<double?> marks, GradeResult r, {required bool single, required int max, double step = 2}) {
-  final exam = marks[2];
+double gainOf(GradeRow row, Cycle cycle, List<double?> marks, GradeResult r, {required int max, double step = 2}) {
+  final exam = marks[MarkPart.exam.index];
   if (exam == null || r.coefficients == 0) return 0;
-  final raised = [marks[0], marks[1], (exam + step).clamp(0, max).toDouble()];
-  final before = subjectAverage(marks, single: single)!, after = subjectAverage(raised, single: single)!;
-  final half = max / 2;
-  final change = row.bonus ? (after > half ? after - half : 0) - (before > half ? before - half : 0) : (after - before) * row.coefficient;
-  return change / r.coefficients;
+  final raised = [...marks]..[MarkPart.exam.index] = (exam + step).clamp(0, max).toDouble();
+  final before = subjectAverage(cycle, marks)!, after = subjectAverage(cycle, raised)!;
+  return (row.bonus ? bonusPoints(after, max) - bonusPoints(before, max) : (after - before) * row.coefficient) / r.coefficients;
 }

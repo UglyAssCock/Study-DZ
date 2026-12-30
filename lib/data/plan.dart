@@ -97,7 +97,7 @@ Map<String, double> planWeights(String level, String stream, Set<String> weak) {
   // Primary marks all count the same, but reading and arithmetic need the most practice.
   const primaryWeight = {'arabic': 3.0, 'math': 3.0, 'french': 2.0, 'english': 1.0, 'science': 1.0, 'islamic': 1.0, 'hisgeo': 1.0, 'civics': 1.0};
   return {
-    for (final e in (termCoefficients[tableKey(level, stream)] ?? const <String, int>{}).entries)
+    for (final e in (coefficients[tableKey(level, stream)] ?? const <String, int>{}).entries)
       e.key: (primary ? primaryWeight[e.key] ?? 1 : e.value.toDouble()) * (weak.contains(e.key) ? 1.8 : 1),
   };
 }
