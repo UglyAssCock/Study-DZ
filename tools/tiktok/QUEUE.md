@@ -27,3 +27,11 @@ The owner heard Kokoro (open, no Arabic) and did not like it.
 5. `fulljoin.py ID`, `finish.sh ID OUT.mp4` (3 minutes), look at pictures from the film, about -14 LUFS, send with post text and first comment.
 
 Free limits: 10 recordings a day for each model, new at 08:00 UTC. A paper needs 4.
+
+## KasbahTTS (`kasbah.py`), tested, the owner has not chosen it yet
+
+`Voice213/KasbahTTS-V0` on Hugging Face, MIT, F5-TTS trained on Algerian Daridja, no limit. Clear words, ع and ح included.
+It copies the voice of a short recording and needs the exact words of that recording. Use only the owner's own voice (with a yes)
+for videos: the sample voices of the model page belong to unknown people. Never put the owner's recording in this public repository.
+Numbers as words, Arabic letters only. About 12 seconds of computing for one second of speech on 4 cores; play at 0.88 speed.
+Install: conda-forge `pytorch=2.*=cpu_generic*`, torchaudio; pip `habibi-tts f5-tts --no-deps`, then what is missing; vocos in `m/vocos`.
