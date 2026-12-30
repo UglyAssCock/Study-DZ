@@ -246,10 +246,11 @@ class StudyFile {
   /// For places that show several subjects: the text that has to stand out, always with the subject or the
   /// document's own title, and the smaller line that goes with it.
   ///
-  /// An official paper has its subject on the first line and "علوم تجريبية · 2026" on the second.
+  /// An official paper has its subject on the first line and "علوم تجريبية · 2026" on the second, or
+  /// "الرياضيات 2026" where there are no streams.
   (String big, String small) heading(String lang) {
     final name = subjectName(subject, lang, level);
-    if (isOfficial) return (stream == 'ALL' ? title(lang) : '$name\n${streamName(stream, lang)} · $year', exam(lang));
+    if (isOfficial) return (stream == 'ALL' ? '$name $year' : '$name\n${streamName(stream, lang)} · $year', exam(lang));
     return hasOwnTitle ? (topic, name) : (name, title(lang));
   }
 

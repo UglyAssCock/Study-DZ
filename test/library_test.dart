@@ -31,8 +31,8 @@ void main() {
       expect(bac.title('ar'), 'العلوم الفيزيائية · علوم تجريبية · 2026');
       expect(bac.heading('ar'), ('العلوم الفيزيائية\nعلوم تجريبية · 2026', 'بكالوريا'));
       expect(file('files/bac/bac_2018_arabic_le_merged.pdf').heading('fr'), ('Arabe\nLangues étrangères · 2018', 'Baccalauréat'));
-      expect(file('files/bem/bem_2021_math_merged.pdf').heading('ar'), ('الرياضيات · 2021', 'شهادة التعليم المتوسط'));
-      expect(file('files/5eme/5eme_2008_french_merged.pdf').heading('ar'), ('اللغة الفرنسية · 2008', 'شهادة التعليم الابتدائي'));
+      expect(file('files/bem/bem_2021_math_merged.pdf').heading('ar'), ('الرياضيات 2021', 'شهادة التعليم المتوسط'));
+      expect(file('files/5eme/5eme_2008_french_merged.pdf').heading('ar'), ('اللغة الفرنسية 2008', 'شهادة التعليم الابتدائي'));
       // Where subjects are mixed, a school paper starts with its subject too.
       expect(file('files/5ap/5ap_french_t2_test_3.pdf').heading('fr'), ('Français', 'Devoir du 2e trimestre'));
       expect(file('files/3as/3as_math_se_t1_resume_4.pdf', topic: 'النهايات').heading('ar'), ('النهايات', 'الرياضيات'));

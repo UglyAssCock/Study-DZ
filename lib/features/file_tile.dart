@@ -87,10 +87,9 @@ class FileTile extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title,
+            WordText(title,
                 // The year comes last and must never be cut off.
                 maxLines: f.hasOwnTitle ? 3 : null,
-                overflow: f.hasOwnTitle ? TextOverflow.ellipsis : null,
                 style: TextStyle(fontSize: f.isOfficial ? 18 : 16, height: 1.35, fontWeight: FontWeight.w800, color: look.ink)),
             if (f.school.isNotEmpty)
               Text(f.school,
