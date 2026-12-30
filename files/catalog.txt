@@ -34563,7 +34563,7 @@ bac_2008_arabic_se_merged	5	1177		s		فن المقال، النزعة الإنس
 bac_2008_arabic_tm_merged	=bac_2008_arabic_ge_merged
 bac_2008_civics_se_merged	13	487		s		هندسة مدنية
 bac_2008_economy_ge_merged	8	203		s		النظام المصرفي، التضخم، القيادة والاتصال والدافعية
-bac_2008_engineering_tm_merged	93	4297		s		هندسة مدنية
+bac_2008_engineering_tm_merged	93	4297		s		مدنية ص 1، ميكانيكية ص 14، طرائق ص 57، كهربائية ص 67
 bac_2008_english_ge_merged	6	494		s		Advertising and consumers
 bac_2008_english_le_merged	7	597		s		Education, Family and generations
 bac_2008_english_lp_merged	6	580		s		Education
@@ -34576,12 +34576,12 @@ bac_2008_french_lp_merged	6	363		s		La guerre de libération
 bac_2008_french_mt_merged	=bac_2008_french_ge_merged
 bac_2008_french_se_merged	6	2066		s		L'eau
 bac_2008_french_tm_merged	=bac_2008_french_ge_merged
-bac_2008_hisgeo_ge_merged	13	631		s		الولايات المتحدة والاتحاد الأوروبي، العالم الثالث وعدم الانحياز، القضية الفلسطينية
+bac_2008_hisgeo_ge_merged	13	657		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، عالم الشمال وعالم الجنوب
 bac_2008_hisgeo_le_merged	8	4842		s		العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
 bac_2008_hisgeo_lp_merged	15	744		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، العالم الثالث وعدم الانحياز
-bac_2008_hisgeo_mt_merged	=bac_2008_hisgeo_ge_merged
-bac_2008_hisgeo_se_merged	=bac_2008_hisgeo_ge_merged
-bac_2008_hisgeo_tm_merged	=bac_2008_hisgeo_ge_merged
+bac_2008_hisgeo_mt_merged	13	631		s		الولايات المتحدة والاتحاد الأوروبي، العالم الثالث وعدم الانحياز، القضية الفلسطينية
+bac_2008_hisgeo_se_merged	=bac_2008_hisgeo_mt_merged
+bac_2008_hisgeo_tm_merged	=bac_2008_hisgeo_mt_merged
 bac_2008_islamic_ge_merged	4	159		s		مصادر التشريع الإسلامي، الجرائم والعقوبات
 bac_2008_islamic_le_merged	=bac_2008_islamic_ge_merged
 bac_2008_islamic_lp_merged	=bac_2008_islamic_ge_merged
@@ -34622,7 +34622,7 @@ bac_2009_arabic_se_merged	8	1146		s		النزعة الإنسانية وشعر ا
 bac_2009_arabic_tm_merged	=bac_2009_arabic_ge_merged
 bac_2009_civics_se_merged	14	2155		s		هندسة مدنية
 bac_2009_economy_ge_merged	6	1106		s		السوق والأسعار، النقود
-bac_2009_engineering_tm_merged	88	12822		s		هندسة مدنية
+bac_2009_engineering_tm_merged	88	12822		s		مدنية ص 1، ميكانيكية ص 15، طرائق ص 57، كهربائية ص 69
 bac_2009_english_ge_merged	6	961		s		Advertising and consumers, Business ethics and corruption
 bac_2009_english_le_merged	6	1488		s		Health and diseases
 bac_2009_english_lp_merged	6	965		s		
@@ -34635,12 +34635,12 @@ bac_2009_french_lp_merged	6	1623		s		La publicité et la consommation
 bac_2009_french_mt_merged	=bac_2009_french_ge_merged
 bac_2009_french_se_merged	7	637		s		Le sport, La télévision et les médias
 bac_2009_french_tm_merged	=bac_2009_french_ge_merged
-bac_2009_hisgeo_ge_merged	20	1192		s		الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية، المبادلات والعولمة
+bac_2009_hisgeo_ge_merged	8	1566		s		التصحيح النموذجي فقط، ورقة الأسئلة غير متوفرة
 bac_2009_hisgeo_le_merged	10	1892		s		شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية، بناء الدولة الجزائرية بعد الاستقلال
 bac_2009_hisgeo_lp_merged	18	3279		s		شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية
-bac_2009_hisgeo_mt_merged	=bac_2009_hisgeo_ge_merged
-bac_2009_hisgeo_se_merged	=bac_2009_hisgeo_ge_merged
-bac_2009_hisgeo_tm_merged	=bac_2009_hisgeo_ge_merged
+bac_2009_hisgeo_mt_merged	20	1192		s		الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية، المبادلات والعولمة
+bac_2009_hisgeo_se_merged	=bac_2009_hisgeo_mt_merged
+bac_2009_hisgeo_tm_merged	=bac_2009_hisgeo_mt_merged
 bac_2009_islamic_ge_merged	5	792		s		القيم في القرآن الكريم، علاقة المسلمين بغيرهم، مصادر التشريع الإسلامي
 bac_2009_islamic_le_merged	=bac_2009_islamic_ge_merged
 bac_2009_islamic_lp_merged	=bac_2009_islamic_ge_merged
@@ -34681,7 +34681,7 @@ bac_2010_arabic_se_merged	=bac_2010_arabic_ge_merged
 bac_2010_arabic_tm_merged	=bac_2010_arabic_ge_merged
 bac_2010_civics_se_merged	20	1261		s		هندسة مدنية
 bac_2010_economy_ge_merged	5	1353		s		الصرف، السوق والأسعار، التجارة الخارجية
-bac_2010_engineering_tm_merged	105	6973		s		هندسة مدنية
+bac_2010_engineering_tm_merged	105	6973		s		مدنية ص 1، ميكانيكية ص 21، طرائق ص 63، كهربائية ص 79
 bac_2010_english_ge_merged	6	516		s		Education
 bac_2010_english_le_merged	6	2311		s		Ancient civilizations
 bac_2010_english_lp_merged	6	1920		s		Education
@@ -34695,11 +34695,11 @@ bac_2010_french_mt_merged	=bac_2010_french_ge_merged
 bac_2010_french_se_merged	7	620		s		La pollution et l'environnement
 bac_2010_french_tm_merged	=bac_2010_french_ge_merged
 bac_2010_hisgeo_ge_merged	18	4903		s		شرق وجنوب شرق آسيا، المبادلات والعولمة
-bac_2010_hisgeo_le_merged	11	3193		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
+bac_2010_hisgeo_le_merged	11	3193		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
 bac_2010_hisgeo_lp_merged	21	5650		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
-bac_2010_hisgeo_mt_merged	=bac_2010_hisgeo_ge_merged
-bac_2010_hisgeo_se_merged	12	984		s		شرق وجنوب شرق آسيا
-bac_2010_hisgeo_tm_merged	=bac_2010_hisgeo_ge_merged
+bac_2010_hisgeo_mt_merged	12	984		s		شرق وجنوب شرق آسيا
+bac_2010_hisgeo_se_merged	=bac_2010_hisgeo_mt_merged
+bac_2010_hisgeo_tm_merged	=bac_2010_hisgeo_mt_merged
 bac_2010_islamic_ge_merged	5	403		s		العقيدة ووسائل تثبيتها، الجرائم والعقوبات، الإسلام والرسالات السماوية
 bac_2010_islamic_le_merged	=bac_2010_islamic_ge_merged
 bac_2010_islamic_lp_merged	=bac_2010_islamic_ge_merged
@@ -34740,7 +34740,7 @@ bac_2011_arabic_se_merged	=bac_2011_arabic_ge_merged
 bac_2011_arabic_tm_merged	=bac_2011_arabic_ge_merged
 bac_2011_civics_se_merged	15	1710		s		هندسة مدنية
 bac_2011_economy_ge_merged	6	1193		s		القيادة والاتصال والدافعية، التجارة الخارجية، النظام المصرفي
-bac_2011_engineering_tm_merged	99	12279		s		هندسة مدنية
+bac_2011_engineering_tm_merged	99	12279		s		مدنية ص 1، ميكانيكية ص 16، طرائق ص 58، كهربائية ص 74
 bac_2011_english_ge_merged	6	965		s		Advertising and consumers
 bac_2011_english_le_merged	6	4637		s		Ancient civilizations
 bac_2011_english_lp_merged	6	3256		s		Education
@@ -34753,12 +34753,12 @@ bac_2011_french_lp_merged	7	974		s		La guerre de libération, La femme dans la s
 bac_2011_french_mt_merged	=bac_2011_french_ge_merged
 bac_2011_french_se_merged	6	962		s		Les langues et la communication, Les biographies
 bac_2011_french_tm_merged	=bac_2011_french_ge_merged
-bac_2011_hisgeo_ge_merged	12	1462		s		شرق وجنوب شرق آسيا، الثورة التحريرية الجزائرية
+bac_2011_hisgeo_ge_merged	12	1462		s		شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية
 bac_2011_hisgeo_le_merged	13	1498		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
 bac_2011_hisgeo_lp_merged	19	3163		s		شرق وجنوب شرق آسيا
-bac_2011_hisgeo_mt_merged	=bac_2011_hisgeo_ge_merged
-bac_2011_hisgeo_se_merged	13	1601		s		الولايات المتحدة والاتحاد الأوروبي
-bac_2011_hisgeo_tm_merged	=bac_2011_hisgeo_ge_merged
+bac_2011_hisgeo_mt_merged	13	1601		s		الولايات المتحدة والاتحاد الأوروبي
+bac_2011_hisgeo_se_merged	=bac_2011_hisgeo_mt_merged
+bac_2011_hisgeo_tm_merged	=bac_2011_hisgeo_mt_merged
 bac_2011_islamic_ge_merged	7	925		s		الوقف والصدقة الجارية، النسب والتبني والكفالة، القيم في القرآن الكريم
 bac_2011_islamic_le_merged	=bac_2011_islamic_ge_merged
 bac_2011_islamic_lp_merged	=bac_2011_islamic_ge_merged
@@ -34799,7 +34799,7 @@ bac_2012_arabic_se_merged	=bac_2012_arabic_ge_merged
 bac_2012_arabic_tm_merged	=bac_2012_arabic_ge_merged
 bac_2012_civics_se_merged	14	2383		s		هندسة مدنية
 bac_2012_economy_ge_merged	6	1283		s		النظام المصرفي، التجارة الخارجية، القيادة والاتصال والدافعية
-bac_2012_engineering_tm_merged	86	17471		s		هندسة مدنية
+bac_2012_engineering_tm_merged	86	17471		s		مدنية ص 1، ميكانيكية ص 15، طرائق ص 47، كهربائية ص 71
 bac_2012_english_ge_merged	6	1637		s		Business ethics and corruption
 bac_2012_english_le_merged	6	1381		s		Sports
 bac_2012_english_lp_merged	6	3283		s		Ancient civilizations
@@ -34812,12 +34812,12 @@ bac_2012_french_lp_merged	6	1774		s		La guerre de libération, L'école et la le
 bac_2012_french_mt_merged	=bac_2012_french_ge_merged
 bac_2012_french_se_merged	=bac_2012_french_ge_merged
 bac_2012_french_tm_merged	=bac_2012_french_ge_merged
-bac_2012_hisgeo_ge_merged	12	2491		s		العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2012_hisgeo_ge_merged	15	2972		s		عالم الشمال وعالم الجنوب، الثورة التحريرية الجزائرية، الولايات المتحدة والاتحاد الأوروبي
 bac_2012_hisgeo_le_merged	14	3883		s		الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة، الثورة التحريرية الجزائرية
-bac_2012_hisgeo_lp_merged	17	3594		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية
-bac_2012_hisgeo_mt_merged	=bac_2012_hisgeo_ge_merged
-bac_2012_hisgeo_se_merged	=bac_2012_hisgeo_ge_merged
-bac_2012_hisgeo_tm_merged	=bac_2012_hisgeo_ge_merged
+bac_2012_hisgeo_lp_merged	17	3594		s		الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة، الثورة التحريرية الجزائرية
+bac_2012_hisgeo_mt_merged	12	2491		s		العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2012_hisgeo_se_merged	=bac_2012_hisgeo_mt_merged
+bac_2012_hisgeo_tm_merged	=bac_2012_hisgeo_mt_merged
 bac_2012_islamic_ge_merged	7	2004		s		الجرائم والعقوبات، مصادر التشريع الإسلامي
 bac_2012_islamic_le_merged	=bac_2012_islamic_ge_merged
 bac_2012_islamic_lp_merged	=bac_2012_islamic_ge_merged
@@ -34858,7 +34858,7 @@ bac_2013_arabic_se_merged	=bac_2013_arabic_ge_merged
 bac_2013_arabic_tm_merged	=bac_2013_arabic_ge_merged
 bac_2013_civics_se_merged	12	2137		s		هندسة مدنية
 bac_2013_economy_ge_merged	6	1289		s		القيادة والاتصال والدافعية، السوق والأسعار، الصرف
-bac_2013_engineering_tm_merged	87	9093		s		هندسة مدنية
+bac_2013_engineering_tm_merged	87	9093		s		مدنية ص 1، ميكانيكية ص 13، طرائق ص 45، كهربائية ص 63
 bac_2013_english_ge_merged	6	1726		s		Child labour
 bac_2013_english_le_merged	6	2147		s		Business ethics and corruption, The press and the media
 bac_2013_english_lp_merged	6	1826		s		Education
@@ -34871,12 +34871,12 @@ bac_2013_french_lp_merged	6	2063		s		La guerre de libération, Le sport
 bac_2013_french_mt_merged	=bac_2013_french_ge_merged
 bac_2013_french_se_merged	=bac_2013_french_ge_merged
 bac_2013_french_tm_merged	=bac_2013_french_ge_merged
-bac_2013_hisgeo_ge_merged	16	2708		s		الحرب الباردة والثنائية القطبية، العالم الثالث وعدم الانحياز، الهند والبرازيل
-bac_2013_hisgeo_le_merged	14	2950		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، شرق وجنوب شرق آسيا
-bac_2013_hisgeo_lp_merged	19	4234		s		الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة، العالم الثالث وعدم الانحياز
-bac_2013_hisgeo_mt_merged	=bac_2013_hisgeo_ge_merged
-bac_2013_hisgeo_se_merged	=bac_2013_hisgeo_ge_merged
-bac_2013_hisgeo_tm_merged	=bac_2013_hisgeo_ge_merged
+bac_2013_hisgeo_ge_merged	14	3392		s		الحرب الباردة والثنائية القطبية، الهند والبرازيل، العالم الثالث وعدم الانحياز
+bac_2013_hisgeo_le_merged	14	2950		s		الحرب الباردة والثنائية القطبية، شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
+bac_2013_hisgeo_lp_merged	19	4234		s		المبادلات والعولمة، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
+bac_2013_hisgeo_mt_merged	16	2708		s		شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية، العالم الثالث وعدم الانحياز
+bac_2013_hisgeo_se_merged	=bac_2013_hisgeo_mt_merged
+bac_2013_hisgeo_tm_merged	=bac_2013_hisgeo_mt_merged
 bac_2013_islamic_ge_merged	6	1594		s		العقيدة ووسائل تثبيتها، مصادر التشريع الإسلامي، علاقة المسلمين بغيرهم
 bac_2013_islamic_le_merged	=bac_2013_islamic_ge_merged
 bac_2013_islamic_lp_merged	=bac_2013_islamic_ge_merged
@@ -34917,7 +34917,7 @@ bac_2014_arabic_se_merged	=bac_2014_arabic_ge_merged
 bac_2014_arabic_tm_merged	=bac_2014_arabic_ge_merged
 bac_2014_civics_se_merged	20	2894		s		هندسة مدنية
 bac_2014_economy_ge_merged	7	1791		s		القيادة والاتصال والدافعية، النظام المصرفي، السوق والأسعار
-bac_2014_engineering_tm_merged	100	24150		s		هندسة مدنية
+bac_2014_engineering_tm_merged	100	24150		s		مدنية ص 1، ميكانيكية ص 21، طرائق ص 53، كهربائية ص 71
 bac_2014_english_ge_merged	6	1790		s		Advertising and consumers
 bac_2014_english_le_merged	6	1978		s		Education
 bac_2014_english_lp_merged	6	1830		s		Ancient civilizations
@@ -34930,12 +34930,12 @@ bac_2014_french_lp_merged	8	2458		s		La pollution et l'environnement
 bac_2014_french_mt_merged	=bac_2014_french_ge_merged
 bac_2014_french_se_merged	=bac_2014_french_ge_merged
 bac_2014_french_tm_merged	=bac_2014_french_ge_merged
-bac_2014_hisgeo_ge_merged	13	2847		s		الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية
-bac_2014_hisgeo_le_merged	11	2549		s		الثورة التحريرية الجزائرية، المبادلات والعولمة، عالم الشمال وعالم الجنوب
-bac_2014_hisgeo_lp_merged	20	3665		s		الولايات المتحدة والاتحاد الأوروبي، شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية
-bac_2014_hisgeo_mt_merged	=bac_2014_hisgeo_ge_merged
-bac_2014_hisgeo_se_merged	=bac_2014_hisgeo_ge_merged
-bac_2014_hisgeo_tm_merged	=bac_2014_hisgeo_ge_merged
+bac_2014_hisgeo_ge_merged	11	2304		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2014_hisgeo_le_merged	11	2549		s		الثورة التحريرية الجزائرية، عالم الشمال وعالم الجنوب، المبادلات والعولمة
+bac_2014_hisgeo_lp_merged	20	3665		s		الولايات المتحدة والاتحاد الأوروبي، شرق وجنوب شرق آسيا، المبادلات والعولمة
+bac_2014_hisgeo_mt_merged	13	2847		s		الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية
+bac_2014_hisgeo_se_merged	=bac_2014_hisgeo_mt_merged
+bac_2014_hisgeo_tm_merged	=bac_2014_hisgeo_mt_merged
 bac_2014_islamic_ge_merged	6	1795		s		العقيدة ووسائل تثبيتها، القيم في القرآن الكريم، مصادر التشريع الإسلامي
 bac_2014_islamic_le_merged	=bac_2014_islamic_ge_merged
 bac_2014_islamic_lp_merged	=bac_2014_islamic_ge_merged
@@ -34976,7 +34976,7 @@ bac_2015_arabic_se_merged	=bac_2015_arabic_ge_merged
 bac_2015_arabic_tm_merged	=bac_2015_arabic_ge_merged
 bac_2015_civics_se_merged	16	2443		s		هندسة مدنية
 bac_2015_economy_ge_merged	6	708		s		السوق والأسعار، القيادة والاتصال والدافعية، التضخم
-bac_2015_engineering_tm_merged	102	19215		s		هندسة مدنية
+bac_2015_engineering_tm_merged	102	19215		s		مدنية ص 1، ميكانيكية ص 17، طرائق ص 51، كهربائية ص 70
 bac_2015_english_ge_merged	6	971		s		Food and health, Astronomy and space
 bac_2015_english_le_merged	6	1853		s		Education
 bac_2015_english_lp_merged	6	1940		s		Education
@@ -34989,12 +34989,12 @@ bac_2015_french_lp_merged	7	792		s		La guerre de libération, La télévision et
 bac_2015_french_mt_merged	=bac_2015_french_ge_merged
 bac_2015_french_se_merged	=bac_2015_french_ge_merged
 bac_2015_french_tm_merged	=bac_2015_french_ge_merged
-bac_2015_hisgeo_ge_merged	13	4394		s		الثورة التحريرية الجزائرية، الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة
+bac_2015_hisgeo_ge_merged	18	5179		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، المبادلات والعولمة
 bac_2015_hisgeo_le_merged	14	1821		s		الثورة التحريرية الجزائرية، شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
-bac_2015_hisgeo_lp_merged	11	1504		s		الثورة التحريرية الجزائرية، المبادلات والعولمة، شرق وجنوب شرق آسيا
-bac_2015_hisgeo_mt_merged	=bac_2015_hisgeo_ge_merged
-bac_2015_hisgeo_se_merged	=bac_2015_hisgeo_ge_merged
-bac_2015_hisgeo_tm_merged	=bac_2015_hisgeo_ge_merged
+bac_2015_hisgeo_lp_merged	11	1504		s		الثورة التحريرية الجزائرية، شرق وجنوب شرق آسيا، المبادلات والعولمة
+bac_2015_hisgeo_mt_merged	13	4394		s		الثورة التحريرية الجزائرية، الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة
+bac_2015_hisgeo_se_merged	=bac_2015_hisgeo_mt_merged
+bac_2015_hisgeo_tm_merged	=bac_2015_hisgeo_mt_merged
 bac_2015_islamic_ge_merged	6	2135		s		العقيدة ووسائل تثبيتها، الجرائم والعقوبات، الوقف والصدقة الجارية
 bac_2015_islamic_le_merged	=bac_2015_islamic_ge_merged
 bac_2015_islamic_lp_merged	=bac_2015_islamic_ge_merged
@@ -35035,7 +35035,7 @@ bac_2016_arabic_se_merged	=bac_2016_arabic_ge_merged
 bac_2016_arabic_tm_merged	=bac_2016_arabic_ge_merged
 bac_2016_civics_se_merged	17	1968		s		هندسة مدنية
 bac_2016_economy_ge_merged	7	919		s		القيادة والاتصال والدافعية، النظام المصرفي، السوق والأسعار
-bac_2016_engineering_tm_merged	116	13081		s		هندسة مدنية
+bac_2016_engineering_tm_merged	116	13081		s		مدنية ص 1، ميكانيكية ص 18، طرائق ص 62، كهربائية ص 84
 bac_2016_english_ge_merged	6	857		s		Astronomy and space
 bac_2016_english_le_merged	6	1125		s		Business ethics and corruption
 bac_2016_english_lp_merged	6	887		s		Education
@@ -35048,12 +35048,12 @@ bac_2016_french_lp_merged	7	1182		s		L'école et la lecture, La guerre de libér
 bac_2016_french_mt_merged	=bac_2016_french_ge_merged
 bac_2016_french_se_merged	=bac_2016_french_ge_merged
 bac_2016_french_tm_merged	=bac_2016_french_ge_merged
-bac_2016_hisgeo_ge_merged	16	1728		s		الثورة التحريرية الجزائرية، العالم الثالث وعدم الانحياز، المبادلات والعولمة
+bac_2016_hisgeo_ge_merged	14	1617		s		الحرب الباردة والثنائية القطبية، المبادلات والعولمة، الثورة التحريرية الجزائرية
 bac_2016_hisgeo_le_merged	14	1469		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، العالم الثالث وعدم الانحياز
 bac_2016_hisgeo_lp_merged	15	1658		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، الولايات المتحدة والاتحاد الأوروبي
-bac_2016_hisgeo_mt_merged	=bac_2016_hisgeo_ge_merged
-bac_2016_hisgeo_se_merged	=bac_2016_hisgeo_ge_merged
-bac_2016_hisgeo_tm_merged	=bac_2016_hisgeo_ge_merged
+bac_2016_hisgeo_mt_merged	16	1728		s		الثورة التحريرية الجزائرية، العالم الثالث وعدم الانحياز، المبادلات والعولمة
+bac_2016_hisgeo_se_merged	=bac_2016_hisgeo_mt_merged
+bac_2016_hisgeo_tm_merged	=bac_2016_hisgeo_mt_merged
 bac_2016_islamic_ge_merged	5	619		s		الجرائم والعقوبات، المساواة أمام أحكام الشريعة
 bac_2016_islamic_le_merged	=bac_2016_islamic_ge_merged
 bac_2016_islamic_lp_merged	=bac_2016_islamic_ge_merged
@@ -35094,7 +35094,7 @@ bac_2017_arabic_se_merged	=bac_2017_arabic_ge_merged
 bac_2017_arabic_tm_merged	=bac_2017_arabic_ge_merged
 bac_2017_civics_se_merged	15	2268		s		هندسة مدنية
 bac_2017_economy_ge_merged	8	1210		s		القيادة والاتصال والدافعية، التجارة الخارجية، النظام المصرفي
-bac_2017_engineering_tm_merged	92	14019		s		هندسة مدنية، هندسة كهربائية
+bac_2017_engineering_tm_merged	92	14019		s		مدنية ص 1، ميكانيكية ص 20، طرائق ص 53، كهربائية ص 69
 bac_2017_english_ge_merged	6	1552		s		Food and health
 bac_2017_english_le_merged	6	2111		s		Family and generations, Ancient civilizations
 bac_2017_english_lp_merged	6	2097		s		Education
@@ -35107,12 +35107,12 @@ bac_2017_french_lp_merged	7	1024		s		La guerre de libération
 bac_2017_french_mt_merged	=bac_2017_french_ge_merged
 bac_2017_french_se_merged	=bac_2017_french_ge_merged
 bac_2017_french_tm_merged	=bac_2017_french_ge_merged
-bac_2017_hisgeo_ge_merged	9	838		s		عالم الشمال وعالم الجنوب، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2017_hisgeo_ge_merged	13	6702		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
 bac_2017_hisgeo_le_merged	9	1328		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، شرق وجنوب شرق آسيا
 bac_2017_hisgeo_lp_merged	15	2118		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
-bac_2017_hisgeo_mt_merged	=bac_2017_hisgeo_ge_merged
-bac_2017_hisgeo_se_merged	=bac_2017_hisgeo_ge_merged
-bac_2017_hisgeo_tm_merged	=bac_2017_hisgeo_ge_merged
+bac_2017_hisgeo_mt_merged	9	838		s		عالم الشمال وعالم الجنوب، الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2017_hisgeo_se_merged	=bac_2017_hisgeo_mt_merged
+bac_2017_hisgeo_tm_merged	=bac_2017_hisgeo_mt_merged
 bac_2017_islamic_ge_merged	6	1229		s		حقوق الإنسان وخطبة حجة الوداع، المعاملات المالية والربا، النسب والتبني والكفالة
 bac_2017_islamic_le_merged	=bac_2017_islamic_ge_merged
 bac_2017_islamic_lp_merged	=bac_2017_islamic_ge_merged
@@ -35153,7 +35153,7 @@ bac_2018_arabic_se_merged	=bac_2018_arabic_ge_merged
 bac_2018_arabic_tm_merged	=bac_2018_arabic_ge_merged
 bac_2018_civics_se_merged	17	1980		s		هندسة مدنية
 bac_2018_economy_ge_merged	9	1229		s		القيادة والاتصال والدافعية، التجارة الخارجية، الصرف
-bac_2018_engineering_tm_merged	100	18866		s		هندسة مدنية
+bac_2018_engineering_tm_merged	100	18866		s		مدنية ص 1، ميكانيكية ص 18، طرائق ص 54، كهربائية ص 73
 bac_2018_english_ge_merged	6	1716		s		Business ethics and corruption, Advertising and consumers
 bac_2018_english_le_merged	7	1235		s		Ancient civilizations
 bac_2018_english_lp_merged	6	1402		s		Ancient civilizations, Education
@@ -35166,12 +35166,12 @@ bac_2018_french_lp_merged	10	939		s		La guerre de libération
 bac_2018_french_mt_merged	=bac_2018_french_ge_merged
 bac_2018_french_se_merged	=bac_2018_french_ge_merged
 bac_2018_french_tm_merged	=bac_2018_french_ge_merged
-bac_2018_hisgeo_ge_merged	9	492		s		الثورة التحريرية الجزائرية، العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية
-bac_2018_hisgeo_le_merged	9	2268		s		الحرب الباردة والثنائية القطبية، عالم الشمال وعالم الجنوب
+bac_2018_hisgeo_ge_merged	14	2250		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2018_hisgeo_le_merged	9	2268		s		الحرب الباردة والثنائية القطبية، عالم الشمال وعالم الجنوب، العالم الثالث وعدم الانحياز
 bac_2018_hisgeo_lp_merged	15	1701		s		العالم الثالث وعدم الانحياز، الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية
-bac_2018_hisgeo_mt_merged	=bac_2018_hisgeo_ge_merged
-bac_2018_hisgeo_se_merged	=bac_2018_hisgeo_ge_merged
-bac_2018_hisgeo_tm_merged	=bac_2018_hisgeo_ge_merged
+bac_2018_hisgeo_mt_merged	9	492		s		الثورة التحريرية الجزائرية، العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية
+bac_2018_hisgeo_se_merged	=bac_2018_hisgeo_mt_merged
+bac_2018_hisgeo_tm_merged	=bac_2018_hisgeo_mt_merged
 bac_2018_islamic_ge_merged	10	1297		s		الوقف والصدقة الجارية، علاقة المسلمين بغيرهم، المعاملات المالية والربا
 bac_2018_islamic_le_merged	=bac_2018_islamic_ge_merged
 bac_2018_islamic_lp_merged	=bac_2018_islamic_ge_merged
@@ -35212,7 +35212,7 @@ bac_2019_arabic_se_merged	=bac_2019_arabic_ge_merged
 bac_2019_arabic_tm_merged	=bac_2019_arabic_ge_merged
 bac_2019_civics_se_merged	17	1161		s		هندسة مدنية
 bac_2019_economy_ge_merged	10	2155		s		القيادة والاتصال والدافعية، السوق والأسعار، التجارة الخارجية
-bac_2019_engineering_tm_merged	108	11605		s		هندسة مدنية
+bac_2019_engineering_tm_merged	108	11605		s		مدنية ص 1، ميكانيكية ص 18، طرائق ص 58، كهربائية ص 79
 bac_2019_english_ge_merged	6	1426		s		Business ethics and corruption
 bac_2019_english_le_merged	6	1633		s		Business ethics and corruption, Education
 bac_2019_english_lp_merged	6	853		s		Education
@@ -35225,12 +35225,12 @@ bac_2019_french_lp_merged	8	2606		s		La guerre de libération
 bac_2019_french_mt_merged	=bac_2019_french_ge_merged
 bac_2019_french_se_merged	=bac_2019_french_ge_merged
 bac_2019_french_tm_merged	=bac_2019_french_ge_merged
-bac_2019_hisgeo_ge_merged	11	1415		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2019_hisgeo_ge_merged	12	1274		s		المبادلات والعولمة، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
 bac_2019_hisgeo_le_merged	11	2455		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي، العالم الثالث وعدم الانحياز
 bac_2019_hisgeo_lp_merged	12	2984		s		الولايات المتحدة والاتحاد الأوروبي، الهند والبرازيل، العالم الثالث وعدم الانحياز
-bac_2019_hisgeo_mt_merged	=bac_2019_hisgeo_ge_merged
-bac_2019_hisgeo_se_merged	=bac_2019_hisgeo_ge_merged
-bac_2019_hisgeo_tm_merged	=bac_2019_hisgeo_ge_merged
+bac_2019_hisgeo_mt_merged	11	1415		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة
+bac_2019_hisgeo_se_merged	=bac_2019_hisgeo_mt_merged
+bac_2019_hisgeo_tm_merged	=bac_2019_hisgeo_mt_merged
 bac_2019_islamic_ge_merged	8	1409		s		مصادر التشريع الإسلامي، المعاملات المالية والربا، الوقف والصدقة الجارية
 bac_2019_islamic_le_merged	=bac_2019_islamic_ge_merged
 bac_2019_islamic_lp_merged	=bac_2019_islamic_ge_merged
@@ -35271,7 +35271,7 @@ bac_2020_arabic_se_merged	=bac_2020_arabic_ge_merged
 bac_2020_arabic_tm_merged	=bac_2020_arabic_ge_merged
 bac_2020_civics_se_merged	19	949		s		هندسة مدنية
 bac_2020_economy_ge_merged	11	1328		s		السوق والأسعار، التجارة الخارجية، النقود
-bac_2020_engineering_tm_merged	103	10026		s		هندسة مدنية
+bac_2020_engineering_tm_merged	103	10026		s		مدنية ص 1، ميكانيكية ص 20، طرائق ص 52، كهربائية ص 69
 bac_2020_english_ge_merged	6	907		s		Food and health
 bac_2020_english_le_merged	6	2043		s		Business ethics and corruption, Education
 bac_2020_english_lp_merged	6	1972		s		Ancient civilizations, Education
@@ -35284,12 +35284,12 @@ bac_2020_french_lp_merged	8	983		s		La guerre de libération, L'école et la lec
 bac_2020_french_mt_merged	=bac_2020_french_ge_merged
 bac_2020_french_se_merged	=bac_2020_french_ge_merged
 bac_2020_french_tm_merged	=bac_2020_french_ge_merged
-bac_2020_hisgeo_ge_merged	11	980		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
+bac_2020_hisgeo_ge_merged	15	1262		s		المبادلات والعولمة، عالم الشمال وعالم الجنوب، الولايات المتحدة والاتحاد الأوروبي
 bac_2020_hisgeo_le_merged	11	1551		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، المبادلات والعولمة
 bac_2020_hisgeo_lp_merged	15	1678		s		الحرب الباردة والثنائية القطبية، المبادلات والعولمة، الثورة التحريرية الجزائرية
-bac_2020_hisgeo_mt_merged	=bac_2020_hisgeo_ge_merged
-bac_2020_hisgeo_se_merged	=bac_2020_hisgeo_ge_merged
-bac_2020_hisgeo_tm_merged	=bac_2020_hisgeo_ge_merged
+bac_2020_hisgeo_mt_merged	11	980		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
+bac_2020_hisgeo_se_merged	=bac_2020_hisgeo_mt_merged
+bac_2020_hisgeo_tm_merged	=bac_2020_hisgeo_mt_merged
 bac_2020_islamic_ge_merged	8	1150		s		الجرائم والعقوبات، مقاصد الشريعة الإسلامية، النسب والتبني والكفالة
 bac_2020_islamic_le_merged	=bac_2020_islamic_ge_merged
 bac_2020_islamic_lp_merged	=bac_2020_islamic_ge_merged
@@ -35330,7 +35330,7 @@ bac_2021_arabic_se_merged	=bac_2021_arabic_ge_merged
 bac_2021_arabic_tm_merged	=bac_2021_arabic_ge_merged
 bac_2021_civics_se_merged	19	1345		s		هندسة مدنية
 bac_2021_economy_ge_merged	10	1257		s		القيادة والاتصال والدافعية، السوق والأسعار، التجارة الخارجية
-bac_2021_engineering_tm_merged	103	8819		s		هندسة مدنية
+bac_2021_engineering_tm_merged	103	8819		s		مدنية ص 1، ميكانيكية ص 20، طرائق ص 57، كهربائية ص 79
 bac_2021_english_ge_merged	6	1514		s		Food and health, Business ethics and corruption
 bac_2021_english_le_merged	6	1264		s		Ancient civilizations
 bac_2021_english_lp_merged	6	1558		s		Business ethics and corruption
@@ -35343,12 +35343,12 @@ bac_2021_french_lp_merged	8	1458		s		La guerre de libération
 bac_2021_french_mt_merged	=bac_2021_french_ge_merged
 bac_2021_french_se_merged	=bac_2021_french_ge_merged
 bac_2021_french_tm_merged	=bac_2021_french_ge_merged
-bac_2021_hisgeo_ge_merged	10	1104		s		الولايات المتحدة والاتحاد الأوروبي، بناء الدولة الجزائرية بعد الاستقلال، الحرب الباردة والثنائية القطبية
+bac_2021_hisgeo_ge_merged	13	1375		s		المبادلات والعولمة، العالم الثالث وعدم الانحياز، شرق وجنوب شرق آسيا
 bac_2021_hisgeo_le_merged	11	1255		s		الحرب الباردة والثنائية القطبية، شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
-bac_2021_hisgeo_lp_merged	13	1482		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة
-bac_2021_hisgeo_mt_merged	=bac_2021_hisgeo_ge_merged
-bac_2021_hisgeo_se_merged	=bac_2021_hisgeo_ge_merged
-bac_2021_hisgeo_tm_merged	=bac_2021_hisgeo_ge_merged
+bac_2021_hisgeo_lp_merged	13	1482		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي، شرق وجنوب شرق آسيا
+bac_2021_hisgeo_mt_merged	10	1104		s		الولايات المتحدة والاتحاد الأوروبي، بناء الدولة الجزائرية بعد الاستقلال، الحرب الباردة والثنائية القطبية
+bac_2021_hisgeo_se_merged	=bac_2021_hisgeo_mt_merged
+bac_2021_hisgeo_tm_merged	=bac_2021_hisgeo_mt_merged
 bac_2021_islamic_ge_merged	8	1187		s		الجرائم والعقوبات، الميراث، العقيدة ووسائل تثبيتها
 bac_2021_islamic_le_merged	=bac_2021_islamic_ge_merged
 bac_2021_islamic_lp_merged	=bac_2021_islamic_ge_merged
@@ -35389,7 +35389,7 @@ bac_2022_arabic_se_merged	=bac_2022_arabic_ge_merged
 bac_2022_arabic_tm_merged	=bac_2022_arabic_ge_merged
 bac_2022_civics_se_merged	21	1457		s		هندسة مدنية
 bac_2022_economy_ge_merged	10	1182		s		القيادة والاتصال والدافعية، النظام المصرفي، السوق والأسعار
-bac_2022_engineering_tm_merged	110	10128		s		هندسة مدنية
+bac_2022_engineering_tm_merged	110	10128		s		مدنية ص 1، ميكانيكية ص 22، طرائق ص 63، كهربائية ص 82
 bac_2022_english_ge_merged	6	1569		s		Food and health
 bac_2022_english_le_merged	6	1379		s		Education
 bac_2022_english_lp_merged	6	1791		s		Advertising and consumers, Counterfeiting
@@ -35402,12 +35402,12 @@ bac_2022_french_lp_merged	8	1914		s		La guerre de libération, La télévision e
 bac_2022_french_mt_merged	=bac_2022_french_ge_merged
 bac_2022_french_se_merged	=bac_2022_french_ge_merged
 bac_2022_french_tm_merged	=bac_2022_french_ge_merged
-bac_2022_hisgeo_ge_merged	9	1113		s		العالم الثالث وعدم الانحياز، المبادلات والعولمة، الثورة التحريرية الجزائرية
-bac_2022_hisgeo_le_merged	9	1200		s		العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
-bac_2022_hisgeo_lp_merged	15	1658		s		الحرب الباردة والثنائية القطبية، العالم الثالث وعدم الانحياز، الثورة التحريرية الجزائرية
-bac_2022_hisgeo_mt_merged	=bac_2022_hisgeo_ge_merged
-bac_2022_hisgeo_se_merged	=bac_2022_hisgeo_ge_merged
-bac_2022_hisgeo_tm_merged	=bac_2022_hisgeo_ge_merged
+bac_2022_hisgeo_ge_merged	11	1024		s		الولايات المتحدة والاتحاد الأوروبي، عالم الشمال وعالم الجنوب، الحرب الباردة والثنائية القطبية
+bac_2022_hisgeo_le_merged	9	1200		s		العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2022_hisgeo_lp_merged	15	1658		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، العالم الثالث وعدم الانحياز
+bac_2022_hisgeo_mt_merged	9	1113		s		العالم الثالث وعدم الانحياز، المبادلات والعولمة، الثورة التحريرية الجزائرية
+bac_2022_hisgeo_se_merged	=bac_2022_hisgeo_mt_merged
+bac_2022_hisgeo_tm_merged	=bac_2022_hisgeo_mt_merged
 bac_2022_islamic_ge_merged	8	1471		s		الجرائم والعقوبات، مقاصد الشريعة الإسلامية، المعاملات المالية والربا
 bac_2022_islamic_le_merged	=bac_2022_islamic_ge_merged
 bac_2022_islamic_lp_merged	=bac_2022_islamic_ge_merged
@@ -35447,7 +35447,7 @@ bac_2023_arabic_mt_merged	=bac_2023_arabic_ge_merged
 bac_2023_arabic_se_merged	=bac_2023_arabic_ge_merged
 bac_2023_arabic_tm_merged	=bac_2023_arabic_ge_merged
 bac_2023_economy_ge_merged	11	858		s		القيادة والاتصال والدافعية، السوق والأسعار، وظائف الإدارة
-bac_2023_engineering_tm_merged	113	2866		s		هندسة مدنية
+bac_2023_engineering_tm_merged	113	2866		s		مدنية ص 1، ميكانيكية ص 27، طرائق ص 62، كهربائية ص 83
 bac_2023_english_ge_merged	6	343		s		Astronomy and space
 bac_2023_english_le_merged	6	420		s		Education
 bac_2023_english_lp_merged	6	235		s		Education
@@ -35460,12 +35460,12 @@ bac_2023_french_ge_merged	7	740		s		La guerre de libération
 bac_2023_french_mt_merged	=bac_2023_french_ge_merged
 bac_2023_french_se_merged	=bac_2023_french_ge_merged
 bac_2023_french_tm_merged	=bac_2023_french_ge_merged
-bac_2023_hisgeo_ge_merged	9	859		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2023_hisgeo_ge_merged	10	720		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، المبادلات والعولمة
 bac_2023_hisgeo_le_merged	10	436		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية
-bac_2023_hisgeo_lp_merged	7	506		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي
-bac_2023_hisgeo_mt_merged	=bac_2023_hisgeo_ge_merged
-bac_2023_hisgeo_se_merged	=bac_2023_hisgeo_ge_merged
-bac_2023_hisgeo_tm_merged	=bac_2023_hisgeo_ge_merged
+bac_2023_hisgeo_lp_merged	12	731		s		المبادلات والعولمة، عالم الشمال وعالم الجنوب، الثورة التحريرية الجزائرية
+bac_2023_hisgeo_mt_merged	9	859		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2023_hisgeo_se_merged	=bac_2023_hisgeo_mt_merged
+bac_2023_hisgeo_tm_merged	=bac_2023_hisgeo_mt_merged
 bac_2023_islamic_ge_merged	8	795		s		الجرائم والعقوبات، مصادر التشريع الإسلامي، الميراث
 bac_2023_islamic_le_merged	=bac_2023_islamic_ge_merged
 bac_2023_islamic_lp_merged	=bac_2023_islamic_ge_merged
@@ -35505,7 +35505,7 @@ bac_2024_arabic_mt_merged	=bac_2024_arabic_ge_merged
 bac_2024_arabic_se_merged	=bac_2024_arabic_ge_merged
 bac_2024_arabic_tm_merged	=bac_2024_arabic_ge_merged
 bac_2024_economy_ge_merged	7	1386		s		الصرف، السوق والأسعار، النظام المصرفي
-bac_2024_engineering_tm_merged	127	7219		s		هندسة مدنية، هندسة كهربائية
+bac_2024_engineering_tm_merged	127	7219		s		مدنية ص 1، ميكانيكية ص 23، طرائق ص 68، كهربائية ص 91
 bac_2024_english_ge_merged	6	1134		s		Food and health
 bac_2024_english_le_merged	6	1692		s		Ancient civilizations
 bac_2024_english_lp_merged	6	1070		s		Education
@@ -35518,12 +35518,12 @@ bac_2024_french_ge_merged	7	1531		s		La guerre de libération
 bac_2024_french_mt_merged	=bac_2024_french_ge_merged
 bac_2024_french_se_merged	=bac_2024_french_ge_merged
 bac_2024_french_tm_merged	=bac_2024_french_ge_merged
-bac_2024_hisgeo_ge_merged	11	972		s		شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
+bac_2024_hisgeo_ge_merged	10	2286		s		القضية الفلسطينية، الولايات المتحدة والاتحاد الأوروبي، الاقتصاد الجزائري وحوض المتوسط
 bac_2024_hisgeo_le_merged	10	1886		s		شرق وجنوب شرق آسيا، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
-bac_2024_hisgeo_lp_merged	7	1106		s		شرق وجنوب شرق آسيا، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
-bac_2024_hisgeo_mt_merged	=bac_2024_hisgeo_ge_merged
-bac_2024_hisgeo_se_merged	=bac_2024_hisgeo_ge_merged
-bac_2024_hisgeo_tm_merged	=bac_2024_hisgeo_ge_merged
+bac_2024_hisgeo_lp_merged	11	1208		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
+bac_2024_hisgeo_mt_merged	11	972		s		شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
+bac_2024_hisgeo_se_merged	=bac_2024_hisgeo_mt_merged
+bac_2024_hisgeo_tm_merged	=bac_2024_hisgeo_mt_merged
 bac_2024_islamic_ge_merged	6	1107		s		مصادر التشريع الإسلامي، العقيدة ووسائل تثبيتها، الجرائم والعقوبات
 bac_2024_islamic_le_merged	=bac_2024_islamic_ge_merged
 bac_2024_islamic_lp_merged	=bac_2024_islamic_ge_merged
@@ -35563,7 +35563,7 @@ bac_2025_arabic_mt_merged	=bac_2025_arabic_ge_merged
 bac_2025_arabic_se_merged	=bac_2025_arabic_ge_merged
 bac_2025_arabic_tm_merged	=bac_2025_arabic_ge_merged
 bac_2025_economy_ge_merged	10	1782		s		القيادة والاتصال والدافعية، السوق والأسعار
-bac_2025_engineering_tm_merged	96	8258		s		هندسة مدنية
+bac_2025_engineering_tm_merged	96	8258		s		مدنية ص 1، ميكانيكية ص 20، طرائق ص 46، كهربائية ص 65
 bac_2025_english_ge_merged	6	1904		s		Health and diseases
 bac_2025_english_le_merged	6	2076		s		Ancient civilizations
 bac_2025_english_lp_merged	6	2029		s		Ancient civilizations
@@ -35576,12 +35576,12 @@ bac_2025_french_ge_merged	6	3424		s		L'école et la lecture, Les inventions et l
 bac_2025_french_mt_merged	=bac_2025_french_ge_merged
 bac_2025_french_se_merged	=bac_2025_french_ge_merged
 bac_2025_french_tm_merged	=bac_2025_french_ge_merged
-bac_2025_hisgeo_ge_merged	9	2479		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2025_hisgeo_ge_merged	10	3052		s		شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
 bac_2025_hisgeo_le_merged	9	2520		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، الولايات المتحدة والاتحاد الأوروبي
-bac_2025_hisgeo_lp_merged	=bac_2025_hisgeo_le_merged
-bac_2025_hisgeo_mt_merged	=bac_2025_hisgeo_ge_merged
-bac_2025_hisgeo_se_merged	=bac_2025_hisgeo_ge_merged
-bac_2025_hisgeo_tm_merged	=bac_2025_hisgeo_ge_merged
+bac_2025_hisgeo_lp_merged	12	2994		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية
+bac_2025_hisgeo_mt_merged	9	2479		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية
+bac_2025_hisgeo_se_merged	=bac_2025_hisgeo_mt_merged
+bac_2025_hisgeo_tm_merged	=bac_2025_hisgeo_mt_merged
 bac_2025_islamic_ge_merged	6	2114		s		مقاصد الشريعة الإسلامية، العقيدة ووسائل تثبيتها، الميراث
 bac_2025_islamic_le_merged	=bac_2025_islamic_ge_merged
 bac_2025_islamic_lp_merged	=bac_2025_islamic_ge_merged
@@ -35621,7 +35621,7 @@ bac_2026_arabic_mt_merged	=bac_2026_arabic_ge_merged
 bac_2026_arabic_se_merged	=bac_2026_arabic_ge_merged
 bac_2026_arabic_tm_merged	=bac_2026_arabic_ge_merged
 bac_2026_economy_ge_merged	10	1388		s		القيادة والاتصال والدافعية، السوق والأسعار، النقود
-bac_2026_engineering_tm_merged	112	9211		s		هندسة مدنية
+bac_2026_engineering_tm_merged	112	9211		s		مدنية ص 1، ميكانيكية ص 20، طرائق ص 59، كهربائية ص 79
 bac_2026_english_ge_merged	6	1090		s		Food and health, Astronomy and space
 bac_2026_english_le_merged	6	1053		s		Education
 bac_2026_english_lp_merged	6	290		s		Education
@@ -35634,12 +35634,12 @@ bac_2026_french_ge_merged	7	1440		s		La guerre de libération
 bac_2026_french_mt_merged	=bac_2026_french_ge_merged
 bac_2026_french_se_merged	=bac_2026_french_ge_merged
 bac_2026_french_tm_merged	=bac_2026_french_ge_merged
-bac_2026_hisgeo_ge_merged	11	1360		s		العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية، شرق وجنوب شرق آسيا
-bac_2026_hisgeo_le_merged	11	1549		s		الحرب الباردة والثنائية القطبية، الهند والبرازيل، شرق وجنوب شرق آسيا
-bac_2026_hisgeo_lp_merged	=bac_2026_hisgeo_le_merged
-bac_2026_hisgeo_mt_merged	=bac_2026_hisgeo_ge_merged
-bac_2026_hisgeo_se_merged	=bac_2026_hisgeo_ge_merged
-bac_2026_hisgeo_tm_merged	=bac_2026_hisgeo_ge_merged
+bac_2026_hisgeo_ge_merged	14	1530		s		شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي، العالم الثالث وعدم الانحياز
+bac_2026_hisgeo_le_merged	11	1549		s		الحرب الباردة والثنائية القطبية، الهند والبرازيل، العالم الثالث وعدم الانحياز
+bac_2026_hisgeo_lp_merged	14	1351		s		شرق وجنوب شرق آسيا، المبادلات والعولمة، الحرب الباردة والثنائية القطبية
+bac_2026_hisgeo_mt_merged	11	1360		s		العالم الثالث وعدم الانحياز، الحرب الباردة والثنائية القطبية، شرق وجنوب شرق آسيا
+bac_2026_hisgeo_se_merged	=bac_2026_hisgeo_mt_merged
+bac_2026_hisgeo_tm_merged	=bac_2026_hisgeo_mt_merged
 bac_2026_islamic_ge_merged	6	1126		s		المعاملات المالية والربا، العقيدة ووسائل تثبيتها، الجرائم والعقوبات
 bac_2026_islamic_le_merged	=bac_2026_islamic_ge_merged
 bac_2026_islamic_lp_merged	=bac_2026_islamic_ge_merged

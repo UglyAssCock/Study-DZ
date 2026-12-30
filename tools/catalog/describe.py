@@ -139,12 +139,10 @@ def describe(reading, latest=(2026, 1)):
     subject, level = now['subject'], now['level']
     if subject == 'civics' and level.endswith('as'):
         subject = 'engineering'
-    title = titles().get(name, '')
-    if now['kind'] in ('exam', 'test', 'official'):
+    topic = title = titles().get(name, '')
+    if now['kind'] in ('exam', 'test') or now['kind'] == 'official' and not title:
         topics = topics_of(subject, level, simple(reading['text'][:60000]))
         topic = ('، ' if arabic(''.join(topics)) else ', ').join(topics)
-    else:
-        topic = title
     year = None
     if paper:
         year = _first(_year(h, int(now['term'] or 0), latest) for h in reading['headers'])

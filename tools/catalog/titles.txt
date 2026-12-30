@@ -1,6 +1,7 @@
 # The names of books, lessons and summaries, read by eye on their covers and first pages.
 # One line per document: file name without folder and .pdf = title shown in the app.
 # A book that is not listed here is shown as "الكتاب المدرسي".
+# An official paper that is listed here shows this line in place of its topics.
 1am_amazigh_t1_exam_55002 = الوثيقة المرافقة للمنهاج (للأساتذة)
 1am_arabic_book_bb256 = المقطع 2: حب الوطن
 1am_art_t1_exam_11868 = الوثيقة المرافقة: التربية الموسيقية (للأساتذة)
@@ -1653,3 +1654,23 @@
 5ap_science_t1_resume_b0a1d = ملخص كل الدروس
 5ap_science_t1_resume_b6831 = ملخصات التربية العلمية
 5ap_science_t1_resume_d5c39 = ملخص الفصل الأول
+bac_2008_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 14، طرائق ص 57، كهربائية ص 67
+bac_2009_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 15، طرائق ص 57، كهربائية ص 69
+bac_2009_hisgeo_ge_merged = التصحيح النموذجي فقط، ورقة الأسئلة غير متوفرة
+bac_2010_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 21، طرائق ص 63، كهربائية ص 79
+bac_2011_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 16، طرائق ص 58، كهربائية ص 74
+bac_2012_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 15، طرائق ص 47، كهربائية ص 71
+bac_2013_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 13، طرائق ص 45، كهربائية ص 63
+bac_2014_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 21، طرائق ص 53، كهربائية ص 71
+bac_2015_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 17، طرائق ص 51، كهربائية ص 70
+bac_2016_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 18، طرائق ص 62، كهربائية ص 84
+bac_2017_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 20، طرائق ص 53، كهربائية ص 69
+bac_2018_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 18، طرائق ص 54، كهربائية ص 73
+bac_2019_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 18، طرائق ص 58، كهربائية ص 79
+bac_2020_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 20، طرائق ص 52، كهربائية ص 69
+bac_2021_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 20، طرائق ص 57، كهربائية ص 79
+bac_2022_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 22، طرائق ص 63، كهربائية ص 82
+bac_2023_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 27، طرائق ص 62، كهربائية ص 83
+bac_2024_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 23، طرائق ص 68، كهربائية ص 91
+bac_2025_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 20، طرائق ص 46، كهربائية ص 65
+bac_2026_engineering_tm_merged = مدنية ص 1، ميكانيكية ص 20، طرائق ص 59، كهربائية ص 79
