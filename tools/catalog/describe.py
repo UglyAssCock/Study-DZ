@@ -76,7 +76,7 @@ def changes_of(words):
             change['kind'] = w
         elif w in _STREAMS:
             change['stream'] = w
-        elif w not in ('mock', 'hide'):
+        elif w not in ('mock', 'solved', 'hide'):
             change['subject'] = w
     return change, 'mock' in words
 
@@ -148,7 +148,7 @@ def describe(reading, latest=(2026, 1)):
     year = None
     if paper:
         year = _first(_year(h, int(now['term'] or 0), latest) for h in reading['headers'])
-    flags = 's' if has_solution(reading['tops']) and now['kind'] != 'book' or _SOLVED_TITLE.search(fold(title)) else ''
+    flags = 's' if 'solved' in fix or has_solution(reading['tops']) and now['kind'] != 'book' or _SOLVED_TITLE.search(fold(title)) else ''
     flags += 'm' if mock and paper else ''
     if paper:
         flags += _first(identity.streams_of(level, h) for h in heads) or ''

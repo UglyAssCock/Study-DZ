@@ -23,6 +23,7 @@ class Rules(unittest.TestCase):
         # A paper that is really for the second year keeps its stream, one for the first year cannot.
         self.assertEqual(compose(apply(p, changes_of(['2as', 't2'])[0])), '2as_math_se_t2_exam_186')
         self.assertEqual(compose(apply(p, changes_of(['1as'])[0])), '1as_math_t1_exam_186')
+        self.assertEqual(changes_of(['solved']), ({}, False))
 
     def test_years(self):
         self.assertEqual(year_of(['السنة الدراسية: 2023/2024']), 2023)

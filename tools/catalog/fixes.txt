@@ -1,6 +1,6 @@
 # Documents that are not what their file name says, checked by eye.
 # file name = what is different: a level (2as), a subject (math), a stream (se), a term (t2),
-# a kind (exam, test, lesson, resume, book), "mock" for a mock exam,
+# a kind (exam, test, lesson, resume, book), "mock" for a mock exam, "solved" when a solution was not noticed,
 # or "hide" for a damaged file and for a paper the library already has under its right name.
 1am_amazigh_t1_exam_55002 = lesson
 1am_arabic_t2_exam_43 = 3am t3
@@ -213,3 +213,44 @@
 5ap_french_book_38a26 = arabic
 5ap_math_t1_exam_36 = arabic
 5ap_math_t3_exam_67 = 3ap arabic
+5eme_2008_french_merged = solved
+5eme_2016_math_merged = solved
+5eme_2019_french_merged = solved
+bac_2008_arabic_ge_merged = solved
+bac_2008_arabic_le_merged = solved
+bac_2009_english_ge_merged = solved
+bac_2009_english_se_merged = solved
+bac_2009_french_ge_merged = solved
+bac_2009_french_le_merged = solved
+bac_2009_french_se_merged = solved
+bac_2012_math_se_merged = solved
+bac_2012_philo_ge_merged = solved
+bac_2012_philo_mt_merged = solved
+bac_2013_philo_mt_merged = solved
+bac_2015_math_se_merged = solved
+bac_2019_philo_ge_merged = solved
+bac_2023_english_lp_merged = solved
+bac_2023_law_ge_merged = solved
+bac_2024_english_ge_merged = solved
+bac_2024_law_ge_merged = solved
+bac_2024_philo_ge_merged = solved
+bac_2024_philo_mt_merged = solved
+bac_2025_english_ge_merged = solved
+bac_2025_philo_le_merged = solved
+bac_2025_philo_lp_merged = solved
+bac_2025_physics_se_merged = solved
+bem_2010_physics_merged = solved
+bem_2011_civics_merged = solved
+bem_2011_french_merged = solved
+bem_2013_english_merged = solved
+bem_2014_islamic_merged = solved
+bem_2019_english_merged = solved
+bem_2019_french_merged = solved
+bem_2019_physics_merged = solved
+bem_2020_english_merged = solved
+bem_2020_french_merged = solved
+bem_2020_hisgeo_merged = solved
+bem_2021_physics_merged = solved
+bem_2010_civics_merged = solved
+bem_2015_civics_merged = solved
+bac_2024_arabic_lp_merged = solved

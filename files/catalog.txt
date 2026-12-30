@@ -34509,12 +34509,41 @@ files/1as_tech_t1_exams_1_électrique.pdf	=1as_engineering_tc_st_t1_exam_1_élec
 5ap_science_t3_exam_19	2	469	2022	s		البيئة والنفايات، الفلك والزمن
 5ap_science_t3_exam_2090d	8	3500	2018	s	ابتدائية فرهي رشيد	البيئة والنفايات
 5ap_science_t3_exam_dfe5e	8	1618	2018	s	ابتدائية فرهي رشيد	البيئة والنفايات، الكهرباء، الفلك والزمن
+5eme_2008_arabic_merged	2	398		s		التلوث والبيئة
+5eme_2008_french_merged	2	440		s		La forêt et les arbres, La pollution et l'environnement
+5eme_2008_math_merged	2	373		s		المحيط والمساحة، الوقت والمدة
+5eme_2009_arabic_merged	2	1306		s		الريف والمدينة
+5eme_2009_french_merged	2	1301		s		Internet et la technologie, Les langues et la communication
+5eme_2009_math_merged	2	1062		s		المحيط والمساحة
+5eme_2010_arabic_merged	3	429		s		
+5eme_2010_french_merged	2	323		s		L'école et la lecture
+5eme_2010_math_merged	2	452		s		الأعداد العشرية
+5eme_2011_arabic_merged	2	363		s		
+5eme_2011_french_merged	2	339		s		L'école et la lecture
+5eme_2011_math_merged	3	416		s		الوقت والمدة
+5eme_2012_arabic_merged	2	439		s		
+5eme_2012_french_merged	2	339		s		Internet et la technologie, Les langues et la communication
+5eme_2012_math_merged	3	515		s		المحيط والمساحة، الأعداد العشرية، الأشكال الهندسية والإنشاء
+5eme_2013_arabic_merged	2	330		s		حب الوطن والثورة
+5eme_2013_french_merged	2	367		s		La solidarité
+5eme_2013_math_merged	3	129		s		الأعداد الكبيرة وترتيبها
+5eme_2014_arabic_merged	2	550		s		العلم والاختراعات
+5eme_2014_french_merged	2	490		s		Les métiers, Les animaux
+5eme_2014_math_merged	2	530		s		الأعداد الكبيرة وترتيبها، الأشكال الهندسية والإنشاء
+5eme_2015_arabic_merged	2	740		s		التلوث والبيئة
+5eme_2015_french_merged	2	822		s		L'école et la lecture
+5eme_2015_math_merged	2	836		s		الأشكال الهندسية والإنشاء، المحيط والمساحة، الضرب والقسمة
+5eme_2016_arabic_merged	2	296		s		الهجرة
+5eme_2016_french_merged	2	290		s		L'alimentation
+5eme_2016_math_merged	2	342		s		المحيط والمساحة
 5eme_2017_arabic_merged	2	160		s		الطبيعة
 5eme_2017_french_merged	2	171		s		Les métiers, La publicité et la consommation
+5eme_2017_math_merged	2	350		s		الأشكال الهندسية والإنشاء، التناسبية والنسب المئوية
 5eme_2018_arabic_merged	3	338		s		الصحة والغذاء، المدرسة والمطالعة
+5eme_2018_french_merged	2	187		s		Les animaux
 5eme_2018_math_merged	3	194		s		الأشكال الهندسية والإنشاء، المحيط والمساحة، القياس: الأطوال والكتل والسعات
 5eme_2019_arabic_merged	2	321		s		المدرسة والمطالعة
-5eme_2019_french_merged	2	374				Les contes
+5eme_2019_french_merged	2	374		s		Les contes
 5eme_2019_math_merged	3	328		s		الأشكال الهندسية والإنشاء
 5eme_2021_arabic_merged	3	529		s		المدرسة والمطالعة
 5eme_2021_french_merged	2	447		s		Les animaux
@@ -34526,8 +34555,8 @@ bac_2008_amazigh_lp_merged	=bac_2008_amazigh_ge_merged
 bac_2008_amazigh_mt_merged	=bac_2008_amazigh_ge_merged
 bac_2008_amazigh_se_merged	16	662		s		
 bac_2008_amazigh_tm_merged	=bac_2008_amazigh_ge_merged
-bac_2008_arabic_ge_merged	5	247				فن المقال
-bac_2008_arabic_le_merged	5	1357				شعر المنفى والحنين إلى الوطن
+bac_2008_arabic_ge_merged	5	247		s		فن المقال
+bac_2008_arabic_le_merged	5	1357		s		شعر المنفى والحنين إلى الوطن، النزعة الإنسانية وشعر المهجر، فن المقال
 bac_2008_arabic_lp_merged	5	239		s		النزعة الإنسانية وشعر المهجر
 bac_2008_arabic_mt_merged	=bac_2008_arabic_ge_merged
 bac_2008_arabic_se_merged	5	1177		s		فن المقال، النزعة الإنسانية وشعر المهجر
@@ -34539,7 +34568,7 @@ bac_2008_english_ge_merged	6	494		s		Advertising and consumers
 bac_2008_english_le_merged	7	597		s		Education, Family and generations
 bac_2008_english_lp_merged	6	580		s		Education
 bac_2008_english_mt_merged	=bac_2008_english_ge_merged
-bac_2008_english_se_merged	6	1269				Food and health
+bac_2008_english_se_merged	6	493		s		Advertising and consumers
 bac_2008_english_tm_merged	=bac_2008_english_ge_merged
 bac_2008_french_ge_merged	6	440		s		L'eau
 bac_2008_french_le_merged	6	2503		s		La guerre de libération, Les faits divers: vols et enquêtes
@@ -34557,15 +34586,15 @@ bac_2008_islamic_ge_merged	4	159		s		مصادر التشريع الإسلامي�
 bac_2008_islamic_le_merged	=bac_2008_islamic_ge_merged
 bac_2008_islamic_lp_merged	=bac_2008_islamic_ge_merged
 bac_2008_islamic_mt_merged	=bac_2008_islamic_ge_merged
-bac_2008_islamic_se_merged	4	2132		s		
+bac_2008_islamic_se_merged	=bac_2008_islamic_ge_merged
 bac_2008_islamic_tm_merged	=bac_2008_islamic_ge_merged
 bac_2008_law_ge_merged	5	224		s		عقد الشركة، علاقات العمل
 bac_2008_math_ge_merged	8	379		s		الإحصاء والتعديل الخطي، المتتاليات العددية، الاحتمالات
 bac_2008_math_le_merged	6	238		s		المتتاليات العددية، الموافقات والقسمة الإقليدية
 bac_2008_math_lp_merged	4	218		s		المتتاليات العددية، الموافقات والقسمة الإقليدية
-bac_2008_math_mt_merged	9	486		s		
+bac_2008_math_mt_merged	9	421		s		الهندسة في الفضاء، الأعداد المركبة، الموافقات والقسمة الإقليدية
 bac_2008_math_se_merged	9	851		s		الأعداد المركبة، الهندسة في الفضاء، الدوال الأصلية والتكامل
-bac_2008_math_tm_merged	=3as_physics_mt_t1_exam_ccc74
+bac_2008_math_tm_merged	8	399		s		الهندسة في الفضاء، المتتاليات العددية
 bac_2008_philo_ge_merged	4	225		s		السؤال والمشكلة الفلسفية، الرياضيات واليقين، المنطق والاستدلال
 bac_2008_philo_le_merged	4	2227		s		المنطق والاستدلال
 bac_2008_philo_lp_merged	4	217		s		الشعور واللاشعور، الذاكرة والخيال، اللغة والفكر
@@ -34594,17 +34623,17 @@ bac_2009_arabic_tm_merged	=bac_2009_arabic_ge_merged
 bac_2009_civics_se_merged	14	2155		s		هندسة مدنية
 bac_2009_economy_ge_merged	6	1106		s		السوق والأسعار، النقود
 bac_2009_engineering_tm_merged	88	12822		s		هندسة مدنية
-bac_2009_english_ge_merged	6	961				Advertising and consumers, Business ethics and corruption
+bac_2009_english_ge_merged	6	961		s		Advertising and consumers, Business ethics and corruption
 bac_2009_english_le_merged	6	1488		s		Health and diseases
 bac_2009_english_lp_merged	6	965		s		
 bac_2009_english_mt_merged	=bac_2009_english_ge_merged
-bac_2009_english_se_merged	6	999				Advertising and consumers, Business ethics and corruption
+bac_2009_english_se_merged	6	999		s		Advertising and consumers, Business ethics and corruption
 bac_2009_english_tm_merged	=bac_2009_english_ge_merged
-bac_2009_french_ge_merged	7	599				Le sport
-bac_2009_french_le_merged	6	1735				L'eau
+bac_2009_french_ge_merged	7	599		s		Le sport, La télévision et les médias
+bac_2009_french_le_merged	6	1735		s		L'eau
 bac_2009_french_lp_merged	6	1623		s		La publicité et la consommation
 bac_2009_french_mt_merged	=bac_2009_french_ge_merged
-bac_2009_french_se_merged	7	637				Le sport
+bac_2009_french_se_merged	7	637		s		Le sport, La télévision et les médias
 bac_2009_french_tm_merged	=bac_2009_french_ge_merged
 bac_2009_hisgeo_ge_merged	20	1192		s		الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية، المبادلات والعولمة
 bac_2009_hisgeo_le_merged	10	1892		s		شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية، بناء الدولة الجزائرية بعد الاستقلال
@@ -34616,25 +34645,25 @@ bac_2009_islamic_ge_merged	5	792		s		القيم في القرآن الكريم،
 bac_2009_islamic_le_merged	=bac_2009_islamic_ge_merged
 bac_2009_islamic_lp_merged	=bac_2009_islamic_ge_merged
 bac_2009_islamic_mt_merged	=bac_2009_islamic_ge_merged
-bac_2009_islamic_se_merged	4	700		s		
+bac_2009_islamic_se_merged	=bac_2009_islamic_ge_merged
 bac_2009_islamic_tm_merged	=bac_2009_islamic_ge_merged
 bac_2009_law_ge_merged	5	833		s		النظام القانوني للعقد، علاقات العمل، الميزانية العامة والضرائب
 bac_2009_math_ge_merged	7	1204		s		المتتاليات العددية، الاحتمالات
 bac_2009_math_le_merged	5	824		s		الموافقات والقسمة الإقليدية، المتتاليات العددية
 bac_2009_math_lp_merged	5	786		s		الموافقات والقسمة الإقليدية، المتتاليات العددية
-bac_2009_math_mt_merged	11	2645		s		
+bac_2009_math_mt_merged	8	1226		s		الاحتمالات، الهندسة في الفضاء، المتتاليات العددية
 bac_2009_math_se_merged	8	481		s		المتتاليات العددية، الهندسة في الفضاء، الأعداد المركبة
-bac_2009_math_tm_merged	=3as_physics_mt_t1_exam_29064
+bac_2009_math_tm_merged	8	1392		s		الأعداد المركبة
 bac_2009_philo_ge_merged	4	843		s		الرياضيات واليقين، اللغة والفكر
 bac_2009_philo_le_merged	4	880		s		العولمة، اللغة والفكر
 bac_2009_philo_lp_merged	5	1063		s		الرياضيات واليقين، الشعور واللاشعور، المنهج التجريبي وعلوم المادة الحية
 bac_2009_philo_mt_merged	5	1683		s		الرياضيات واليقين، اللغة والفكر
 bac_2009_philo_se_merged	=bac_2009_philo_mt_merged
 bac_2009_philo_tm_merged	=bac_2009_philo_ge_merged
-bac_2009_physics_mt_merged	=3as_hisgeo_lesson_75
+bac_2009_physics_mt_merged	23	3952		s		الدارات الكهربائية RC وRL، الاهتزازات الميكانيكية، الأسترة والإماهة
 bac_2009_physics_se_merged	17	2623		s		الدارات الكهربائية RC وRL، الأقمار الاصطناعية وكبلر، المتابعة الزمنية لتحول كيميائي
-bac_2009_physics_tm_merged	=3as_hisgeo_lesson_75
-bac_2009_science_mt_merged	=3as_hisgeo_lesson_75
+bac_2009_physics_tm_merged	=bac_2009_physics_mt_merged
+bac_2009_science_mt_merged	11	2641		s		تركيب البروتين
 bac_2009_science_se_merged	13	1978		s		المناعة، التركيب الضوئي، تركيب البروتين
 bac_2009_third_lang_le_merged	13	3279		s		الإسبانية
 bac_2010_accounting_ge_merged	14	4421		s		المحاسبة التحليلية وحساب التكاليف، المؤونات وتسوية الأعباء والمنتوجات، الاهتلاكات
@@ -34671,7 +34700,7 @@ bac_2010_hisgeo_lp_merged	21	5650		s		المبادلات والعولمة، ال
 bac_2010_hisgeo_mt_merged	=bac_2010_hisgeo_ge_merged
 bac_2010_hisgeo_se_merged	12	984		s		شرق وجنوب شرق آسيا
 bac_2010_hisgeo_tm_merged	=bac_2010_hisgeo_ge_merged
-bac_2010_islamic_ge_merged	4	1067		s		مصادر التشريع الإسلامي
+bac_2010_islamic_ge_merged	5	403		s		العقيدة ووسائل تثبيتها، الجرائم والعقوبات، الإسلام والرسالات السماوية
 bac_2010_islamic_le_merged	=bac_2010_islamic_ge_merged
 bac_2010_islamic_lp_merged	=bac_2010_islamic_ge_merged
 bac_2010_islamic_mt_merged	=bac_2010_islamic_ge_merged
@@ -34726,11 +34755,11 @@ bac_2011_french_se_merged	6	962		s		Les langues et la communication, Les biograp
 bac_2011_french_tm_merged	=bac_2011_french_ge_merged
 bac_2011_hisgeo_ge_merged	12	1462		s		شرق وجنوب شرق آسيا، الثورة التحريرية الجزائرية
 bac_2011_hisgeo_le_merged	13	1498		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
-bac_2011_hisgeo_lp_merged	12	1189				الولايات المتحدة والاتحاد الأوروبي، شرق وجنوب شرق آسيا، الحرب الباردة والثنائية القطبية
+bac_2011_hisgeo_lp_merged	19	3163		s		شرق وجنوب شرق آسيا
 bac_2011_hisgeo_mt_merged	=bac_2011_hisgeo_ge_merged
 bac_2011_hisgeo_se_merged	13	1601		s		الولايات المتحدة والاتحاد الأوروبي
 bac_2011_hisgeo_tm_merged	=bac_2011_hisgeo_ge_merged
-bac_2011_islamic_ge_merged	4	406		s		
+bac_2011_islamic_ge_merged	7	925		s		الوقف والصدقة الجارية، النسب والتبني والكفالة، القيم في القرآن الكريم
 bac_2011_islamic_le_merged	=bac_2011_islamic_ge_merged
 bac_2011_islamic_lp_merged	=bac_2011_islamic_ge_merged
 bac_2011_islamic_mt_merged	=bac_2011_islamic_ge_merged
@@ -34789,7 +34818,7 @@ bac_2012_hisgeo_lp_merged	17	3594		s		المبادلات والعولمة، ال
 bac_2012_hisgeo_mt_merged	=bac_2012_hisgeo_ge_merged
 bac_2012_hisgeo_se_merged	=bac_2012_hisgeo_ge_merged
 bac_2012_hisgeo_tm_merged	=bac_2012_hisgeo_ge_merged
-bac_2012_islamic_ge_merged	4	867		s		
+bac_2012_islamic_ge_merged	7	2004		s		الجرائم والعقوبات، مصادر التشريع الإسلامي
 bac_2012_islamic_le_merged	=bac_2012_islamic_ge_merged
 bac_2012_islamic_lp_merged	=bac_2012_islamic_ge_merged
 bac_2012_islamic_mt_merged	=bac_2012_islamic_ge_merged
@@ -34800,12 +34829,12 @@ bac_2012_math_ge_merged	9	1559		s		الإحصاء والتعديل الخطي، 
 bac_2012_math_le_merged	8	2333		s		المتتاليات العددية، الموافقات والقسمة الإقليدية
 bac_2012_math_lp_merged	=bac_2012_math_le_merged
 bac_2012_math_mt_merged	8	1682		s		الهندسة في الفضاء، الموافقات والقسمة الإقليدية، المتتاليات العددية
-bac_2012_math_se_merged	8	1696				الأعداد المركبة، المتتاليات العددية، الهندسة في الفضاء
+bac_2012_math_se_merged	8	1696		s		الأعداد المركبة، المتتاليات العددية، الهندسة في الفضاء
 bac_2012_math_tm_merged	10	2017		s		الهندسة في الفضاء، الأعداد المركبة، الموافقات والقسمة الإقليدية
-bac_2012_philo_ge_merged	4	1076				الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية
+bac_2012_philo_ge_merged	4	1076		s		الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية
 bac_2012_philo_le_merged	4	1074		s		المنطق والاستدلال، الشعور واللاشعور
 bac_2012_philo_lp_merged	4	1152		s		المنهج التجريبي وعلوم المادة الحية، الدولة والنظم السياسية، العادة والإرادة
-bac_2012_philo_mt_merged	4	1216				المنهج التجريبي وعلوم المادة الحية، العلوم الإنسانية، الرياضيات واليقين
+bac_2012_philo_mt_merged	4	1216		s		المنهج التجريبي وعلوم المادة الحية، العلوم الإنسانية، الرياضيات واليقين
 bac_2012_philo_se_merged	=bac_2012_philo_mt_merged
 bac_2012_philo_tm_merged	=bac_2012_philo_ge_merged
 bac_2012_physics_mt_merged	22	2955		s		الدارات الكهربائية RC وRL، التحولات النووية
@@ -34848,7 +34877,7 @@ bac_2013_hisgeo_lp_merged	19	4234		s		الولايات المتحدة والات
 bac_2013_hisgeo_mt_merged	=bac_2013_hisgeo_ge_merged
 bac_2013_hisgeo_se_merged	=bac_2013_hisgeo_ge_merged
 bac_2013_hisgeo_tm_merged	=bac_2013_hisgeo_ge_merged
-bac_2013_islamic_ge_merged	4	1019		s		
+bac_2013_islamic_ge_merged	6	1594		s		العقيدة ووسائل تثبيتها، مصادر التشريع الإسلامي، علاقة المسلمين بغيرهم
 bac_2013_islamic_le_merged	=bac_2013_islamic_ge_merged
 bac_2013_islamic_lp_merged	=bac_2013_islamic_ge_merged
 bac_2013_islamic_mt_merged	=bac_2013_islamic_ge_merged
@@ -34864,7 +34893,7 @@ bac_2013_math_tm_merged	10	2467		s		المتتاليات العددية، اله
 bac_2013_philo_ge_merged	4	1131		s		الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية
 bac_2013_philo_le_merged	4	1341		s		العنف والتسامح، اللغة والفكر، العدل والحقوق والواجبات
 bac_2013_philo_lp_merged	5	1451		s		العادة والإرادة، الإحساس والإدراك
-bac_2013_philo_mt_merged	4	1254				الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية، المنطق والاستدلال
+bac_2013_philo_mt_merged	4	1254		s		الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية، العولمة
 bac_2013_philo_se_merged	=bac_2013_philo_mt_merged
 bac_2013_philo_tm_merged	=bac_2013_philo_ge_merged
 bac_2013_physics_mt_merged	21	5043		s		الدارات الكهربائية RC وRL، الأقمار الاصطناعية وكبلر، قوانين نيوتن والحركة
@@ -34907,7 +34936,7 @@ bac_2014_hisgeo_lp_merged	20	3665		s		الولايات المتحدة والات
 bac_2014_hisgeo_mt_merged	=bac_2014_hisgeo_ge_merged
 bac_2014_hisgeo_se_merged	=bac_2014_hisgeo_ge_merged
 bac_2014_hisgeo_tm_merged	=bac_2014_hisgeo_ge_merged
-bac_2014_islamic_ge_merged	5	1101		s		
+bac_2014_islamic_ge_merged	6	1795		s		العقيدة ووسائل تثبيتها، القيم في القرآن الكريم، مصادر التشريع الإسلامي
 bac_2014_islamic_le_merged	=bac_2014_islamic_ge_merged
 bac_2014_islamic_lp_merged	=bac_2014_islamic_ge_merged
 bac_2014_islamic_mt_merged	=bac_2014_islamic_ge_merged
@@ -34932,7 +34961,7 @@ bac_2014_physics_tm_merged	=bac_2014_physics_mt_merged
 bac_2014_science_mt_merged	11	2316		s		بنية البروتين ووظيفته، المناعة
 bac_2014_science_se_merged	22	4273		s		تركيب البروتين، التنفس والتخمر
 bac_2014_third_lang_le_merged	14	3352		s		الإسبانية
-bac_2015_accounting_ge_merged	21	2750		s		المحاسبة التحليلية وحساب التكاليف، الميزانية الوظيفية والتحليل المالي، خسائر القيمة
+bac_2015_accounting_ge_merged	21	5614		s		المحاسبة التحليلية وحساب التكاليف، القروض والفائدة المركبة، اختيار الاستثمارات
 bac_2015_amazigh_ge_merged	28	474		s		تمازيغت
 bac_2015_amazigh_le_merged	=bac_2015_amazigh_ge_merged
 bac_2015_amazigh_lp_merged	=bac_2015_amazigh_ge_merged
@@ -34966,7 +34995,7 @@ bac_2015_hisgeo_lp_merged	11	1504		s		الثورة التحريرية الجزا
 bac_2015_hisgeo_mt_merged	=bac_2015_hisgeo_ge_merged
 bac_2015_hisgeo_se_merged	=bac_2015_hisgeo_ge_merged
 bac_2015_hisgeo_tm_merged	=bac_2015_hisgeo_ge_merged
-bac_2015_islamic_ge_merged	4	525		s		
+bac_2015_islamic_ge_merged	6	2135		s		العقيدة ووسائل تثبيتها، الجرائم والعقوبات، الوقف والصدقة الجارية
 bac_2015_islamic_le_merged	=bac_2015_islamic_ge_merged
 bac_2015_islamic_lp_merged	=bac_2015_islamic_ge_merged
 bac_2015_islamic_mt_merged	=bac_2015_islamic_ge_merged
@@ -34977,7 +35006,7 @@ bac_2015_math_ge_merged	8	1001		s		الدوال الأصلية والتكامل�
 bac_2015_math_le_merged	5	833		s		الموافقات والقسمة الإقليدية، الاشتقاقية ودراسة الدوال
 bac_2015_math_lp_merged	=bac_2015_math_le_merged
 bac_2015_math_mt_merged	11	1239		s		الهندسة في الفضاء، الموافقات والقسمة الإقليدية، الأعداد المركبة
-bac_2015_math_se_merged	8	2401				الدوال الأصلية والتكامل، الأعداد المركبة، المتتاليات العددية
+bac_2015_math_se_merged	8	2401		s		الدوال الأصلية والتكامل، الأعداد المركبة، المتتاليات العددية
 bac_2015_math_tm_merged	9	1273		s		الهندسة في الفضاء، الأعداد المركبة، الدوال الأصلية والتكامل
 bac_2015_philo_ge_merged	4	1215		s		الرياضيات واليقين، السؤال والمشكلة الفلسفية، المنطق والاستدلال
 bac_2015_philo_le_merged	4	710		s		الرياضيات واليقين، المنطق والاستدلال
@@ -35025,7 +35054,7 @@ bac_2016_hisgeo_lp_merged	15	1658		s		الحرب الباردة والثنائي
 bac_2016_hisgeo_mt_merged	=bac_2016_hisgeo_ge_merged
 bac_2016_hisgeo_se_merged	=bac_2016_hisgeo_ge_merged
 bac_2016_hisgeo_tm_merged	=bac_2016_hisgeo_ge_merged
-bac_2016_islamic_ge_merged	8	1041		s		علاقة المسلمين بغيرهم، النسب والتبني والكفالة
+bac_2016_islamic_ge_merged	5	619		s		الجرائم والعقوبات، المساواة أمام أحكام الشريعة
 bac_2016_islamic_le_merged	=bac_2016_islamic_ge_merged
 bac_2016_islamic_lp_merged	=bac_2016_islamic_ge_merged
 bac_2016_islamic_mt_merged	=bac_2016_islamic_ge_merged
@@ -35084,14 +35113,14 @@ bac_2017_hisgeo_lp_merged	15	2118		s		الثورة التحريرية الجزا
 bac_2017_hisgeo_mt_merged	=bac_2017_hisgeo_ge_merged
 bac_2017_hisgeo_se_merged	=bac_2017_hisgeo_ge_merged
 bac_2017_hisgeo_tm_merged	=bac_2017_hisgeo_ge_merged
-bac_2017_islamic_ge_merged	4	327		s		الجرائم والعقوبات، مصادر التشريع الإسلامي
+bac_2017_islamic_ge_merged	6	1229		s		حقوق الإنسان وخطبة حجة الوداع، المعاملات المالية والربا، النسب والتبني والكفالة
 bac_2017_islamic_le_merged	=bac_2017_islamic_ge_merged
 bac_2017_islamic_lp_merged	=bac_2017_islamic_ge_merged
 bac_2017_islamic_mt_merged	=bac_2017_islamic_ge_merged
 bac_2017_islamic_se_merged	=bac_2017_islamic_ge_merged
 bac_2017_islamic_tm_merged	=bac_2017_islamic_ge_merged
 bac_2017_law_ge_merged	6	2162		s		عقد الشركة، الميزانية العامة والضرائب، عقد البيع
-bac_2017_math_ge_merged	8	1021				الإحصاء والتعديل الخطي، المتتاليات العددية
+bac_2017_math_ge_merged	11	3704		s		الإحصاء والتعديل الخطي، الاحتمالات، المتتاليات العددية
 bac_2017_math_le_merged	6	1544		s		الموافقات والقسمة الإقليدية، الاشتقاقية ودراسة الدوال، المتتاليات العددية
 bac_2017_math_lp_merged	=bac_2017_math_le_merged
 bac_2017_math_mt_merged	13	1799		s		الهندسة في الفضاء، الأعداد المركبة، التشابهات المستوية
@@ -35117,7 +35146,7 @@ bac_2018_amazigh_mt_merged	=bac_2018_amazigh_ge_merged
 bac_2018_amazigh_se_merged	=bac_2018_amazigh_ge_merged
 bac_2018_amazigh_tm_merged	=bac_2018_amazigh_ge_merged
 bac_2018_arabic_ge_merged	8	1015		s		فلسطين في الشعر العربي
-bac_2018_arabic_le_merged	7	988		s		شعر المنفى والحنين إلى الوطن
+bac_2018_arabic_le_merged	10	845		s		فن المقال، شعر المنفى والحنين إلى الوطن، المدائح النبوية والزهد
 bac_2018_arabic_lp_merged	9	626		s		فن المقال، الثورة الجزائرية في الشعر العربي
 bac_2018_arabic_mt_merged	=bac_2018_arabic_ge_merged
 bac_2018_arabic_se_merged	=bac_2018_arabic_ge_merged
@@ -35215,7 +35244,7 @@ bac_2019_math_lp_merged	=bac_2019_math_le_merged
 bac_2019_math_mt_merged	13	2640		s		الاحتمالات، الدوال الأصلية والتكامل، المتتاليات العددية
 bac_2019_math_se_merged	10	1574		s		الاحتمالات، الأعداد المركبة، الدالة اللوغاريتمية
 bac_2019_math_tm_merged	11	2751		s		الاحتمالات، الموافقات والقسمة الإقليدية، الدوال الأصلية والتكامل
-bac_2019_philo_ge_merged	5	597				المنطق والاستدلال
+bac_2019_philo_ge_merged	5	597		s		المنطق والاستدلال، السؤال والمشكلة الفلسفية
 bac_2019_philo_le_merged	4	1140		s		المنطق والاستدلال، العولمة
 bac_2019_philo_lp_merged	4	1155		s		الأسرة والعمل والنظم الاقتصادية، المنهج التجريبي وعلوم المادة الحية
 bac_2019_philo_mt_merged	4	1755		s		المنطق والاستدلال، المنهج التجريبي وعلوم المادة الحية
@@ -35256,7 +35285,7 @@ bac_2020_french_mt_merged	=bac_2020_french_ge_merged
 bac_2020_french_se_merged	=bac_2020_french_ge_merged
 bac_2020_french_tm_merged	=bac_2020_french_ge_merged
 bac_2020_hisgeo_ge_merged	11	980		s		الثورة التحريرية الجزائرية، الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي
-bac_2020_hisgeo_le_merged	8	891		s		الحرب الباردة والثنائية القطبية، الولايات المتحدة والاتحاد الأوروبي، المبادلات والعولمة
+bac_2020_hisgeo_le_merged	11	1551		s		الحرب الباردة والثنائية القطبية، الثورة التحريرية الجزائرية، المبادلات والعولمة
 bac_2020_hisgeo_lp_merged	15	1678		s		الحرب الباردة والثنائية القطبية، المبادلات والعولمة، الثورة التحريرية الجزائرية
 bac_2020_hisgeo_mt_merged	=bac_2020_hisgeo_ge_merged
 bac_2020_hisgeo_se_merged	=bac_2020_hisgeo_ge_merged
@@ -35412,16 +35441,16 @@ bac_2023_amazigh_mt_merged	=bac_2023_amazigh_ge_merged
 bac_2023_amazigh_se_merged	=bac_2023_amazigh_ge_merged
 bac_2023_amazigh_tm_merged	=bac_2023_amazigh_ge_merged
 bac_2023_arabic_ge_merged	8	324		s		الحزن والألم في الشعر المعاصر
-bac_2023_arabic_le_merged	7	379		s		فلسطين في الشعر العربي
-bac_2023_arabic_lp_merged	7	724		s		الثورة الجزائرية في الشعر العربي
+bac_2023_arabic_le_merged	10	190		s		فلسطين في الشعر العربي، فن المقال
+bac_2023_arabic_lp_merged	10	418		s		الثورة الجزائرية في الشعر العربي
 bac_2023_arabic_mt_merged	=bac_2023_arabic_ge_merged
 bac_2023_arabic_se_merged	=bac_2023_arabic_ge_merged
 bac_2023_arabic_tm_merged	=bac_2023_arabic_ge_merged
-bac_2023_economy_ge_merged	8	476				السوق والأسعار، القيادة والاتصال والدافعية، الصرف
+bac_2023_economy_ge_merged	11	858		s		القيادة والاتصال والدافعية، السوق والأسعار، وظائف الإدارة
 bac_2023_engineering_tm_merged	113	2866		s		هندسة مدنية
 bac_2023_english_ge_merged	6	343		s		Astronomy and space
 bac_2023_english_le_merged	6	420		s		Education
-bac_2023_english_lp_merged	6	235				Education
+bac_2023_english_lp_merged	6	235		s		Education
 bac_2023_english_mt_merged	=bac_2023_english_ge_merged
 bac_2023_english_se_merged	=bac_2023_english_ge_merged
 bac_2023_english_tm_merged	=bac_2023_english_ge_merged
@@ -35432,8 +35461,8 @@ bac_2023_french_mt_merged	=bac_2023_french_ge_merged
 bac_2023_french_se_merged	=bac_2023_french_ge_merged
 bac_2023_french_tm_merged	=bac_2023_french_ge_merged
 bac_2023_hisgeo_ge_merged	9	859		s		الولايات المتحدة والاتحاد الأوروبي، الحرب الباردة والثنائية القطبية، المبادلات والعولمة
-bac_2023_hisgeo_le_merged	7	506		s		المبادلات والعولمة
-bac_2023_hisgeo_lp_merged	=bac_2023_hisgeo_le_merged
+bac_2023_hisgeo_le_merged	10	436		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي، الثورة التحريرية الجزائرية
+bac_2023_hisgeo_lp_merged	7	506		s		المبادلات والعولمة، الولايات المتحدة والاتحاد الأوروبي
 bac_2023_hisgeo_mt_merged	=bac_2023_hisgeo_ge_merged
 bac_2023_hisgeo_se_merged	=bac_2023_hisgeo_ge_merged
 bac_2023_hisgeo_tm_merged	=bac_2023_hisgeo_ge_merged
@@ -35443,16 +35472,16 @@ bac_2023_islamic_lp_merged	=bac_2023_islamic_ge_merged
 bac_2023_islamic_mt_merged	=bac_2023_islamic_ge_merged
 bac_2023_islamic_se_merged	=bac_2023_islamic_ge_merged
 bac_2023_islamic_tm_merged	=bac_2023_islamic_ge_merged
-bac_2023_law_ge_merged	10	741				عقد الشركة، عقد البيع، علاقات العمل
-bac_2023_math_ge_merged	7	544		s		الدالة اللوغاريتمية، الدالة الأسية
-bac_2023_math_le_merged	7	362		s		المتتاليات العددية، الموافقات والقسمة الإقليدية
+bac_2023_law_ge_merged	10	741		s		عقد الشركة، عقد البيع، علاقات العمل
+bac_2023_math_ge_merged	10	836		s		المتتاليات العددية، الدالة اللوغاريتمية، الدالة الأسية
+bac_2023_math_le_merged	10	634		s		المتتاليات العددية، الموافقات والقسمة الإقليدية
 bac_2023_math_lp_merged	=bac_2023_math_le_merged
-bac_2023_math_mt_merged	8	584		s		الاحتمالات، الأعداد المركبة
+bac_2023_math_mt_merged	13	1074		s		الاحتمالات، الأعداد المركبة، المتتاليات العددية
 bac_2023_math_se_merged	10	881		s		الأعداد المركبة، الدالة الأسية، الاحتمالات
-bac_2023_math_tm_merged	7	477		s		الاحتمالات، الموافقات والقسمة الإقليدية، المتتاليات العددية
+bac_2023_math_tm_merged	10	1070		s		الاحتمالات، المتتاليات العددية، الموافقات والقسمة الإقليدية
 bac_2023_philo_ge_merged	5	356		s		العلوم الإنسانية، المنهج التجريبي وعلوم المادة الحية، المنطق والاستدلال
 bac_2023_philo_le_merged	4	482		s		المنطق والاستدلال، اللغة والفكر، العولمة
-bac_2023_philo_lp_merged	4	721		s		الرياضيات واليقين، المنطق والاستدلال
+bac_2023_philo_lp_merged	4	480		s		الرياضيات واليقين، الذاكرة والخيال
 bac_2023_philo_mt_merged	4	629		s		المنهج التجريبي وعلوم المادة الحية، الرياضيات واليقين
 bac_2023_philo_se_merged	=bac_2023_philo_mt_merged
 bac_2023_philo_tm_merged	=bac_2023_philo_ge_merged
@@ -35470,14 +35499,14 @@ bac_2024_amazigh_mt_merged	=bac_2024_amazigh_ge_merged
 bac_2024_amazigh_se_merged	=bac_2024_amazigh_ge_merged
 bac_2024_amazigh_tm_merged	=bac_2024_amazigh_ge_merged
 bac_2024_arabic_ge_merged	10	947		s		النزعة الإنسانية وشعر المهجر
-bac_2024_arabic_le_merged	7	806		s		
-bac_2024_arabic_lp_merged	7	851		s		الحزن والألم في الشعر المعاصر
+bac_2024_arabic_le_merged	10	1101		s		
+bac_2024_arabic_lp_merged	10	1183		s		الحزن والألم في الشعر المعاصر
 bac_2024_arabic_mt_merged	=bac_2024_arabic_ge_merged
 bac_2024_arabic_se_merged	=bac_2024_arabic_ge_merged
 bac_2024_arabic_tm_merged	=bac_2024_arabic_ge_merged
 bac_2024_economy_ge_merged	7	1386		s		الصرف، السوق والأسعار، النظام المصرفي
 bac_2024_engineering_tm_merged	127	7219		s		هندسة مدنية، هندسة كهربائية
-bac_2024_english_ge_merged	6	1134				Food and health
+bac_2024_english_ge_merged	6	1134		s		Food and health
 bac_2024_english_le_merged	6	1692		s		Ancient civilizations
 bac_2024_english_lp_merged	6	1070		s		Education
 bac_2024_english_mt_merged	=bac_2024_english_ge_merged
@@ -35490,28 +35519,28 @@ bac_2024_french_mt_merged	=bac_2024_french_ge_merged
 bac_2024_french_se_merged	=bac_2024_french_ge_merged
 bac_2024_french_tm_merged	=bac_2024_french_ge_merged
 bac_2024_hisgeo_ge_merged	11	972		s		شرق وجنوب شرق آسيا، الولايات المتحدة والاتحاد الأوروبي
-bac_2024_hisgeo_le_merged	7	1106		s		شرق وجنوب شرق آسيا، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
-bac_2024_hisgeo_lp_merged	=bac_2024_hisgeo_le_merged
+bac_2024_hisgeo_le_merged	10	1886		s		شرق وجنوب شرق آسيا، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
+bac_2024_hisgeo_lp_merged	7	1106		s		شرق وجنوب شرق آسيا، العالم الثالث وعدم الانحياز، الولايات المتحدة والاتحاد الأوروبي
 bac_2024_hisgeo_mt_merged	=bac_2024_hisgeo_ge_merged
 bac_2024_hisgeo_se_merged	=bac_2024_hisgeo_ge_merged
 bac_2024_hisgeo_tm_merged	=bac_2024_hisgeo_ge_merged
-bac_2024_islamic_ge_merged	24	2453				مقاصد الشريعة الإسلامية، الجرائم والعقوبات، الإسلام والرسالات السماوية
+bac_2024_islamic_ge_merged	6	1107		s		مصادر التشريع الإسلامي، العقيدة ووسائل تثبيتها، الجرائم والعقوبات
 bac_2024_islamic_le_merged	=bac_2024_islamic_ge_merged
 bac_2024_islamic_lp_merged	=bac_2024_islamic_ge_merged
 bac_2024_islamic_mt_merged	=bac_2024_islamic_ge_merged
 bac_2024_islamic_se_merged	=bac_2024_islamic_ge_merged
 bac_2024_islamic_tm_merged	=bac_2024_islamic_ge_merged
-bac_2024_law_ge_merged	8	962				عقد الشركة، عقد البيع، الميزانية العامة والضرائب
-bac_2024_math_ge_merged	7	1326		s		الدوال الأصلية والتكامل، المتتاليات العددية
-bac_2024_math_le_merged	7	804		s		الموافقات والقسمة الإقليدية، المتتاليات العددية، الاشتقاقية ودراسة الدوال
+bac_2024_law_ge_merged	8	962		s		عقد الشركة، عقد البيع، الميزانية العامة والضرائب
+bac_2024_math_ge_merged	8	1506		s		الدوال الأصلية والتكامل، المتتاليات العددية
+bac_2024_math_le_merged	8	928		s		الموافقات والقسمة الإقليدية، المتتاليات العددية، الاشتقاقية ودراسة الدوال
 bac_2024_math_lp_merged	=bac_2024_math_le_merged
-bac_2024_math_mt_merged	9	1128		s		الاحتمالات، الموافقات والقسمة الإقليدية
+bac_2024_math_mt_merged	12	1544		s		الاحتمالات، الموافقات والقسمة الإقليدية
 bac_2024_math_se_merged	8	1345		s		الاحتمالات، المتتاليات العددية، الأعداد المركبة
-bac_2024_math_tm_merged	7	829		s		الاحتمالات، الموافقات والقسمة الإقليدية، المتتاليات العددية
-bac_2024_philo_ge_merged	5	685				الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية، المنطق والاستدلال
+bac_2024_math_tm_merged	9	1147		s		الاحتمالات، الموافقات والقسمة الإقليدية، المتتاليات العددية
+bac_2024_philo_ge_merged	5	685		s		الرياضيات واليقين، المنهج التجريبي وعلوم المادة الحية، المنطق والاستدلال
 bac_2024_philo_le_merged	4	631		s		العنف والتسامح
-bac_2024_philo_lp_merged	4	608		s		العنف والتسامح، اللغة والفكر
-bac_2024_philo_mt_merged	4	1977				الرياضيات واليقين
+bac_2024_philo_lp_merged	4	618		s		الدولة والنظم السياسية، اللغة والفكر، الأخلاق
+bac_2024_philo_mt_merged	4	1977		s		الرياضيات واليقين
 bac_2024_philo_se_merged	=bac_2024_philo_mt_merged
 bac_2024_philo_tm_merged	=bac_2024_philo_ge_merged
 bac_2024_physics_mt_merged	22	2663		s		قوانين نيوتن والحركة، التحولات النووية
@@ -35535,7 +35564,7 @@ bac_2025_arabic_se_merged	=bac_2025_arabic_ge_merged
 bac_2025_arabic_tm_merged	=bac_2025_arabic_ge_merged
 bac_2025_economy_ge_merged	10	1782		s		القيادة والاتصال والدافعية، السوق والأسعار
 bac_2025_engineering_tm_merged	96	8258		s		هندسة مدنية
-bac_2025_english_ge_merged	6	1904				Health and diseases
+bac_2025_english_ge_merged	6	1904		s		Health and diseases
 bac_2025_english_le_merged	6	2076		s		Ancient civilizations
 bac_2025_english_lp_merged	6	2029		s		Ancient civilizations
 bac_2025_english_mt_merged	=bac_2025_english_ge_merged
@@ -35560,20 +35589,20 @@ bac_2025_islamic_mt_merged	=bac_2025_islamic_ge_merged
 bac_2025_islamic_se_merged	=bac_2025_islamic_ge_merged
 bac_2025_islamic_tm_merged	=bac_2025_islamic_ge_merged
 bac_2025_law_ge_merged	8	3951		s		عقد الشركة، الميزانية العامة والضرائب، النظام القانوني للعقد
-bac_2025_math_ge_merged	11	1845		s		المتتاليات العددية، الدوال الأصلية والتكامل
+bac_2025_math_ge_merged	9	1584		s		المتتاليات العددية، الدوال الأصلية والتكامل
 bac_2025_math_le_merged	7	1344		s		المتتاليات العددية، الموافقات والقسمة الإقليدية، الاشتقاقية ودراسة الدوال
 bac_2025_math_lp_merged	=bac_2025_math_le_merged
 bac_2025_math_mt_merged	11	1223		s		الاحتمالات، الموافقات والقسمة الإقليدية، الأعداد المركبة
 bac_2025_math_se_merged	10	2763		s		الاحتمالات، المتتاليات العددية، الأعداد المركبة
 bac_2025_math_tm_merged	10	2191		s		الاحتمالات، المتتاليات العددية
 bac_2025_philo_ge_merged	5	1764		s		الرياضيات واليقين، المنطق والاستدلال
-bac_2025_philo_le_merged	4	1221				العنف والتسامح، الأخلاق، المنطق والاستدلال
-bac_2025_philo_lp_merged	4	1014				الأخلاق، الدولة والنظم السياسية
+bac_2025_philo_le_merged	4	1221		s		العنف والتسامح، الأخلاق، المنطق والاستدلال
+bac_2025_philo_lp_merged	4	1014		s		الأخلاق، الدولة والنظم السياسية
 bac_2025_philo_mt_merged	4	1148		s		المنهج التجريبي وعلوم المادة الحية، الرياضيات واليقين، العلوم الإنسانية
 bac_2025_philo_se_merged	=bac_2025_philo_mt_merged
 bac_2025_philo_tm_merged	=bac_2025_philo_ge_merged
 bac_2025_physics_mt_merged	20	3500		s		قوانين نيوتن والحركة، الدارات الكهربائية RC وRL
-bac_2025_physics_se_merged	19	4626				الدارات الكهربائية RC وRL، قوانين نيوتن والحركة
+bac_2025_physics_se_merged	19	4626		s		الدارات الكهربائية RC وRL، قوانين نيوتن والحركة
 bac_2025_physics_tm_merged	=bac_2025_physics_mt_merged
 bac_2025_science_mt_merged	13	3215		s		تركيب البروتين، المناعة
 bac_2025_science_se_merged	22	4257		s		تركيب البروتين، النشاط الإنزيمي
@@ -35636,8 +35665,9 @@ bac_2026_physics_tm_merged	=bac_2026_physics_mt_merged
 bac_2026_science_mt_merged	14	1320		s		المناعة، تركيب البروتين
 bac_2026_science_se_merged	23	1754		s		المناعة، النشاط الإنزيمي، التركيب الضوئي
 bac_2026_third_lang_le_merged	18	877		s		
+bem_2008_amazigh_merged	11	718		s		
 bem_2008_arabic_merged	4	243		s		الماء
-bem_2008_civics_merged	4	189		s		حقوق الإنسان، وسائل الإعلام وحرية التعبير
+bem_2008_civics_merged	3	176		s		حقوق الإنسان، وسائل الإعلام وحرية التعبير
 bem_2008_english_merged	4	366		s		Travel and holidays
 bem_2008_french_merged	3	300		s		Le sport, La violence et le racisme
 bem_2008_hisgeo_merged	6	415		s		الحركة الوطنية، الثورة التحريرية، تضاريس الجزائر ومناخها
@@ -35645,7 +35675,8 @@ bem_2008_islamic_merged	3	174		s		المعاملات والأخلاق
 bem_2008_math_merged	6	369		s		القاسم المشترك الأكبر والكسور، الدوال الخطية والتآلفية، الأشعة والمعالم
 bem_2008_physics_merged	4	362		s		الشوارد والمحاليل الشاردية، التحليل الكهربائي
 bem_2008_science_merged	4	248		s		الامتصاص والدم
-bem_2009_arabic_merged	4	251		s		الطبيعة، التلوث والبيئة
+bem_2009_amazigh_merged	16	4332		s		
+bem_2009_arabic_merged	4	1337		s		التلوث والبيئة، الطبيعة
 bem_2009_civics_merged	3	180		s		السلطة القضائية والعدالة، السلطتان التشريعية والتنفيذية، الدستور ومؤسسات الدولة
 bem_2009_english_merged	4	236		s		Algeria and other countries
 bem_2009_french_merged	3	210		s		Les accidents de la route
@@ -35654,20 +35685,21 @@ bem_2009_islamic_merged	2	125		s		الأسرة وبر الوالدين وصلة 
 bem_2009_math_merged	5	310		s		النشر والتحليل، الدوران والزوايا والمضلعات المنتظمة، القاسم المشترك الأكبر والكسور
 bem_2009_physics_merged	4	229		s		التفاعلات الكيميائية في المحاليل، القوى والثقل والتوازن، التكهرب والشحنة الكهربائية
 bem_2009_science_merged	4	216		s		الهضم والتغذية
-bem_2010_amazigh_merged	10	1358		s		
+bem_2010_amazigh_merged	10	1141		s		
 bem_2010_arabic_merged	4	1162		s		الحاسوب والأنترنت
-bem_2010_civics_merged	3	631		s		السلطتان التشريعية والتنفيذية، حقوق الإنسان
+bem_2010_civics_merged	3	175		s		السلطتان التشريعية والتنفيذية، حقوق الإنسان، الديمقراطية والانتخابات
 bem_2010_english_merged	3	792		s		Friends and greetings, Daily activities
 bem_2010_french_merged	3	807		s		Le tabac et la drogue, La santé et les maladies
 bem_2010_hisgeo_merged	5	1329		s		تضاريس الجزائر ومناخها، المقاومة الشعبية والسياسة الاستعمارية
+bem_2010_islamic_merged	3	332		s		الأسرة وبر الوالدين وصلة الرحم
 bem_2010_math_merged	6	468		s		القاسم المشترك الأكبر والكسور، الأشعة والمعالم، الدوران والزوايا والمضلعات المنتظمة
-bem_2010_physics_merged	5	1349				التفاعلات الكيميائية في المحاليل
+bem_2010_physics_merged	5	1349		s		التفاعلات الكيميائية في المحاليل
 bem_2010_science_merged	5	404		s		الهضم والتغذية
 bem_2011_amazigh_merged	13	1187		s		
 bem_2011_arabic_merged	4	384		s		التلوث والبيئة
-bem_2011_civics_merged	3	297				المواطنة والمجتمع المدني، السلطتان التشريعية والتنفيذية، السلطة القضائية والعدالة
+bem_2011_civics_merged	3	297		s		المواطنة والمجتمع المدني، السلطتان التشريعية والتنفيذية، السلطة القضائية والعدالة
 bem_2011_english_merged	5	597		s		Travel and holidays
-bem_2011_french_merged	3	361				L'eau
+bem_2011_french_merged	3	361		s		L'eau
 bem_2011_hisgeo_merged	4	517		s		الثورة التحريرية
 bem_2011_islamic_merged	3	306		s		
 bem_2011_math_merged	5	550		s		الأشعة والمعالم، النشر والتحليل
@@ -35682,30 +35714,34 @@ bem_2012_hisgeo_merged	4	648		s		الاقتصاد الجزائري، سكان ا
 bem_2012_islamic_merged	3	459		s		الكبائر، الأسرة وبر الوالدين وصلة الرحم، أركان الإيمان والإسلام والإحسان
 bem_2012_math_merged	8	1296		s		الأشعة والمعالم، النشر والتحليل
 bem_2012_physics_merged	4	612		s		التحليل الكهربائي
-bem_2012_science_merged	8	1270		s		الاتصال العصبي، الهضم والتغذية
+bem_2012_science_merged	4	569		s		الاتصال العصبي، الهضم والتغذية
 bem_2013_amazigh_merged	12	1868		s		تمازيغت
 bem_2013_arabic_merged	4	821		s		المدرسة والمطالعة
 bem_2013_civics_merged	3	503		s		وسائل الإعلام وحرية التعبير، السلطتان التشريعية والتنفيذية، المواطنة والمجتمع المدني
-bem_2013_english_merged	4	931				School
+bem_2013_english_merged	4	931		s		School
 bem_2013_french_merged	3	794		s		Le tabac et la drogue
 bem_2013_hisgeo_merged	4	744		s		الاقتصاد الجزائري، الثورة التحريرية، الحركة الوطنية
+bem_2013_islamic_merged	3	480		s		الأسرة وبر الوالدين وصلة الرحم، أركان الإيمان والإسلام والإحسان
 bem_2013_math_merged	7	1542		s		الأشعة والمعالم
 bem_2013_physics_merged	5	1021		s		التحليل الكهربائي، القوى والثقل والتوازن، الشوارد والمحاليل الشاردية
 bem_2013_science_merged	4	740		s		الهضم والتغذية، الامتصاص والدم، الاتصال العصبي
-bem_2014_arabic_merged	4	709				حقوق الطفل والمرأة
+bem_2014_amazigh_merged	8	1120				
+bem_2014_arabic_merged	4	1207		s		الحاسوب والأنترنت
 bem_2014_civics_merged	3	581		s		حقوق الإنسان، المواطنة والمجتمع المدني
 bem_2014_english_merged	3	819		s		Algeria and other countries
 bem_2014_french_merged	4	780		s		La pollution et l'environnement
 bem_2014_hisgeo_merged	6	1331		s		البيئة والتنمية المستدامة، الثورة التحريرية، الحركة الوطنية
+bem_2014_islamic_merged	2	1087		s		الإيمان باليوم الآخر، الأسرة وبر الوالدين وصلة الرحم
 bem_2014_math_merged	5	1016		s		الأشعة والمعالم
 bem_2014_physics_merged	4	755		s		القوى والثقل والتوازن، التحليل الكهربائي
 bem_2014_science_merged	4	728		s		الامتصاص والدم، الهضم والتغذية، الاتصال العصبي
 bem_2015_amazigh_merged	16	5587		s		
 bem_2015_arabic_merged	4	1725		s		الآفات الاجتماعية
-bem_2015_civics_merged	2	1154				السلطتان التشريعية والتنفيذية، وسائل الإعلام وحرية التعبير، حقوق الإنسان
+bem_2015_civics_merged	2	1154		s		السلطتان التشريعية والتنفيذية، وسائل الإعلام وحرية التعبير، حقوق الإنسان
 bem_2015_english_merged	4	1994		s		The environment, Pets and animals
 bem_2015_french_merged	3	1901		s		Le tabac et la drogue
 bem_2015_hisgeo_merged	5	2439		s		الثورة التحريرية، سكان الجزائر، الاقتصاد الجزائري
+bem_2015_islamic_merged	2	549		s		
 bem_2015_math_merged	6	2618		s		الدوران والزوايا والمضلعات المنتظمة، القاسم المشترك الأكبر والكسور، الأشعة والمعالم
 bem_2015_physics_merged	4	2148		s		التفاعلات الكيميائية في المحاليل، دافعة أرخميدس، القوى والثقل والتوازن
 bem_2015_science_merged	4	2197		s		المناعة
@@ -35715,6 +35751,7 @@ bem_2016_civics_merged	5	545		s		المواطنة والمجتمع المدني�
 bem_2016_english_merged	5	749		s		School, Health and food
 bem_2016_french_merged	3	585		s		La famille
 bem_2016_hisgeo_merged	6	692		s		الاقتصاد الجزائري، سكان الجزائر
+bem_2016_islamic_merged	3	696		s		المعاملات والأخلاق
 bem_2016_math_merged	7	878		s		القاسم المشترك الأكبر والكسور، الدوال الخطية والتآلفية، مبرهنة طالس
 bem_2016_physics_merged	4	1180		s		الضوء والرؤية، التحليل الكهربائي
 bem_2016_science_merged	4	846		s		المناعة، الامتصاص والدم
@@ -35724,6 +35761,7 @@ bem_2017_civics_merged	3	124		s		الديمقراطية والانتخابات،
 bem_2017_english_merged	4	193		s		The environment
 bem_2017_french_merged	3	184		s		Internet et la technologie, L'école et la lecture
 bem_2017_hisgeo_merged	5	177		s		الحركة الوطنية، البيئة والتنمية المستدامة، الثورة التحريرية
+bem_2017_islamic_merged	3	1338		s		المعاملات والأخلاق
 bem_2017_math_merged	9	765		s		الدوال الخطية والتآلفية، الأشعة والمعالم، النشر والتحليل
 bem_2017_physics_merged	4	300		s		التفاعلات الكيميائية في المحاليل، الشوارد والمحاليل الشاردية
 bem_2017_science_merged	4	218		s		الاتصال العصبي، انتقال الصفات الوراثية
@@ -35739,24 +35777,24 @@ bem_2018_physics_merged	5	701		s		التيار المتناوب، الشوارد
 bem_2018_science_merged	4	485		s		انتقال الصفات الوراثية
 bem_2019_arabic_merged	5	968		s		المدرسة والمطالعة
 bem_2019_civics_merged	3	330		s		السلطة القضائية والعدالة، السلطتان التشريعية والتنفيذية، المنظمات الدولية والتضامن
-bem_2019_english_merged	5	983				Health and food
-bem_2019_french_merged	4	864				Internet et la technologie
+bem_2019_english_merged	5	983		s		Health and food
+bem_2019_french_merged	4	864		s		Internet et la technologie
 bem_2019_hisgeo_merged	5	849		s		الثورة التحريرية، الاقتصاد الجزائري
 bem_2019_islamic_merged	3	571		s		الأسرة وبر الوالدين وصلة الرحم
 bem_2019_math_merged	7	1250		s		الأشعة والمعالم، النشر والتحليل، الدوران والزوايا والمضلعات المنتظمة
-bem_2019_physics_merged	7	1170				التكهرب والشحنة الكهربائية، التفاعلات الكيميائية في المحاليل، الشوارد والمحاليل الشاردية
+bem_2019_physics_merged	7	1170		s		التكهرب والشحنة الكهربائية، التفاعلات الكيميائية في المحاليل، الشوارد والمحاليل الشاردية
 bem_2019_science_merged	5	1246		s		
 bem_2020_amazigh_merged	16	569		s		تمازيغت
 bem_2020_arabic_merged	5	232		s		الحاسوب والأنترنت
 bem_2020_civics_merged	3	192		s		المنظمات الدولية والتضامن، السلطة القضائية والعدالة
-bem_2020_english_merged	4	262				Algeria and other countries, Sports
-bem_2020_french_merged	4	324				La famille
-bem_2020_hisgeo_merged	5	289				المقاومة الشعبية والسياسة الاستعمارية، الاقتصاد الجزائري
+bem_2020_english_merged	4	262		s		Algeria and other countries, Sports
+bem_2020_french_merged	4	324		s		La famille
+bem_2020_hisgeo_merged	5	289		s		المقاومة الشعبية والسياسة الاستعمارية، الاقتصاد الجزائري
 bem_2020_islamic_merged	3	369		s		الحج والعمرة
 bem_2020_math_merged	7	433		s		الأشعة والمعالم، القاسم المشترك الأكبر والكسور، النشر والتحليل
 bem_2020_physics_merged	5	376		s		الأمن الكهربائي، التحليل الكهربائي، القوى والثقل والتوازن
 bem_2020_science_merged	5	455		s		الهضم والتغذية
-bem_2021_amazigh_merged	6	520		s		
+bem_2021_amazigh_merged	2	234				
 bem_2021_arabic_merged	5	1091		s		المدرسة والمطالعة
 bem_2021_civics_merged	3	531		s		حقوق الإنسان، السلطة القضائية والعدالة
 bem_2021_english_merged	4	1038		s		Famous people, Algeria and other countries
@@ -35764,9 +35802,9 @@ bem_2021_french_merged	4	1140		s		Le patrimoine et les monuments
 bem_2021_hisgeo_merged	5	1173		s		المقاومة الشعبية والسياسة الاستعمارية، تضاريس الجزائر ومناخها، الثورة التحريرية
 bem_2021_islamic_merged	3	396		s		الإيمان باليوم الآخر، الأسرة وبر الوالدين وصلة الرحم
 bem_2021_math_merged	6	672		s		الأشعة والمعالم، النشر والتحليل، القاسم المشترك الأكبر والكسور
-bem_2021_physics_merged	5	1031				التفاعلات الكيميائية في المحاليل، الشوارد والمحاليل الشاردية
+bem_2021_physics_merged	5	1031		s		التفاعلات الكيميائية في المحاليل، الشوارد والمحاليل الشاردية
 bem_2021_science_merged	6	1239		s		الاتصال العصبي
-bem_2022_amazigh_merged	8	1120		s		
+bem_2022_amazigh_merged	2	664				
 bem_2022_arabic_merged	5	440		s		حقوق الطفل والمرأة
 bem_2022_civics_merged	3	575		s		السلطة القضائية والعدالة، المنظمات الدولية والتضامن
 bem_2022_english_merged	4	516		s		Landmarks and monuments
@@ -35776,7 +35814,7 @@ bem_2022_islamic_merged	3	318		s		أركان الإيمان والإسلام و�
 bem_2022_math_merged	8	624		s		الأشعة والمعالم، النشر والتحليل، جملة معادلتين
 bem_2022_physics_merged	5	784		s		القوى والثقل والتوازن، التيار المتناوب، الشوارد والمحاليل الشاردية
 bem_2022_science_merged	5	491		s		المناعة
-bem_2023_amazigh_merged	6	1056		s		
+bem_2023_amazigh_merged	4	386				
 bem_2023_arabic_merged	5	575		s		المدرسة والمطالعة
 bem_2023_civics_merged	3	362		s		السلطتان التشريعية والتنفيذية، حقوق الإنسان، السلطة القضائية والعدالة
 bem_2023_english_merged	4	488		s		Childhood memories and experiences
@@ -35786,7 +35824,7 @@ bem_2023_islamic_merged	3	495		s		السيرة النبوية
 bem_2023_math_merged	6	543		s		القاسم المشترك الأكبر والكسور
 bem_2023_physics_merged	4	495		s		دافعة أرخميدس، الأمن الكهربائي، التفاعلات الكيميائية في المحاليل
 bem_2023_science_merged	4	438		s		المناعة
-bem_2024_amazigh_merged	6	664		s		
+bem_2024_amazigh_merged	4	424				
 bem_2024_arabic_merged	5	582		s		التلوث والبيئة، الصحة والغذاء
 bem_2024_civics_merged	4	698		s		المنظمات الدولية والتضامن، المواطنة والمجتمع المدني، السلطة القضائية والعدالة
 bem_2024_english_merged	4	1125		s		Personality and interests
@@ -35796,7 +35834,7 @@ bem_2024_islamic_merged	3	464		s		الحج والعمرة
 bem_2024_math_merged	8	648		s		الأشعة والمعالم، النشر والتحليل
 bem_2024_physics_merged	4	514		s		التكهرب والشحنة الكهربائية، القوى والثقل والتوازن
 bem_2024_science_merged	4	491		s		المناعة
-bem_2025_amazigh_merged	10	2386		s		
+bem_2025_amazigh_merged	4	1007				
 bem_2025_arabic_merged	5	1411		s		المدرسة والمطالعة
 bem_2025_civics_merged	3	1053		s		السلطة القضائية والعدالة، الدستور ومؤسسات الدولة، حقوق الإنسان
 bem_2025_english_merged	4	1795		s		School
@@ -35806,7 +35844,7 @@ bem_2025_islamic_merged	3	1449		s		الأسرة وبر الوالدين وصلة
 bem_2025_math_merged	8	1942		s		الأشعة والمعالم، الدوال الخطية والتآلفية
 bem_2025_physics_merged	6	1620		s		دافعة أرخميدس، التفاعلات الكيميائية في المحاليل، القوى والثقل والتوازن
 bem_2025_science_merged	5	3058		s		الامتصاص والدم، الاتصال العصبي
-bem_2026_amazigh_merged	7	2695		s		
+bem_2026_amazigh_merged	2	742				
 bem_2026_arabic_merged	5	1998		s		المدرسة والمطالعة
 bem_2026_civics_merged	3	1235		s		السلطة القضائية والعدالة، حقوق الإنسان، الدستور ومؤسسات الدولة
 bem_2026_english_merged	4	1986		s		Travel and holidays
