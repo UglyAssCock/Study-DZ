@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']})
+for(const id of process.argv.slice(2)){const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(id,'ERR',e.message));await p.goto('file://'+__dirname+'/gen.html#'+id);await p.evaluate(()=>ready)
+const [e,L]=await p.evaluate(()=>[t[ie]-.35,TT.len]);console.log(await p.evaluate(()=>info));const X=await p.evaluate(()=>t[ib]+.5);let k=0;for(const x of [X,e,L-.3]){await p.evaluate(x=>draw(x),x);await p.waitForTimeout(80);await p.screenshot({path:`look/g${id}_${k++}.png`})}await p.close()}await b.close()})()

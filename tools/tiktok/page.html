@@ -1,0 +1,84 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:B;font-weight:800;src:url(/home/user/Study-DZ/assets/fonts/BalooBhaijaan2-ExtraBold.ttf)}
+@font-face{font-family:B;font-weight:700;src:url(/home/user/Study-DZ/assets/fonts/BalooBhaijaan2-Bold.ttf)}
+@font-face{font-family:B;font-weight:500;src:url(/home/user/Study-DZ/assets/fonts/BalooBhaijaan2-Medium.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden}#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#157A41;font-family:B;font-weight:800;direction:rtl;color:#14251b}[data-a=write],.m [data-a]{align-items:center;gap:.2em}
+.c{position:absolute;border-radius:50%}.abs{position:absolute}
+#label{top:150px;left:0;right:0;text-align:center}#label b{background:#F7BA00;color:#0B3B20;border-radius:60px;padding:14px 44px 4px;font-size:44px;display:inline-block;line-height:1.35}
+#hook{top:430px;left:90px;right:90px;text-align:center;color:#fff}
+#hook .a{font-size:128px;line-height:1.16}#hook .b{color:#FFD23F;font-size:150px;line-height:1.2;margin-top:30px}
+#board{top:270px;left:105px;width:870px;height:1090px;background:#FFFDF6;border-radius:52px;box-shadow:0 22px 0 #0C5A2E,0 40px 70px #0526}
+#title{font-size:54px;text-align:center;padding-top:30px;line-height:1.3;color:#157A41}
+.m{direction:ltr;font-family:'Liberation Serif',B;font-weight:700;white-space:nowrap;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:.2em}
+.m i{font-style:italic;margin-right:-.06em}.m sub{font-size:.62em;font-style:italic;vertical-align:-.28em;line-height:0}
+.f{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1.02}.f>*:first-child{border-bottom:5px solid;padding:0 .18em}.f>*:last-child{padding:.04em .18em 0}
+.step{position:absolute;right:44px;left:44px;display:flex;align-items:center;gap:20px;font-size:48px}
+.n{width:74px;height:74px;border-radius:24px;color:#fff;display:grid;place-items:center;font-size:50px;padding-top:8px;flex:none}
+.eq{position:absolute;left:60px;right:40px;direction:ltr;font-size:76px}
+.o{color:#D9480F}.bl{color:#2563EB}.g{color:#157A41}.pk{color:#C2255C}
+mark{background:none;color:inherit;position:relative;border-radius:18px;padding:0 .1em}
+#cap{left:80px;right:80px;top:1405px;height:170px;display:grid;place-items:center;text-align:center}
+#cap>span{background:#0B2E1Ae8;color:#fff;border-radius:30px;padding:20px 38px 8px;font-size:56px;line-height:1.35;max-width:920px}
+#fox{left:350px;top:1560px;width:380px}#bar{bottom:0;left:0;height:14px;background:#F7BA00}
+.big{position:absolute;left:40px;right:40px;text-align:center}
+#end{inset:0;background:#0C5A2E;color:#fff;text-align:center}
+</style><body><div id=st><div class=c id=c1 style="width:760px;height:760px;left:-300px;top:-330px;background:#126B38"></div><div class=c id=c2 style="width:600px;height:600px;right:-290px;top:300px;background:#1B8C4D"></div><div class=c id=c3 style="width:900px;height:900px;left:90px;top:1590px;background:#0C5A2E"></div>
+<div id=root></div><img id=fox class=abs><div id=cap class=abs><span></span></div><div id=bar class=abs></div></div>
+<script>
+const U=s=>`<span><i>U</i><sub>${s||'n'}</sub></span>`,V=s=>`<span><i>V</i><sub>${s||'n'}</sub></span>`,F=(a,b)=>`<span class=f><span>${a}</span><span>${b}</span></span>`,H=F(1,2)
+const m=(x,s='')=>`<span class=m style="${s}">${x}</span>`
+const at=(t,x,a='write',o='')=>`<span style="display:inline-flex" data-t=${t} data-a=${a} ${o}>${x}</span>`
+const step=(y,n,c,t,x)=>`<div class=step style="top:${y}px" data-t=${t} data-a=up><span class=n style="background:${c}">${n}</span><span>${x}</span></div>`
+const eq=(y,x,s='')=>`<div class=eq style="top:${y}px;${s}">${x}</div>`
+const V55={len:46.2,label:'الباك · رياضيات',foxCheer:[[2.36,3.5],[31.1,46.2]],
+html:`<div id=hook class=abs data-t=-1 data-out=3.25><div class=a>كيفاش تثبت بلي<br>متتالية <span style="color:#FFD23F">هندسية</span>؟</div><div class=b data-t=2.36 data-a=pop>3 خطوات برك!</div></div>
+<div id=board class=abs data-t=3.3 data-a=rise data-out=38.35>
+<div style="position:absolute;top:34px;left:40px;right:40px;height:262px;border-radius:34px;background:#E8F3EC"></div>
+<div class=eq style="top:44px;left:80px">${m(at(3.5,U('n+1'))+at(5.95,'= '+H+' '+U()+' + 3'))}</div>
+<div class=eq style="top:172px;left:80px"><mark data-h=31.4-34.3>${m(at(9.05,V())+at(10.44,'= '+U()+' − 6'))}</mark></div>
+${step(312,1,'#2563EB',12.8,'اكتب '+m(V('n+1')))}${eq(376,m(at(14.14,V('n+1'))+at(16.9,'= '+U('n+1')+' − 6')))}
+${step(482,2,'#C2255C',18.9,'عوّض '+m(U('n+1')))}${eq(552,m(at(20.51,'= <span class=pk style="display:inline-flex;align-items:center;gap:.2em">'+H+' '+U()+' + 3</span> − 6')))}${eq(664,m(at(21.43,'= '+H+' '+U())+at(23.11,'− 3')))}
+${step(786,3,'#D9480F',24.4,'خرّج '+m(H,'font-size:46px')+' عامل مشترك')}${eq(866,m(at(27.93,'= <span class=o>'+H+'</span>')+'<mark data-h=31.4-34.3>'+at(28.95,'( '+U()+' − 6 )')+'</mark>'+at(33.24,'= <span class=o>'+H+'</span> '+V())),'font-size:68px')}
+<div data-t=34.92 data-a=pop style="position:absolute;left:0;right:0;bottom:-34px;text-align:center"><span style="background:#F7BA00;border-radius:34px;padding:12px 36px 6px;font-size:54px;display:inline-block;line-height:1.3;box-shadow:0 10px 0 #B88800">${m(V())} هندسية <span data-t=36.8 data-a=up style="display:inline-block">، الأساس ${m('<i>q</i> = '+H,'font-size:56px')}</span></span></div></div>
+<div class="abs" data-t=38.6 data-a=pop style="top:330px;left:90px;right:90px;text-align:center;color:#fff"><div style="font-size:120px;line-height:1.2;color:#FFD23F">احفظ الفيديو!</div>
+<div data-t=40.4 data-a=up style="background:#FFFDF6;color:#14251b;border-radius:48px;padding:44px 40px 30px;margin-top:40px;box-shadow:0 20px 0 #0C5A2E"><div style="font-size:60px;line-height:1.3">المتتاليات في الباك</div><div style="font-size:190px;line-height:1.05;color:#157A41;direction:ltr;margin-top:24px">19 / 19</div><div style="font-size:50px;line-height:1.4">كل عام، من 2008 حتى 2026<br><span style="color:#4b6355;font-weight:700">شعبة علوم تجريبية</span></div></div>
+<div data-t=43.4 data-a=up style="display:flex;justify-content:center;align-items:center;gap:26px;margin-top:62px"><img src=/home/user/Study-DZ/assets/icon.png width=120 style="border-radius:28px"><div style="text-align:right;line-height:1.25"><div style="font-size:58px">Study DZ</div><div style="font-size:40px;font-weight:700">مواضيع الباك مع الحلول، باطل</div></div></div></div>`,
+cap:[[0,'كيفاش تثبت بلي متتالية هندسية؟'],[2.36,'3 خطوات برك!'],[3.46,'عندنا هذي العلاقة'],[8.5,'وعندنا هذي'],[12.8,'الخطوة الأولى: اكتب '+m(V('n+1'))],[16.26,'يعني '+m(U('n+1')+' − 6')],[19.05,'الخطوة الثانية: عوّض'],[21.43,'تولّي '+m(H+' '+U()+' − 3')],[24.33,'الخطوة الثالثة: خرّج النص'],[27.93,'تولّي '+m(H+' ( '+U()+' − 6 )')],[31.17,m(U()+' − 6')+' هي '+m(V())+' !'],[34.92,'إذن '+m(V())+' هندسية'],[36.8,'والأساس تاعها نص'],[39.23,'احفظ الفيديو!'],[40.39,'المتتاليات جات في الباك كل عام'],[43.34,'في شعبة العلوم']]}
+const row=(y,a,b,q,r,t,tq,tr,c1,c2)=>eq(y,m(at(t,`<span class=${c1}>${a}</span> = `)+at(t+.35,`<span class=${c2}>${b}</span> × ${q}`)+at(tr,`+ <span class="${r[1]}">${r[0]}</span>`,'pop')),'font-size:88px;left:60px')
+const V59={len:33.4,label:'البيام · رياضيات',foxCheer:[[17.7,18.7],[24.3,33.4]],
+html:`<div id=hook class=abs data-t=-1 data-out=4.0><div class=a>القاسم المشترك<br>الأكبر</div><div class=b data-t=1.2 data-a=pop style="direction:ltr;font-size:190px">84 ; 60</div></div>
+<div id=board class=abs data-t=4.1 data-a=rise data-out=25.55>
+<div id=title>اقسم الكبير على الصغير</div>
+${row(120,84,60,1,['24','o'],5.88,0,7.31,'g','bl')}
+${row(262,60,24,2,['12','pk'],8.45,0,10.59,'bl','o')}
+${row(404,24,12,2,['0','x'],11.75,0,13.46,'o','pk')}
+<div data-t=14.38 data-a=pop data-out=16.4 style="position:absolute;top:408px;right:26px;font-size:54px;background:#E03131;color:#fff;border-radius:26px;padding:16px 26px 2px;line-height:1.3">حبّس!</div>
+<div data-t=15.19 data-a=up class=big style="top:534px;font-size:48px;color:#4b6355">آخر باقي ماشي صفر</div>
+<div data-t=17.7 data-a=pop class=big style="top:622px"><span style="background:#F7BA00;border-radius:34px;padding:14px 44px 10px;display:inline-block;line-height:1.15;font-size:86px;box-shadow:0 10px 0 #B88800">${m('PGCD(84 ; 60) = <span class=pk>12</span>','font-size:78px')}</span></div>
+<div data-t=18.7 data-a=up class=big style="top:796px;font-size:50px">وعلاش يصلح؟ <span class=g>باه تختزل الكسر</span></div>
+<div class=big style="top:874px;direction:ltr">${m(at(21.24,F(60,84))+at(22.91,'= '+F('60 ÷ <span class=pk>12</span>','84 ÷ <span class=pk>12</span>'))+at(24.36,'= <span class=g style="display:inline-flex">'+F(5,7)+'</span>','pop'),'font-size:100px')}</div></div>
+<div class=abs data-t=25.92 data-a=pop style="top:360px;left:90px;right:90px;text-align:center;color:#fff"><div style="font-size:140px;line-height:1.2;color:#FFD23F">دوك نتا!</div>
+<div data-t=26.75 data-a=up style="background:#FFFDF6;color:#14251b;border-radius:48px;padding:50px 30px 44px;margin-top:36px;box-shadow:0 20px 0 #0C5A2E"><div style="font-size:56px;line-height:1.3">القاسم المشترك الأكبر</div><div style="margin-top:26px">${m('PGCD(90 ; 126) = <span class=pk>?</span>','font-size:88px')}</div></div>
+<div data-t=30.45 data-a=pop style="font-size:74px;margin-top:64px;line-height:1.3">الجواب في التعليقات</div>
+<div data-t=31.2 data-a=up style="display:flex;justify-content:center;align-items:center;gap:26px;margin-top:44px"><img src=/home/user/Study-DZ/assets/icon.png width=120 style="border-radius:28px"><div style="text-align:right;line-height:1.25"><div style="font-size:58px">Study DZ</div><div style="font-size:40px;font-weight:700">مواضيع البيام مع الحلول، باطل</div></div></div></div>`,
+cap:[[0,'القاسم المشترك الأكبر لـ 84 و60'],[3.26,'شوف شحال ساهل!'],[4.29,'اقسم الكبير على الصغير'],[5.88,'84 على 60، يبقى 24'],[8.4,'دوك 60 على 24، يبقى 12'],[11.75,'دوك 24 على 12، يبقى 0'],[14.38,'حبّس!'],[15.19,'آخر باقي ماشي صفر'],[16.58,'هو الجواب: 12'],[18.69,'وعلاش يصلح؟ باه تختزل الكسر'],[21.24,'60 على 84'],[22.91,'اقسم الزوج على 12'],[24.36,'تولّي 5 على 7'],[25.92,'دوك نتا!'],[26.73,'القاسم المشترك الأكبر لـ 90 و126؟'],[30.45,'الجواب في التعليقات!']]}
+const S=location.hash=='#55'?V55:V59
+root.innerHTML=`<div id=label class=abs><b>${S.label}</b></div>`+S.html
+const E=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**4},P=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
+const els=[...document.querySelectorAll('[data-t]')],hs=[...document.querySelectorAll('[data-h]')]
+const pre={};window.ready=Promise.all([document.fonts.load('800 20px B'),document.fonts.load('700 20px B'),...['happy','cheer'].flatMap(n=>[...Array(104)].map((_,i)=>{const im=new Image;im.src=`fox/${n}-${String(i).padStart(3,'0')}.png`;pre[n+i]=im;return im.decode()}))])
+window.S=S;window.draw=t=>{
+ for(const e of els){const a=e.dataset.a,u=t-e.dataset.t,o=e.dataset.out?1-E((t-e.dataset.out)/.28):1,s=e.style
+  if(a=='write'){s.clipPath=u>=.9?'none':`inset(-30% ${100-104*E(u/.75)}% -40% -8%)`;s.opacity=u<0?0:o}
+  else if(a=='pop'){s.transform=`scale(${.8+.2*P(u/.42)})`;s.opacity=Math.min(E(u/.16),o)}
+  else if(a=='rise'){s.transform=`translateY(${(1-E(u/.7))*1700}px)`;s.opacity=o}
+  else if(a=='up'){s.transform=`translateY(${(1-E(u/.5))*46}px)`;s.opacity=Math.min(E(u/.35),o)}
+  else s.opacity=o
+  s.visibility=+s.opacity<=.003?'hidden':'inherit'}
+ for(const e of hs){const[a,b]=e.dataset.h.split('-').map(Number),k=E((t-a)/.3)*(1-E((t-b)/.4));e.style.boxShadow=`inset 0 0 0 200px rgba(247,186,0,${.55*k})`}
+ let c=S.cap[0],i=0;S.cap.forEach((x,j)=>{if(x[0]<=t)c=x,i=j});const sp=document.querySelector('#cap>span');if(sp.dataset.i!=i){sp.innerHTML=c[1];sp.dataset.i=i}
+ sp.style.transform=`scale(${i?.92+.08*P((t-c[0])/.25):1})`
+ const ch=S.foxCheer.some(([a,b])=>t>=a&&t<b);fox.src=pre[(ch?'cheer':'happy')+Math.floor(t*20)%104].src
+ const v=window.loud?window.loud[Math.min(window.loud.length-1,Math.floor(t*30))]:0;fox.style.transformOrigin='50% 100%';fox.style.transform=`translateY(${-v*22}px) scale(${1-v*.015},${1+v*.05})`
+ bar.style.width=100*t/S.len+'%';c1.style.transform=`translate(${20*Math.sin(t*.6)}px,${14*Math.cos(t*.5)}px)`;c2.style.transform=`translate(${-18*Math.sin(t*.5)}px,${24*Math.cos(t*.45)}px)`}
+</script>

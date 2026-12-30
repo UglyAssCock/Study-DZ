@@ -1,0 +1,2 @@
+# records the missing parts, three a minute at most (free plan of Google)
+cd "$(dirname "$0")"; for k in a b c d e f g; do [ -s voice/full_$k.wav ] && continue; timeout 170 python3 say.py full_$k Fola gemini-3.8-flash-tts > voice/full_$k.log 2>&1; tail -c 200 voice/full_$k.log; [ -s voice/full_$k.wav ] || grep -q PerDay voice/full_$k.log && [ ! -s voice/full_$k.wav ] && { echo "DAY LIMIT at $k"; break; }; sleep 21; done; ls -la voice/full_*.wav
