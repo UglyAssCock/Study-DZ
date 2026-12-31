@@ -11,4 +11,4 @@ for k in a:
 F=I+'/final.txt';L=open(F).read().split('\n');n=lambda l:int(l[3:].split()[0])
 open(F,'w').write('\n'.join((('?? ' if sc(a[n(l)])<.88 else '   ')+a[n(l)]) if n(l) in a else l for l in L))
 P
-M=$(grep -o 'study-dz[a-z0-9-]*' ../tiktok/$I.film.name 2>/dev/null); sed -i "/^$I\$/d" seen.txt; rm -f ../for_you/tiktok/$3.mp4 $I/filmed; echo "FILM ORDERED $I"
+M=$(grep -o 'study-dz[a-z0-9-]*' ../tiktok/$I.film.name 2>/dev/null); rm -f ../for_you/tiktok/$3.mp4 $I/filmed; sed -i "/^$I\$/d" seen.txt; echo "FILM ORDERED $I"
