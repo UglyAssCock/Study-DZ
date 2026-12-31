@@ -24,7 +24,7 @@ FULL=paper(2026,'لغة إنجليزية',[
 [4,'اللغة · النشاط 3',
 ['النشاط الثالث: الكلمة لي النطق تاعها مختلف.','النطق المختلف',lq('Different vowel sound')],
 ['They, take, day. Plan.','plan',lr(1,'they, take, day ≠ '+ok('plan'),CB)],
-['Hotel, boat, old. Saw.','saw',lr(2,'hotel, boat, old ≠ '+ok('saw'),CG)],
+['Hotel, boat, old. The different word is the verb saw, the past of see.','saw',lr(2,'hotel, boat, old ≠ '+ok('saw'),CG)],
 ['Time, final, nice. Lift.','lift',lr(3,'time, final, nice ≠ '+ok('lift'),CO)],
 ['Trip, big, city. Flight.','flight',lr(4,'trip, big, city ≠ '+ok('flight'),CR)]],
 [5,'الوضعية الإدماجية',
