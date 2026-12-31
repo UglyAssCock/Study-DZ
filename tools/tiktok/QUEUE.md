@@ -8,13 +8,14 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | Paper | State | Voice |
 |---|---|---|
 | maths 2026 | sent | Fola |
-| maths 2025 | parts a to e recorded, f and g missing | Fola, `gemini-3.8-flash-lite-tts` |
+| maths 2025 | sent | Fola, `gemini-3.8-flash-lite-tts` |
 | maths 2024 | sent | Leda, `gemini-3.1-flash-tts-preview` |
-| maths 2023 | parts a to c recorded, checked and cut, d missing | Leda, `gemini-3.1-flash-tts-preview` |
-| science 2026 | finished | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
+| maths 2023 | sent | Leda, `gemini-3.1-flash-tts-preview` |
+| maths 2022 | sent | Leda, `gemini-3.1-flash-tts-preview` |
+| science 2026 | sent | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
 | science 2025, 2024 | text in `sci_read.js`, waiting for the owner's opinion on 2026 | voice 8 |
 
-Next: maths 2022.
+Next: maths 2021.
 
 The owner heard Kokoro (open, no Arabic) and did not like it.
 
@@ -26,6 +27,9 @@ The owner heard Kokoro (open, no Arabic) and did not like it.
 3. `node texts.js ID`, `VOICE=Leda MODEL=gemini-3.1-flash-tts-preview bash fullsay.sh ID` (background), `bash fsheet.sh ID` and look at every board.
 4. `pace.py`, `wh.py`, `align.py` for each part. Compare every number with the script: Leda once said 13 instead of 3. Listen to doubtful places again slower; cut or record again.
 5. `fulljoin.py ID`, `finish.sh ID OUT.mp4` (3 minutes), look at pictures from the film, about -14 LUFS, send with post text and first comment.
+
+If the lite model reads the style instruction aloud, record that part again with `PLAIN=1` (only the text is sent).
+A pair such as (20 ; 10) in an Arabic caption turns round: always `m('(20 ; 10)')+' …'`.
 
 Free limits: 10 recordings a day for each model, new at 08:00 UTC. A paper needs 4.
 

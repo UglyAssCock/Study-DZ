@@ -3,6 +3,8 @@ name,voice,model=sys.argv[1:4]
 STYLE="""Read the text below aloud in Algerian Arabic dialect (Daridja of Algiers), NOT in formal Modern Standard Arabic. Speaker: a friendly young Algerian teacher making a TikTok video, lively, warm, clear, natural fast-ish pace. Pause briefly at each line break. Latin letters such as U n and V n are mathematics: say them with their French letter names. Read only the text.
 
 """
+import os
+if os.environ.get("PLAIN"): STYLE=""  # the lite model sometimes reads the instruction aloud
 body={"contents":[{"parts":[{"text":STYLE+open(name+'.txt',encoding='utf8').read()}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
 r=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",json.dumps(body).encode(),{"Content-Type":"application/json","x-goog-api-key":"placeholder"})
 for k in range(3):
