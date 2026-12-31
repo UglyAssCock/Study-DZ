@@ -12,10 +12,11 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2024 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2023 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2022 | sent | Leda, `gemini-3.1-flash-tts-preview` |
+| maths 2021 | sent | Fola, `gemini-3.8-flash-tts` |
 | science 2026 | sent | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
 | science 2025, 2024 | text in `sci_read.js`, waiting for the owner's opinion on 2026 | voice 8 |
 
-Next: maths 2021.
+Next: maths 2020.
 
 The owner heard Kokoro (open, no Arabic) and did not like it.
 
