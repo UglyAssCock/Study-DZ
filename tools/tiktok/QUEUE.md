@@ -42,7 +42,7 @@ Install: conda-forge `pytorch=2.*=cpu_generic*`, torchaudio; pip `habibi-tts f5-
 Algerian Arabic (`arq`), invented voices (`instruct`), nobody's voice is copied, no limit. The words of the test were clear.
 About 2 seconds of computing for one second of speech, only with `dtype=torch.bfloat16` on a processor with AMX
 (the GGUF version of VoiceStudio is about 20 times slower here). The same trick should make KasbahTTS faster: not tried.
-The weights are CC-BY-NC (non-commercial); the owner was told and says the videos are not made to earn money.
+The weights are CC-BY-NC (non-commercial): educational videos only.
 Same seed and same `instruct` for a voice; for more than one part, use the first recording as `ref_audio` to keep the voice.
 Install: `pip install --no-deps omnivoice` in the KasbahTTS environment; weights `drbaph/OmniVoice-bf16`, the rest `k2-fsa/OmniVoice`.
 
@@ -51,4 +51,4 @@ Install: `pip install --no-deps omnivoice` in the KasbahTTS environment; weights
 `omnivoice_paper.py` records every sentence alone in the voice of `ref8.wav` (3 to 10 s of the test with seed 14); `omnivoice_check.py`
 compares what is heard with the text; bad sentences again with other words or another seed; `joinlines.py ID DIR counts` joins them and
 writes the exact times (no `align.py`); then `finish.sh`. Numbers and Study DZ in Arabic letters ("ستادي ديزاد"). The checker writes
-2026 as 2021 or 2020: it is said right. The owner asked to copy Leda or Fola: refused, no permission from Google. No cloning of voices.
+2026 as 2021 or 2020: it is said right. Only invented voices.
