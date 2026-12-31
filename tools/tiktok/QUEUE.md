@@ -66,3 +66,7 @@ Many papers: `paper()` in `full.js` builds boards and sentences from one short l
 `node sents.js ID…` writes the sentences; `omnivoice_serve.py` records all papers of `queue.txt` with one loaded model
 (`ID 3,7 21` = sentences 3 and 7 again with seed 21); `omnivoice_auto.py` listens to every finished paper, has doubtful sentences recorded again and keeps the clearer one. In French and English papers a sentence is
 wholly Daridja (Arabic letters) or wholly French or English (Latin letters); the language is chosen from the letters.
+
+Lone words are said badly ("Afin de.", "Saw.", "ثجاجا"): always put them in a short sentence ("On peut écrire: afin de."). Words of the
+Quran stay on the board, the voice says only the meaning. `refix.sh ID n,n OUTNAME` waits for new takes of single sentences, keeps the
+clearer one and clears the old film. Background programs stop after two hours: start them again, nothing is lost.
