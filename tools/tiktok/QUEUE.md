@@ -14,7 +14,8 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2022 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2021 | sent | Fola, `gemini-3.8-flash-tts` |
 | science 2026 | sent | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
-| science 2025, 2024 | boards ready, being recorded | voice 8 |
+| science 2025 | sent | voice 8 |
+| science 2024 | being recorded | voice 8 |
 | physics, history-geography, civics, islamic, arabic, french, english: 2026, 2025, 2024 | boards ready and compared with the official corrections, to be recorded | voice 8 |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
 
@@ -64,5 +65,5 @@ writes the exact times (no `align.py`); then `finish.sh`. Numbers and Study DZ i
 
 Many papers: `paper()` in `full.js` builds boards and sentences from one short list (see `papers_js/bem2026h.js`);
 `node sents.js ID…` writes the sentences; `omnivoice_serve.py` records all papers of `queue.txt` with one loaded model
-(`ID 3,7 21` = sentences 3 and 7 again with seed 21); `omnivoice_ck.sh ID` listens. In French and English papers a sentence is
+(`ID 3,7 21` = sentences 3 and 7 again with seed 21); `omnivoice_auto.py` listens to every finished paper, has doubtful sentences recorded again and keeps the clearer one. In French and English papers a sentence is
 wholly Daridja (Arabic letters) or wholly French or English (Latin letters); the language is chosen from the letters.
