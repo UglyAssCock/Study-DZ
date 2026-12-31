@@ -2,7 +2,7 @@
 FULL=paper(2024,'لغة فرنسية',[
 [1,'الجزء 1 · السؤال 1 و 2',
 ['النص يهدر على الكسكسي. السؤال الأول: نوع التراث.','النص: الكسكسي',lq("L'auteur parle du patrimoine…")],
-['Culinaire.','Culinaire',lr(1,ok('b. culinaire'))],
+["C'est un patrimoine culinaire.",'Culinaire',lr(1,ok('b. culinaire'))],
 ['السؤال الثاني: الجملة لي تبين بلي الكسكسي ماشي غير طبق.','السؤال الثاني'],
 ["Le couscous est bien plus qu'un plat.","Bien plus qu'un plat",lr(2,'« '+ok("Le couscous est bien plus qu'un plat")+", c'est un moment de souvenirs, de traditions, de savoir-faire et de gestes qui se transmettent de génération en génération. »",CG,38)],
 ['انقلو الجملة كاملة، باش تديو النقطة كاملة.','انقلو الجملة كاملة!',ban('الجملة كاملة = 1 نقطة')]],
@@ -21,7 +21,7 @@ FULL=paper(2024,'لغة فرنسية',[
 [4,'الجزء 1 · الأسئلة 7 إلى 9',
 ['السؤال السابع: العلاقة المنطقية هي النتيجة.','العلاقة: النتيجة',lr('7a','donc → '+ok('la conséquence'),CB,42)],
 ['ونعوضوها.','نعوضوها'],
-["C'est pourquoi.","C'est pourquoi",lr('7b','…un plat célèbre '+ok("c'est pourquoi")+" il est reconnu par l'UNESCO…",CB,42)],
+["On peut écrire: c'est pourquoi.","C'est pourquoi",lr('7b','…un plat célèbre '+ok("c'est pourquoi")+" il est reconnu par l'UNESCO…",CB,42)],
 ['السؤال الثامن: من المفرد للجمع.','من المفرد للجمع'],
 ['Le couscous et la chorba sont des éléments importants.','sont des éléments importants',lr(8,'Le couscous et la chorba '+ok('sont des éléments importants')+' du patrimoine culinaire.',CG,42)],
 ['السؤال التاسع: الهدف تاع الكاتب.','هدف الكاتب'],

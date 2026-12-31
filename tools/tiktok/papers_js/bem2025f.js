@@ -18,7 +18,7 @@ FULL=paper(2025,'لغة فرنسية',[
 [4,'الجزء 1 · السؤال 8',
 ['السؤال الثامن: العلاقة المنطقية هي السبب.','العلاقة: السبب',lr('a','car → '+ok('la cause'),CB)],
 ['ونعبرو عليها بكلمة أخرى.','بكلمة أخرى'],
-['Parce que.','Parce que',lr('b','car = '+ok('parce que')+', puisque',CG)],
+['On peut écrire: parce que.','Parce que',lr('b','car = '+ok('parce que')+', puisque',CG)],
 ['ومن بعد نقلبو الجملة، وتولي نتيجة.','نقلبو الجملة: النتيجة'],
 ["L'espoir subsiste encore, donc il n'est nullement lucide de sombrer dans le noir.",'…donc…',lr('c',"L'espoir subsiste encore, "+ok('donc')+" il n'est nullement lucide de sombrer dans le noir.",CO)]],
 [4,'الجزء 1 · الأسئلة 9 إلى 12',
