@@ -11,13 +11,13 @@ if not AMX:  # 8 bits spoil the words, except when down_proj and the first and l
 p=m.create_voice_clone_prompt(ref_audio='ref8.wav',ref_text='محمد حبس الجري بعد شوية، وصاحبو سمير كمل. علاش؟ العضلة باش تخدم، تحتاج الطاقة.')
 import re
 def lang(t,i): return 'arq' if re.search('[\u0621-\u064a]',t) else {'f':'fr','e':'en'}[i[-1]]
-n=0
+done=set()
 while 1:
-    L=[x.split() for x in open('queue.txt') if x.strip()]
-    if n>=len(L): time.sleep(3);continue
-    q=L[n];n+=1
+    L=[x.strip() for x in open('queue.txt') if x.strip()];L=sorted(dict.fromkeys(x for x in L if x not in done),key=lambda x:len(x.split())<4)  # repairs first
+    if not L: time.sleep(3);continue
+    done.add(L[0]);q=L[0].split()
     if q[0]=='STOP': break
     S=json.load(open(q[0]+'.json'));D=q[3] if len(q)>3 else q[0];os.makedirs(D,exist_ok=True);seed=int(q[2]) if len(q)>2 else 14
-    for i in ([int(x) for x in q[1].split(',')] if len(q)>1 else [i for i in range(len(S)) if not os.path.exists(f'{q[0]}/{i}.wav')]):
+    for i in ([int(x) for x in q[1].split(',') if len(q)<4 or not os.path.exists(f'{D}/{x}.wav')] if len(q)>1 else [i for i in range(len(S)) if not os.path.exists(f'{q[0]}/{i}.wav')]):
         torch.manual_seed(seed+i);t=time.time();a=m.generate(text=S[i],language=lang(S[i],q[0]),voice_clone_prompt=p,num_step=32 if AMX or len(q)>1 else 16)[0];sf.write(f'{D}/x.tmp.wav',a.astype('float32'),24000);os.replace(f'{D}/x.tmp.wav',f'{D}/{i}.wav');print(q[0],i,round(len(a)/24000,1),'s in',round(time.time()-t),flush=True)
     print('READY',' '.join(q),flush=True)
