@@ -11,7 +11,8 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2025 | parts a to e recorded, f and g missing | Fola, `gemini-3.8-flash-lite-tts` |
 | maths 2024 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2023 | parts a to c recorded, checked and cut, d missing | Leda, `gemini-3.1-flash-tts-preview` |
-| science 2026, 2025, 2024 | text in `sci_read.js`, 5 recordings each | the owner records the voice: do not make them with a computer voice |
+| science 2026 | finished | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
+| science 2025, 2024 | text in `sci_read.js`, waiting for the owner's opinion on 2026 | voice 8 |
 
 Next: maths 2022.
 
@@ -44,3 +45,10 @@ About 2 seconds of computing for one second of speech, only with `dtype=torch.bf
 The weights are CC-BY-NC (non-commercial); the owner was told and says the videos are not made to earn money.
 Same seed and same `instruct` for a voice; for more than one part, use the first recording as `ref_audio` to keep the voice.
 Install: `pip install --no-deps omnivoice` in the KasbahTTS environment; weights `drbaph/OmniVoice-bf16`, the rest `k2-fsa/OmniVoice`.
+
+### A whole paper with voice 8
+
+`omnivoice_paper.py` records every sentence alone in the voice of `ref8.wav` (3 to 10 s of the test with seed 14); `omnivoice_check.py`
+compares what is heard with the text; bad sentences again with other words or another seed; `joinlines.py ID DIR counts` joins them and
+writes the exact times (no `align.py`); then `finish.sh`. Numbers and Study DZ in Arabic letters ("ستادي ديزاد"). The checker writes
+2026 as 2021 or 2020: it is said right. The owner asked to copy Leda or Fola: refused, no permission from Google. No cloning of voices.
