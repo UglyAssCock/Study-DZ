@@ -4,7 +4,7 @@ const F=(a,b)=>`<span class=f><span>${a}</span><span>${b}</span></span>`,H=F(1,2
 const X=(l,n,s)=>`<span><i>${l}</i><sub>${n}</sub>${s?`<sup>${s}</sup>`:''}</span>`,U=n=>X('U',n===undefined?'n':n)
 const Q=x=>`<span class=rt>${x}</span>`,sq='<sup>2</sup>'
 const COL=['#2563EB','#C2255C','#D9480F','#7048E8','#0B7285']
-const step=(n,x)=>`<div class=step data-a=up><span class=n style="background:${COL[n-1]}">${n}</span><span>${x}</span></div>`
+const step=(n,x)=>`<div class=step data-a=up><span class=n style="background:${COL[(n-1)%COL.length]}">${n}</span><span>${x}</span></div>`
 const eq=(x,s='')=>`<div class=eq data-a=write style="${s}">${m(x)}</div>`
 const txt=(x,s='')=>`<div class=txt data-a=up style="${s}">${x}</div>`
 const ban=x=>`<div class=ban data-a=pop><span>${x}</span></div>`

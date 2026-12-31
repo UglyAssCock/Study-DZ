@@ -14,9 +14,13 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2022 | sent | Leda, `gemini-3.1-flash-tts-preview` |
 | maths 2021 | sent | Fola, `gemini-3.8-flash-tts` |
 | science 2026 | sent | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
-| science 2025, 2024 | text in `sci_read.js`, waiting for the owner's opinion on 2026 | voice 8 |
+| science 2025, 2024 | boards ready, being recorded | voice 8 |
+| physics, history-geography, civics, islamic, arabic, french, english: 2026, 2025, 2024 | boards ready and compared with the official corrections, to be recorded | voice 8 |
+| tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
 
-Next: maths 2020.
+Voice 8 is approved. First all papers of 2026, 2025, 2024 (paper letters: m maths, s science, p physics, h history-geography,
+c civics, i islamic, a arabic, f french, e english), then maths 2020 and the older years.
+Quran verses and hadiths are never spoken by the computer voice: they are shown exactly as in the official paper (`img/`).
 
 The owner heard Kokoro (open, no Arabic) and did not like it.
 
@@ -57,3 +61,8 @@ Install: `pip install --no-deps omnivoice` in the KasbahTTS environment; weights
 compares what is heard with the text; bad sentences again with other words or another seed; `joinlines.py ID DIR counts` joins them and
 writes the exact times (no `align.py`); then `finish.sh`. Numbers and Study DZ in Arabic letters ("ستادي ديزاد"). The checker writes
 2026 as 2021 or 2020: it is said right. Only invented voices.
+
+Many papers: `paper()` in `full.js` builds boards and sentences from one short list (see `papers_js/bem2026h.js`);
+`node sents.js ID…` writes the sentences; `omnivoice_serve.py` records all papers of `queue.txt` with one loaded model
+(`ID 3,7 21` = sentences 3 and 7 again with seed 21); `omnivoice_ck.sh ID` listens. In French and English papers a sentence is
+wholly Daridja (Arabic letters) or wholly French or English (Latin letters); the language is chosen from the letters.

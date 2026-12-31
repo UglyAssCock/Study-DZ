@@ -9,10 +9,11 @@ def norm(s):
     s=re.sub(r'\d+',lambda q:N.get(q[0],q[0]),s)
     for a,b in (('أإآ','ا'),('ىئ','ي'),('ة','ت'),('ثط','ت'),('ص','س'),('ذضظ','د'),('غ','ق')):
         for c in a:s=s.replace(c,b)
-    return ''.join(c for c in s if c.isalnum())
+    return ''.join(c for c in s.lower() if c.isalnum())
 for i in list(only)[k::n]:
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{D}/{i}.wav','-ar','16000','-ac','1','-f','f32le','-'],capture_output=True).stdout,'<f4')
-    s,_=m.transcribe(x,language='ar',beam_size=2,condition_on_previous_text=False,temperature=0,initial_prompt='درس علوم بالدارجة الجزائرية.');t=' '.join(q.text.strip() for q in s)
+    L='ar' if re.search('[\u0621-\u064a]',S[i]) else {'f':'fr','e':'en'}[D[-1]]
+    s,_=m.transcribe(x,language=L,beam_size=2,condition_on_previous_text=False,temperature=0,initial_prompt='درس بالدارجة الجزائرية.' if L=='ar' else None);t=' '.join(q.text.strip() for q in s)
     p=[]
     for a in range(0,len(x)-800,800):
         y=x[a:a+800]

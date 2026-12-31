@@ -105,3 +105,28 @@ var FULL={end:['20 على 20!','شحال تجيب نتا؟<br>اكتبها في 
 ['نفس الجملة لي حليناها!','نفس الجملة!',txt('نفس الجملة لي حليناها!')],
 ['إذن: ستطاش راجل، وربعة وعشرين مرا.','16 رجل و 24 امرأة',ban('16 رجل · 24 امرأة')]]},
 {r:'g',end:1,segs:[['وكملنا الموضوع كامل: عشرين على عشرين! شحال تجيب نتا؟ اكتبها في التعليقات. والموضوع مع الحل، تلقاه في Study DZ.','شحال تجيب نتا؟',0,'e']]}]}
+
+// Shared parts for the papers with voice 8
+const CG='#157A41',CB='#2563EB',CR='#C2255C',CO='#D9480F',CV='#7048E8'
+const pill=(s,c=CG,z=46)=>`<span style="display:inline-block;background:${c};color:#fff;border-radius:28px;padding:12px 26px 4px;font-size:${z}px;line-height:1.35">${s}</span>`
+const ta=(x,y,t,s='')=>`<text x=${x} y=${y} class=sa ${s}>${t}</text>`
+const nb=(x,y,t,c=CB)=>`<circle cx=${x} cy=${y} r=30 fill=${c} /><text x=${x} y=${y+15} class=sa fill=#fff>${t}</text>`
+const arr=(x,y,x2,y2,c=CG)=>{const a=Math.atan2(y2-y,x2-x),p=(d,w)=>`${x2-d*Math.cos(a)+w*Math.sin(a)} ${y2-d*Math.sin(a)-w*Math.cos(a)}`;return `<path d="M${x} ${y}L${p(16,0)}" stroke=${c} stroke-width=8 /><path d="M${x2} ${y2}L${p(26,14)}L${p(26,-14)}Z" fill=${c} />`}
+const pic=(w,h,s)=>`<div style="text-align:center" data-a=up><svg width=${w} height=${h} viewBox="0 0 ${w} ${h}">${s}</svg></div>`
+const plan=(n,t,c=CB)=>`<div class=step data-a=up style="align-items:flex-start"><span style="flex:none">${pill(n,c)}</span><span style="padding-top:8px">${t}</span></div>`
+const tbl=(R,z=42,dir='rtl')=>`<table dir=${dir} data-a=up style="border-collapse:collapse;margin:0 auto;font-size:${z}px;line-height:1.35;text-align:center">${R.map((r,i)=>`<tr>${r.map(c=>`<td style="border:4px solid #14251b;padding:10px 18px 2px;${i==0?'background:#DCE8FF':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`
+const down=L=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px" data-a=up>${L.map(([s,c])=>c?pill(s,c):`<div class=txt><b>↓</b> ${s}</div>`).join('')}</div>`
+const cols=(...L)=>`<div style="display:flex;gap:18px;font-size:44px;text-align:center;line-height:1.5" data-a=up>${L.map(([n,l,c])=>`<div style="flex:1;border:5px solid ${c};border-radius:28px;padding:16px 10px 8px"><b style="color:${c};font-size:50px">${n}</b><br>${l}</div>`).join('')}</div>`
+const quote=(t,s='',z=46)=>`<div class=box data-a=up style="font-size:${z}px;line-height:1.5;${s}">${t}</div>`
+const la=(t,z=48,s='')=>`<div data-a=up style="direction:ltr;text-align:center;font-family:'Liberation Sans',B;font-weight:700;font-size:${z}px;line-height:1.35;${s}">${t}</div>`
+const YW={2024:'ألفين وربعة وعشرين',2025:'ألفين وخمسة وعشرين',2026:'ألفين وستة وعشرين'}
+// paper(2025,'علوم',[[x, title, [spoken, caption, html], …], …])
+const paper=(y,s,B,say=s)=>({tag:`بيام ${y} · ${s}`,end:['20 على 20!','شحال تجيب نتا؟<br>اكتبها في التعليقات','الموضوع مع الحل في التطبيق'],hook:[`بيام ${y}<br>${s}`,'الموضوع كامل<br>مع الحل'],boards:[
+{r:'a',hook:1,segs:[[`بيام عام ${YW[y]}، ${say}!`,`بيام ${y}، ${s}`,0],['نحلو الموضوع كامل، سؤال بسؤال. احفظ الفيديو!','سؤال بسؤال. احفظ الفيديو!',0,'b']]},
+...B.map(([x,q,...S])=>({r:'a',x,q,segs:S.map(([a,c,h])=>[a,/[ء-ي]/.test(c)||c[0]=='<'?c:`<bdi dir=ltr>${c}</bdi>`,...h?[h]:[0,'b']])})),
+{r:'a',end:1,segs:[['وكملنا الموضوع! شحال تجيب نتا؟ اكتبها لنا في التعليقات.','شحال تجيب نتا؟',0,'e'],['والموضوع مع الحل، راه في التطبيق: ستادي ديزاد.','الموضوع مع الحل في التطبيق',0]]}]})
+// French and English: number or word on the left, answer beside it; ok() marks the answer
+const lr=(n,t,c=CB,z=46)=>`<div class=step data-a=up style="direction:ltr;text-align:left;align-items:flex-start;font-family:'Liberation Sans',B;font-weight:700;font-size:${z}px;line-height:1.35"><span style="flex:none;background:${c};color:#fff;border-radius:24px;padding:6px 20px">${n}</span><span style="padding-top:6px">${t}</span></div>`
+const ok=s=>`<b style="color:#157A41">${s}</b>`
+const lq=t=>q(`<span style="direction:ltr;display:block;font-family:'Liberation Sans',B">${t}</span>`)
+const rd=s=>`<b style="color:#C2255C">${s}</b>`
