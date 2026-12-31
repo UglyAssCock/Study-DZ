@@ -23,4 +23,5 @@ while 1:
             for k,l in ck(i,A,','.join(map(str,b))).items():
                 if sc(l)>sc(r[k]): shutil.copy(f'{A}/{k}.wav',f'{i}/{k}.wav');r[k]=l
         open(i+'/final.txt','w').write('\n'.join(('?? ' if sc(r[k])<.88 else '   ')+r[k] for k in sorted(r)));print('CHECKED',i,'doubtful',sum(sc(x)<.88 for x in r.values()),flush=True)
+    if all(os.path.exists(i+'/final.txt') for i in open('order.txt').read().split()): open('queue.txt','a').write('STOP\n');open('alldone','w').close();print('ALL CHECKED',flush=True);break
     time.sleep(20)
