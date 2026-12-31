@@ -15,8 +15,8 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | maths 2021 | sent | Fola, `gemini-3.8-flash-tts` |
 | science 2026 | sent | voice 8 (OmniVoice, invented, seed 14 "female, young adult, low pitch") |
 | science 2025 | sent | voice 8 |
-| science 2024; physics 2026, 2025, 2024; history-geography 2026, 2025 | sent | voice 8 |
-| history-geography 2024; civics, islamic, arabic, french, english: 2026, 2025, 2024 | boards ready and compared with the official corrections, to be recorded | voice 8 |
+| science 2024; physics 2026, 2025, 2024; history-geography 2026, 2025, 2024; civics 2026, 2025, 2024 | sent | voice 8 |
+| islamic, arabic, french, english: 2026, 2025, 2024 | boards ready and compared with the official corrections, to be recorded | voice 8 |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
 
 Voice 8 is approved. First all papers of 2026, 2025, 2024 (paper letters: m maths, s science, p physics, h history-geography,
