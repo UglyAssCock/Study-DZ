@@ -21,7 +21,7 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | science, physics, civics, islamic, history-geography, arabic, french, english 2022 | sent | voice 8 |
 | science, physics, civics, islamic, history-geography, arabic, french, english 2021 | sent | voice 8 |
 | science, physics, civics, islamic, history-geography, arabic, french, english, maths 2020 | sent | voice 8 |
-| lessons: bemhow1m (integration problem in 4 steps), bemhow2m (which lesson does a question need) | sent | voice 8 |
+| lessons: bemhow1m (integration problem in 4 steps), bemhow2m (which lesson does a question need) | sent, then again with the new main voice | Aoede |
 | tamazight 2023, 2022, 2021 | no video: the files have no official correction | |
 | tamazight 2020 | has an official correction, but voice 8 has no Tamazight: not started | |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
@@ -91,3 +91,13 @@ Compared on the same six sentences (one reading each, heard by the checker, 1 = 
 invented voice 8 0.86, Google Sulafat 0.85, KasbahTTS with the invented voice 3 0.85, Google Kore 0.82. The owner chooses by ear.
 Google voices sometimes read the whole text twice: look at the length and cut. `kasbah_lines.py` reads the sentences from `nv.txt`;
 the model fits in `/dev/shm` when the disk is full. Without AMX about 35 seconds of computing for one second of speech, two at a time.
+
+**Decision of the owner: voices A (Google Aoede, main) and B (Google Sulafat). Not KasbahTTS, no more voice 8.**
+Next: the exam videos again, maths first. The OmniVoice weights were deleted, they can be downloaded again.
+
+Recipe with a Google voice for a paper written with `paper()`: `node sents.js ID`; `google.py split ID 2` (parts of about 700 letters);
+`CLEAR=1 say.py g_ID_a Aoede gemini-3.8-flash-tts` (calm and clear: better than the lively style; sometimes the instruction is read aloud
+or a sentence is invented at the start: cut it); `google.py cut ID`; `omnivoice_check.py`; unclear lines together in one recording
+(`google_retake.py LIST.json NAME`); `CPS=12.5 joinlines.py ID ../ov/g_ID "$(cat ../ov/ID.n)"`; `finish.sh`; `film_hear.py FILM`.
+Look at the cuts: each must be at a real pause, otherwise the end of a word falls into the next sentence.
+Use one model for a whole video: the same voice sounds different on `gemini-3.1-flash-tts-preview`. No vowel marks needed.

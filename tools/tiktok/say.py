@@ -4,6 +4,9 @@ STYLE="""Read the text below aloud in Algerian Arabic dialect (Daridja of Algier
 
 """
 import os
+if os.environ.get("CLEAR"): STYLE="""Read the text below aloud in Algerian Arabic dialect (Daridja of Algiers), not in Modern Standard Arabic. Speaker: a warm, patient young Algerian teacher explaining to a 14-year-old pupil. Calm, medium pace, very clear articulation: pronounce every letter, every number and every word ending completely. Make a clear pause after each line. Read every line exactly once, in order. Do not add, repeat or skip any word.
+
+"""
 if os.environ.get("PLAIN"): STYLE=""  # the lite model sometimes reads the instruction aloud
 body={"contents":[{"parts":[{"text":STYLE+open(name+'.txt',encoding='utf8').read()}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
 r=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",json.dumps(body).encode(),{"Content-Type":"application/json","x-goog-api-key":"placeholder"})
