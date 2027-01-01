@@ -4,7 +4,7 @@ FULL=paper(2022,'لغة إنجليزية',[
 ['النص: جامع الجزائر. النشاط الأول: نعمرو الجدول.','النشاط 1: الجدول',lq('The Mosque of Algiers')],
 ['The Mosque of Algiers was inaugurated in twenty nineteen.','inaugurated: 2019',lr('Date',ok('2019'),CB,42)],
 ['Its area is four hundred thousand square metres.','Area: 400,000 m²',lr('Area',ok('400,000 m²'),CG,42)],
-['It is located in El Mohammadia, in Algiers.','Location: El Mohammadia',lr('Location',ok('El Mohammadia, Algiers'),CO,42)],
+['It is located in El Mohammadia, in the city of Algiers.','Location: El Mohammadia',lr('Location',ok('El Mohammadia, Algiers'),CO,42)],
 ['The area of the prayer hall is twenty thousand square metres.','Prayer hall: 20,000 m²',lr('Prayer hall',ok('20,000 m²'),CR,42)],
 ['The minaret has got forty-three floors.','43 floors',lr('Floors',ok('43'),CV,42)]],
 [1,'الفهم · النشاط 2 و 3',
@@ -36,6 +36,6 @@ FULL=paper(2022,'لغة إنجليزية',[
 ['Timgad is a famous Roman city in Algeria. It is located in Batna.','Name and location',lr('Intro','Timgad is a famous Roman city in Algeria. It <u>is located</u> in Batna.',CB,38)],
 ['من بعد: التاريخ والوصف.','التاريخ والوصف'],
 ['It was built around the year one hundred.','It was built…',lr(1,'It <u>was built</u> around the year 100.',CG,38)],
-['It has a great arch, a theatre and a library.','Description',lr(2,'It has a great arch, a theatre and a library.',CO,38)],
+['There is a great arch. There is also a theatre, and a library.','Description',lr(2,'It has a great arch, a theatre and a library.',CO,38)],
 ['والخاتمة: ندعيو السياح.','الخاتمة: دعوة'],
 ['It is one of the most beautiful places in Africa. Come and visit it!','Conclusion',lr('End','It is one of <u>the most beautiful</u> places in Africa. Come and visit it!',CV,38)]]])
