@@ -17,7 +17,8 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | science 2025 | sent | voice 8 |
 | science 2024; physics 2026, 2025, 2024; history-geography 2026, 2025, 2024; civics 2026, 2025, 2024; islamic 2026, 2025, 2024; arabic 2026, 2025, 2024; french 2026, 2025, 2024; english 2026, 2025, 2024 | sent | voice 8 |
 | revision plan for the second term (`plan27t2`) | sent | Leda (it advertises the app, voice 8 may not) |
-| science, physics, history-geography, civics, islamic, arabic, french, english 2023, 2022, 2021, 2020; maths 2020 | written, boards checked, being recorded | voice 8 |
+| science, physics, history-geography, civics, islamic, arabic, french, english 2023 | sent | voice 8 |
+| the same eight for 2022, 2021, 2020; maths 2020 | written, boards checked, being recorded | voice 8 |
 | tamazight 2023, 2022, 2021 | no video: the files have no official correction | |
 | tamazight 2020 | has an official correction, but voice 8 has no Tamazight: not started | |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
@@ -78,3 +79,5 @@ clearer one and clears the old film. Background programs stop after two hours: s
 Boards before the recording: `sheets.sh ID…` guesses the times (`guess.js`) and puts all boards of a paper in `look/ID.boards.png`;
 afterwards delete `papers_js/ID.times.js`, the real times come from the recording.
 The official correction of history 2023 gives the Tafna treaty as 1937: a misprint, the video says 30 May 1837.
+Helpers: `see.sh ID` (what was heard), `heard.sh ID n,n v w` (compare new takes), `redo.sh ID NAME takes…` (film again with them),
+`again.sh` (record on after the time limit). Names of people, years and the words of a pronunciation question: listen twice, record again when unclear.
