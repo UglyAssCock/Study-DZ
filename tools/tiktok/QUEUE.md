@@ -84,3 +84,10 @@ afterwards delete `papers_js/ID.times.js`, the real times come from the recordin
 The official correction of history 2023 gives the Tafna treaty as 1937: a misprint, the video says 30 May 1837.
 Helpers: `see.sh ID` (what was heard), `heard.sh ID n,n v w` (compare new takes), `redo.sh ID NAME takes…` (film again with them),
 `again.sh` (record on after the time limit). Names of people, years and the words of a pronunciation question: listen twice, record again when unclear.
+
+## Another voice (voice 8 says some words unclearly)
+
+Compared on the same six sentences (one reading each, heard by the checker, 1 = every letter): Google Aoede 0.87, KasbahTTS with the
+invented voice 8 0.86, Google Sulafat 0.85, KasbahTTS with the invented voice 3 0.85, Google Kore 0.82. The owner chooses by ear.
+Google voices sometimes read the whole text twice: look at the length and cut. `kasbah_lines.py` reads the sentences from `nv.txt`;
+the model fits in `/dev/shm` when the disk is full. Without AMX about 35 seconds of computing for one second of speech, two at a time.
