@@ -13,7 +13,7 @@ FULL=paper(2021,'لغة فرنسية',[
 ['Sublime veut dire magnifique, ou beau.','sublime = magnifique',lr(5,'sublime = '+ok('magnifique')+' / '+ok('beau'),CG)]],
 [4,'الجزء 1 · السؤال 6',
 ['السؤال السادس: نفرقو بين التراث التاريخي والطبيعي.','تاريخي ولا طبيعي؟',lq('Patrimoine historique ou naturel ?')],
-['Le patrimoine historique, c'est le tombeau des rois berbères, et les ruines romaines.','Historique',lr('Historique',ok('tombeaux de rois berbères,<br>ruines romaines'),CO,42)],
+['Le patrimoine historique, ce sont les beaux tombeaux des rois berbères, et les ruines romaines.','Historique',lr('Historique',ok('tombeaux de rois berbères,<br>ruines romaines'),CO,42)],
 ['Le patrimoine naturel: la côte algérienne et les immensités désertiques.','Naturel',lr('Naturel',ok('côte algérienne,<br>immensités désertiques'),CG,42)]],
 [4,'الجزء 1 · السؤال 7',
 ['السؤال السابع: نربطو باش نكونو ثلاث جمل.','نكونو 3 جمل',lq('Relie : est / sont')],
