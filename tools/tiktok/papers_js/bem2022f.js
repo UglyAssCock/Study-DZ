@@ -12,7 +12,7 @@ FULL=paper(2022,'لغة فرنسية',[
 [4,'الجزء 1 · السؤال 5',
 ['السؤال الخامس: نفرقو بين التسامح واللطف.','التسامح واللطف',lq('La tolérance ou la gentillesse ?')],
 ["La tolérance, c'est accepter les différences et vivre ensemble.",'La tolérance',lr('Tolérance',ok('Accepter les différences, vivre ensemble'),CG,42)],
-["La gentillesse, c'est préparer une fête et offrir un cadeau.",'La gentillesse',lr('Gentillesse',ok('Préparer une fête, offrir un cadeau'),CO,42)]],
+["La gentillesse, c'est offrir un cadeau, ou préparer une fête.",'La gentillesse',lr('Gentillesse',ok('Préparer une fête, offrir un cadeau'),CO,42)]],
 [4,'الجزء 1 · السؤال 6 و 7',
 ['السؤال السادس: على من تعود الضمائر؟','الضمائر'],
 ['Elle remplace la tolérance. Ils remplace les autres.','la tolérance, les autres',lr(6,'elle = '+ok('la tolérance')+'<br>ils = '+ok('les autres'),CB)],
