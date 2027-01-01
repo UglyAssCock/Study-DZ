@@ -70,7 +70,7 @@ window.draw=T0=>{for(const e of els){const a=e.dataset.a,u=T0-e.dataset.t,o=e.da
   else if(a=='up'){s.transform=`translateY(${(1-E(u/.5))*46}px)`;s.opacity=Math.min(E(u/.35),o)}
   else s.opacity=o
   s.visibility=+s.opacity<=.003?'hidden':'inherit'}
- let i=0;cap2.forEach((x,j)=>{if(x[0]<=T0)i=j});const sp=document.querySelector('#cap>span');if(sp.dataset.i!=i){sp.innerHTML=cap2[i][1];sp.dataset.i=i}
+ let i=0;cap2.forEach((x,j)=>{if(x[0]<=T0)i=j});const sp=document.querySelector('#cap>span');if(sp.dataset.i!=i){sp.innerHTML=String(cap2[i][1]).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0');sp.dataset.i=i}
  sp.style.transform=`scale(${i?.92+.08*P2((T0-cap2[i][0])/.25):1})`
  const b=B.findLast(b=>b.t[0]<=T0)||hb,C=TH[b.x||0],li=b.t[b.t.length-1];st.style.background=C[0];c1.style.background=C[1];c2.style.background=C[2];c3.style.background=C[3]
  const ch=b.end||b.hook&&T0>=b.t[1]||b.x&&T0>=li&&T0<li+1.8;fox.src=pre[(ch?'cheer':'happy')+Math.floor(T0*20)%104].src

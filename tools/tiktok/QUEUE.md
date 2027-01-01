@@ -21,6 +21,7 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | science, physics, civics, islamic, history-geography, arabic, french, english 2022 | sent | voice 8 |
 | science, physics, civics, islamic, history-geography, arabic, french, english 2021 | sent | voice 8 |
 | the same eight for 2020; maths 2020 | written, boards checked, being recorded | voice 8 |
+| lessons: bemhow1m (integration problem in 4 steps), bemhow2m (which lesson does a question need) | boards checked, being recorded | voice 8 |
 | tamazight 2023, 2022, 2021 | no video: the files have no official correction | |
 | tamazight 2020 | has an official correction, but voice 8 has no Tamazight: not started | |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
