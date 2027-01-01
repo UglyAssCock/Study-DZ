@@ -119,7 +119,7 @@ const down=L=>`<div style="display:flex;flex-direction:column;align-items:center
 const cols=(...L)=>`<div style="display:flex;gap:18px;font-size:44px;text-align:center;line-height:1.5" data-a=up>${L.map(([n,l,c])=>`<div style="flex:1;border:5px solid ${c};border-radius:28px;padding:16px 10px 8px"><b style="color:${c};font-size:50px">${n}</b><br>${l}</div>`).join('')}</div>`
 const quote=(t,s='',z=46)=>`<div class=box data-a=up style="font-size:${z}px;line-height:1.5;${s}">${t}</div>`
 const la=(t,z=48,s='')=>`<div data-a=up style="direction:ltr;text-align:center;font-family:'Liberation Sans',B;font-weight:700;font-size:${z}px;line-height:1.35;${s}">${t}</div>`
-const YW={2024:'ألفين وربعة وعشرين',2025:'ألفين وخمسة وعشرين',2026:'ألفين وستة وعشرين'}
+const YW={2020:'ألفين وعشرين',2021:'ألفين وواحد وعشرين',2022:'ألفين وثنين وعشرين',2023:'ألفين وثلاثة وعشرين',2024:'ألفين وربعة وعشرين',2025:'ألفين وخمسة وعشرين',2026:'ألفين وستة وعشرين'}
 // paper(2025,'علوم',[[x, title, [spoken, caption, html], …], …])
 const paper=(y,s,B,say=s)=>({tag:`بيام ${y} · ${s}`,end:['20 على 20!','شحال تجيب نتا؟<br>اكتبها في التعليقات','الموضوع مع الحل في التطبيق'],hook:[`بيام ${y}<br>${s}`,'الموضوع كامل<br>مع الحل'],boards:[
 {r:'a',hook:1,segs:[[`بيام عام ${YW[y]}، ${say}!`,`بيام ${y}، ${s}`,0],['نحلو الموضوع كامل، سؤال بسؤال. احفظ الفيديو!','سؤال بسؤال. احفظ الفيديو!',0,'b']]},
