@@ -19,7 +19,8 @@ Order: maths 2024 to 2008, physics, science, history-geography, civics, islamic,
 | revision plan for the second term (`plan27t2`) | sent | Leda (it advertises the app, voice 8 may not) |
 | science, physics, history-geography, civics, islamic, arabic, french, english 2023 | sent | voice 8 |
 | science, physics, civics, islamic, history-geography, arabic, french, english 2022 | sent | voice 8 |
-| the same eight for 2021, 2020; maths 2020 | written, boards checked, being recorded | voice 8 |
+| science, physics, civics, islamic, history-geography, arabic, french, english 2021 | sent | voice 8 |
+| the same eight for 2020; maths 2020 | written, boards checked, being recorded | voice 8 |
 | tamazight 2023, 2022, 2021 | no video: the files have no official correction | |
 | tamazight 2020 | has an official correction, but voice 8 has no Tamazight: not started | |
 | tamazight 2026, 2025, 2024 | no video: the files have no official correction to compare with | |
