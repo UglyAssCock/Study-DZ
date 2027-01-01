@@ -2,7 +2,7 @@
 FULL=paper(2021,'لغة إنجليزية',[
 [1,'الفهم · النشاط 1',
 ['النص على الشهيد عمر الصغير. النشاط الأول: صحيح، خطأ، ولا ما ذكروهاش؟','الشهيد عمر الصغير',lq('The Little Martyr<br>True, false or not mentioned?')],
-['The first one is true. Saadi was the leader.','1. True',lr(1,ok('True'),CB)],
+['The first one is true. The leader was Saady.','1. True',lr(1,ok('True'),CB)],
 ['The second one is not mentioned in the text.','2. Not mentioned',lr(2,'<span style="color:#D9480F;font-weight:800">Not mentioned</span>',CG)],
 ['The third one is false. He died at the age of thirteen.','3. False',lr(3,rd('False')+' (1944 → 1957)',CO)]],
 [1,'الفهم · النشاط 2 و 3',
@@ -29,7 +29,7 @@ FULL=paper(2021,'لغة إنجليزية',[
 ['The next words are: joined, and died.','joined, died → /d/',lr('/d/',ok('joined, died'),CG)],
 ['The last word is: participated.','participated → /ɪd/',lr('/ɪd/',ok('participated'),CO)]],
 [5,'الوضعية الإدماجية',
-['الوضعية الإدماجية: مقال على الشهيدة حسيبة بن بوعلي.','حسيبة بن بوعلي',lq('Hassiba Benbouali: a biography')],
+['الوضعية الإدماجية: مقال على الشهيدة حَسِيبَة، بَنْ بُوعْلِي.','حسيبة بن بوعلي',lq('Hassiba Benbouali: a biography')],
 ['نبداو بالاسم والميلاد.','الاسم والميلاد'],
 ['Hassiba Benbouali was a brave militant.','A brave militant',lr('Intro','Hassiba Benbouali <u>was</u> a brave militant.',CB,38)],
 ['She was born in Chlef, in nineteen thirty-eight.','born in 1938',lr(1,'She <u>was born</u> on January 18th, 1938 in Chlef.',CG,38)],
