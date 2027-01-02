@@ -101,3 +101,18 @@ or a sentence is invented at the start: cut it); `google.py cut ID`; `omnivoice_
 (`google_retake.py LIST.json NAME`); `CPS=12.5 joinlines.py ID ../ov/g_ID "$(cat ../ov/ID.n)"`; `finish.sh`; `film_hear.py FILM`.
 Look at the cuts: each must be at a real pause, otherwise the end of a word falls into the next sentence.
 Use one model for a whole video: the same voice sounds different on `gemini-3.1-flash-tts-preview`. No vowel marks needed.
+
+### Exam videos again in voice A (Aoede): state
+
+| Paper | State | Model |
+|---|---|---|
+| maths 2020, 2024 | sent | `gemini-3.8-flash-tts` |
+| maths 2023, 2022 | sent | `gemini-3.8-flash-lite-tts` (same voice, its own 10 recordings a day) |
+
+Next: maths 2026 (old form, in `full.js`), 2025, 2021; then the other subjects, newest first. 63 exam videos in all.
+
+Faster than `google.py cut`: `gcut.py ID a b c …` hears every piece between two pauses and assigns the pieces to the sentences; it leaves
+out the instruction that is read aloud. Parts of about 600 letters. Look at every line under 0.9, at sentences that are missing
+(the lite model sometimes leaves one out) and at stray words at the end of a line. Unclear lines of a paper: one more recording as a small
+paper of its own (`re….json`), so a maths paper needs 5 recordings: about 4 papers a day with both models.
+Film name: `study-dz-bem-YEAR-SUBJECT-A.mp4`.
